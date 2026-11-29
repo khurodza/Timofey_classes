@@ -829,11 +829,15 @@ body{background:var(--cream)}
 /* ================= a student's dashboard: a little colour (2026-11-28, toned down) ================= */
 #d-tiles .tile.ix{border-radius:14px;padding:18px 20px 14px;gap:4px;background:var(--paper)!important;border-top:8px solid var(--c)}
 #d-tiles .tile.ix:nth-child(1){--rot:-1.4deg}#d-tiles .tile.ix:nth-child(2){--rot:1deg}#d-tiles .tile.ix:nth-child(3){--rot:-.7deg}#d-tiles .tile.ix:nth-child(4){--rot:1.3deg}
-#d-tiles .t-active{--c:#8CC797}#d-tiles .t-time{--c:#9DBDE6}#d-tiles .t-level{--c:#F0AFC8}#d-tiles .t-next{--c:#E3C766}
+#d-tiles .tile.ix.t-active{--c:#6DBB7A;background:var(--grain),#CFEBD2!important}#d-tiles .tile.ix.t-time{--c:#7FA8DD;background:var(--grain),#D3E4F7!important}#d-tiles .tile.ix.t-level{--c:#EE93B6;background:var(--grain),#FBDCE8!important}#d-tiles .tile.ix.t-next{--c:#D9B543;background:var(--grain),#F7E7A6!important}
+#d-tiles .tile.ix.t-active b{color:#1F7A3A}#d-tiles .tile.ix.t-time b{color:#2D5DA8}#d-tiles .tile.ix.t-level b{color:#B23A6E}#d-tiles .tile.ix.t-next b{color:#8A6A07}
+#d-tiles .tile.ix .note{color:var(--ink);opacity:.8}
+#d-level{background:rgba(255,255,255,.6)}
+.t-spark i{background:rgba(255,255,255,.65)!important}.t-spark i.on{background:#7FA8DD!important}
 #d-tiles .tile.ix::before{display:none}
 #d-tiles .tile.ix .lab{margin:0 0 2px}
 #d-tiles .tile.ix b{font-size:32px;line-height:1.1;color:var(--blue)}
-#d-tiles .tile.ix b small{font-size:.55em;color:var(--muted)}
+#d-tiles .tile.ix b small{font-size:.55em;color:var(--ink);opacity:.7}
 #d-tiles .tile.ix .note a{color:inherit;font-weight:700}
 .t-lv-own{display:flex;align-items:center;gap:8px;margin-top:6px;font:700 12px/1 var(--soft);color:var(--muted)}
 #d-level{font:800 14px/1.2 var(--soft);color:var(--blue);background:transparent;border:2px dashed var(--c);border-radius:8px;padding:2px 6px;cursor:pointer}
