@@ -825,3 +825,32 @@ body{background:var(--cream)}
 .ln-kind.on{background:var(--cream-2)}
 .ln-list .k-weak,.ln-list .k-strong,.ln-list .k-todo{border-left-color:var(--muted)}
 .dlg{box-shadow:8px 8px 0 var(--ink)}
+
+/* ================= a student's dashboard: more colour (2026-11-28) ================= */
+#d-tiles .tile.ix{border-radius:14px;padding:18px 20px 14px;gap:4px}
+#d-tiles .tile.ix:nth-child(1){--rot:-1.4deg}#d-tiles .tile.ix:nth-child(2){--rot:1deg}#d-tiles .tile.ix:nth-child(3){--rot:-.7deg}#d-tiles .tile.ix:nth-child(4){--rot:1.3deg}
+#d-tiles .t-active{background:var(--grain),#CFEBD2!important}#d-tiles .t-active::before{background:#6DBB7A}
+#d-tiles .t-time{background:var(--grain),#D3E4F7!important}#d-tiles .t-time::before{background:#7FA8DD}
+#d-tiles .t-level{background:var(--grain),#FBDCE8!important}#d-tiles .t-level::before{background:#EE93B6}
+#d-tiles .t-next{background:var(--grain),#F7E7A6!important}#d-tiles .t-next::before{background:#D9B543}
+#d-tiles .tile.ix .lab{margin:0 0 2px}
+#d-tiles .tile.ix b{font-size:32px;line-height:1.1}
+#d-tiles .tile.ix b small{font-size:.55em;color:var(--ink);opacity:.7}
+#d-tiles .t-active b{color:#1F7A3A}#d-tiles .t-time b{color:#2D5DA8}#d-tiles .t-level b{color:#B23A6E}#d-tiles .t-next b{color:#8A6A07}
+#d-tiles .tile.ix .note{color:var(--ink);opacity:.8}
+#d-tiles .tile.ix .note a{color:inherit;font-weight:700}
+#d-level{font:900 30px/1.1 var(--serif);color:#B23A6E;background:rgba(255,255,255,.6);border:2px dashed #E37BA4;border-radius:10px;padding:0 8px;cursor:pointer;max-width:100%}
+.t-spark{display:flex;align-items:flex-end;gap:5px;height:42px;margin-top:8px}
+.t-spark i{position:relative;flex:1;border-radius:4px 4px 0 0;background:rgba(45,93,168,.18)}
+.t-spark i.on{background:#2D5DA8}
+.t-spark em{position:absolute;bottom:-15px;left:0;right:0;text-align:center;font:700 9px/1 var(--soft);font-style:normal;color:var(--muted)}
+.t-time .note{padding-bottom:14px}
+#v-dash .head{background:var(--grain),linear-gradient(100deg,#D3E4F7,#FBDCE8 60%,#F7E7A6)}
+.col-todo{background:var(--grain),#FBDCE8!important}
+.col-doing{background:var(--grain),#F7E7A6!important}
+.col-done{background:var(--grain),#CFEBD2!important}
+.col-todo .p-card{border-left:8px solid #EE93B6!important}
+.col-doing .p-card{border-left:8px solid #D9B543!important}
+.col-done .p-card{border-left:8px solid #6DBB7A!important}
+.col .p-card.is-new{background:var(--grain),#FFF4F8!important}
+#d-next .sticky{background:var(--grain),#F6E2A0}

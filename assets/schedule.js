@@ -66,6 +66,7 @@ export function initSchedule(ctx) {
 
   const studentSite = sid => stu(sid).site;
   const zoomFor = e => e.zoom || (links[e.student] || {}).zoom || '';
+  ctx.zoomFor = zoomFor;
   function lessonLinks(o) {
     const e = o.e, s = stu(e.student), zoom = zoomFor(e);
     const page = e.page ? (pageList(e.student).find(p => p.page === e.page) || {}) : null;

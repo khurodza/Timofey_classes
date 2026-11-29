@@ -61,6 +61,7 @@ function avatar(s, cls = '', withDot = true) {
 
 /* ---------------- state ---------------- */
 const presence = {}, pages = {}, seen = {}, notes = {}, extras = {}, moved = {}, sent = {}, reports = {}, siteLists = {}, tracking = {}, markedDone = {};
+const timeLog = {}, levels = {};   // active seconds per day (students/<id>/time) + the level you set (teacher/levels)
 const flash = {}, deckLists = {}, openDecks = new Set();   // flashcard progress + each site's decks.js
 STUDENTS.forEach(s => { pages[s.id] = {}; seen[s.id] = {}; notes[s.id] = {}; extras[s.id] = {}; moved[s.id] = {}; reports[s.id] = {}; markedDone[s.id] = {}; });
 let route = { view: 'overview' };
@@ -94,6 +95,8 @@ function start() {
     onValue(ref(db, `teacher/seen/${s.id}`), snap => { seen[s.id] = snap.val() || {}; refresh(); });
     onValue(ref(db, `teacher/reports/${s.id}`), snap => { reports[s.id] = snap.val() || {}; if (route.view === 'report' && route.s === s.id && !reportEditing) renderReport(); });
     onValue(ref(db, `teacher/done/${s.id}`), snap => { markedDone[s.id] = snap.val() || {}; refresh(); });
+    onValue(ref(db, `students/${s.id}/time`), snap => { timeLog[s.id] = snap.val() || {}; refresh(); });
+    onValue(ref(db, `teacher/levels/${s.id}`), snap => { levels[s.id] = snap.val() || ''; refresh(); });
     onValue(ref(db, `teacher/tracking/${s.id}`), snap => { tracking[s.id] = snap.val(); initTracking(s.id); refresh(); });
     loadSiteList(s).then(() => { initTracking(s.id); refresh(); });
   });
@@ -263,18 +266,38 @@ function renderDash() {
   $('d-avatar').outerHTML = `<span id="d-avatar">${avatar(s, 'big', false)}</span>`;
   $('d-name').textContent = s.name;
   $('d-status').innerHTML = isLive(p) ? `<span class="pill live">Online now · ${esc(shortTitle(p.title || p.page))}</span>` : p ? 'Last seen ' + ago(p.at) : 'Not connected yet';
-  // index cards: big number, label and a short note, all from counted work
-  const allNotes = Object.values(notes[s.id]).flatMap(o => Object.values(o || {}));
-  const marks = allNotes.filter(n => n.mark).length, comments = allNotes.filter(n => n.comment).length;
+  // index cards: last active · time on the site since the last class · level · next class
   const counted = list.filter(p => isTracked(s.id, p.page) && counts(s.id, p.rec));
-  const lastAt = counted.length ? Math.max(...counted.map(p => p.rec.at)) : 0;
-  const doing = counted.find(p => !markedDone[s.id][p.page] && p.rec.stats && p.rec.stats.answered && p.rec.stats.answered < p.rec.stats.total);
-  const ix = (n, label, note, tape, rot) => `<div class="tile ix" style="--tape:${tape};--rot:${rot}deg"><b>${n}</b><span class="lab">${label}</span><span class="note">${note}</span></div>`;
-  $('d-tiles').innerHTML =
-    ix(`${t.started}<small> / ${t.pagesCounted}</small>`, 'pages worked on', doing ? esc(shortTitle(doing.title || doing.page)) + ' in progress' : t.started ? 'all started pages finished' : 'nothing started yet', 'var(--pink)', -1.6) +
-    ix(t.answered, 'answers given', lastAt ? 'last answer ' + ago(lastAt) : 'none yet', 'var(--olive)', 1.2) +
-    ix(t.answered ? pct(t.right, t.answered) + '%' : '—', 'right', t.answered ? `${t.right} of ${t.answered} answers` : 'nothing to check yet', 'var(--sky)', -0.8) +
-    ix(marks + comments, 'marks &amp; comments', marks + comments ? `${marks} marks · ${comments} comments` : 'none yet', 'var(--sage)', 1.6);
+  const t2 = totals(s.id);
+  const ix = (cls, n, label, note) => `<div class="tile ix ${cls}"><span class="lab">${label}</span><b>${n}</b><span class="note">${note}</span></div>`;
+  const dk = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const dur = sec => { const m = Math.round(sec / 60); return m < 60 ? m + '<small> min</small>' : Math.floor(m / 60) + '<small> h </small>' + (m % 60) + '<small> min</small>'; };
+  const durTxt = sec => dur(sec).replace(/<\/?small>/g, '');
+  const tl = timeLog[s.id] || {};
+  const past = (ctx.lessonsFor ? ctx.lessonsFor(s.id) : []).filter(o => o.at + (o.e.minutes || 60) * 6e4 < Date.now());
+  const lastClass = past.length ? past[past.length - 1] : null, lastDay = lastClass ? dk(new Date(lastClass.at)) : null;
+  const weekAgo = dk(new Date(Date.now() - 6 * 864e5));
+  const since = Object.entries(tl).filter(([d]) => lastDay ? d > lastDay : d >= weekAgo).reduce((a, [, v]) => a + (+v || 0), 0);
+  const days = [...Array(7)].map((_, i) => { const d = new Date(Date.now() - (6 - i) * 864e5); return { d, sec: +tl[dk(d)] || 0 }; });
+  const maxSec = Math.max(900, ...days.map(x => x.sec));
+  const spark = `<span class="t-spark">${days.map(x => `<i style="height:${Math.max(6, Math.round(x.sec / maxSec * 100))}%" class="${x.sec ? 'on' : ''}" title="${x.d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}: ${x.sec ? durTxt(x.sec) : 'no time'}"><em>${x.d.toLocaleDateString('en-GB', { weekday: 'narrow' })}</em></i>`).join('')}</span>`;
+  const lastAct = Math.max(p ? p.at || 0 : 0, ...counted.map(x => x.rec.at || 0));
+  const lastPage = p && (p.title || p.page) ? shortTitle(p.title || p.page) : '';
+  const nx = ctx.nextLessonFor ? ctx.nextLessonFor(s.id) : null;
+  const inDays = nx ? Math.round((new Date(new Date(nx.at).toDateString()) - new Date(new Date().toDateString())) / 864e5) : 0;
+  const zoom = nx && ctx.zoomFor ? ctx.zoomFor(nx.e) : '';
+  const LEVELS = ['Pre-A1', 'A1', 'A1+', 'A2', 'A2+', 'B1', 'B1+', 'B2', 'B2+', 'C1'], lv = levels[s.id] || '';
+  if (!(document.activeElement && document.activeElement.id === 'd-level')) $('d-tiles').innerHTML =
+    ix('t-active', isLive(p) ? 'Online <small>now</small>' : lastAct ? ago(lastAct) : '—', 'Last active',
+      isLive(p) ? esc(lastPage) : lastAct ? new Date(lastAct).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + (lastPage ? ' · ' + esc(lastPage) : '') : 'not connected yet') +
+    ix('t-time', dur(since), lastClass ? 'Time on site since class' : 'Time on site · 7 days',
+      (lastClass ? 'after ' + new Date(lastClass.at).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) : 'no past class in the schedule') + spark) +
+    ix('t-level', `<select id="d-level" aria-label="English level"><option value="">set…</option>${LEVELS.map(l => `<option ${l === lv ? 'selected' : ''}>${l}</option>`).join('')}</select>`, 'Estimated level',
+      t2.answered ? `${pct(t2.right, t2.answered)}% right · ${t2.answered} answers` : 'your estimate · pick from the list') +
+    ix('t-next', nx ? (inDays === 0 ? 'Today' : inDays === 1 ? 'Tomorrow' : new Date(nx.at).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })) + `<small> ${ctx.fmtTime(nx.at)}</small>` : '—', 'Next class',
+      nx ? `${ctx.fmtTime(nx.at, 'Europe/Moscow')} Moscow · ${nx.e.minutes || 60} min${inDays > 1 ? ' · in ' + inDays + ' days' : ''}${zoom ? ` · <a href="${esc(zoom)}" target="_blank" rel="noopener">Join&nbsp;Zoom&nbsp;↗</a>` : ''}` : '<a href="#/schedule">add it to the schedule</a>');
+  const lvSel = $('d-level');
+  if (lvSel) lvSel.onchange = () => (lvSel.value ? set(ref(db, `teacher/levels/${s.id}`), lvSel.value) : remove(ref(db, `teacher/levels/${s.id}`))).then(() => { lvSel.blur(); toast('Level saved'); });
   const card = (pg, i = 0) => {
     const r = counts(s.id, pg.rec) || !isTracked(s.id, pg.page) ? pg.rec : null;   // counted work only (older test answers ignored)
     const st = r && r.stats, nw = isNew(s.id, pg.page), nc = noteCount(s.id, pg.page);

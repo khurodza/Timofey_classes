@@ -91,6 +91,32 @@ html.watching .teacher-only{display:block;margin-top:14px;background:#FDEAF2;bor
 .imp-n{background:var(--red-soft)}.imp-n b,.imp-n small{color:var(--red-ink)}
 .imp b{font-weight:900}
 @media(max-width:560px){.wh-qa{grid-template-columns:1fr}.th-h{padding:6px}.th-grid img{height:84px}}
+/* homework: picture scenes (👉 near / far), signs, months */
+.pc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:12px 0}
+.pc{display:flex;flex-direction:column;gap:8px;padding:10px;border:2px solid var(--border);border-radius:18px;background:#fff}
+.pc p{margin:0;font-size:18px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;line-height:1.6}
+.pc-ex{background:var(--bg);border-style:dashed}
+.scn{position:relative;display:flex;align-items:center;height:96px;padding:0 12px;border-radius:14px;background:linear-gradient(180deg,#EEF2FB,#fff 75%);overflow:hidden}
+.scn-hand{font-size:36px;line-height:1}
+.scn-obj{font-size:38px;line-height:1;white-space:nowrap}
+.scn.near .scn-obj{margin-left:4px}
+.scn.far .scn-obj{font-size:26px}
+.scn-path{flex:1;margin:0 8px;border-top:3px dotted #AAB4D6}
+.scn-who{position:absolute;top:6px;right:8px;font-size:13px;font-weight:800;background:#fff;border:1.5px solid var(--border-strong);border-radius:999px;padding:1px 8px}
+.dem-key,.pos-key{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.dem-key span,.pos-key span{padding:4px 12px;border-radius:999px;background:var(--blue-soft);font-size:16px}
+.dem-key b,.pos-key b{color:var(--blue-dark)}.pos-key i{font-style:normal;font-weight:900;color:#B8471A}
+.sign{flex:none;position:relative;display:grid;place-items:center;width:62px;height:62px;border-radius:50%;font-size:30px;background:#fff;border:5px solid #12A374}
+.sign.no{border-color:#E03E52}
+.sign.no::after{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:5px;margin-left:-2.5px;background:#E03E52;transform:rotate(45deg);border-radius:3px}
+.sign-sm{width:40px;height:40px;font-size:18px;border-width:4px;display:inline-grid;vertical-align:middle}
+.sign-sm.no::after{width:4px;margin-left:-2px}
+.pc .word-choice{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.pc .word-choice-btn{padding:6px 8px;font-size:15px}
+.pc-gap{color:var(--muted);letter-spacing:1px}
+.pc .blank.wide{flex:1 1 150px;min-width:0;width:auto!important}
+.pc-ex p{display:block}
+.month-row .month-say b{color:#B8471A;font-weight:900;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -123,6 +149,7 @@ html.watching .teacher-only{display:block;margin-top:14px;background:#FDEAF2;bor
     <button class="part-tab" data-part="part-mix" onclick="showPart('part-mix')">All together</button>
     <button class="part-tab" data-part="part-grammar" onclick="showPart('part-grammar')">Grammar: be &amp; pronouns</button>
     <button class="part-tab" data-part="part-whose" onclick="showPart('part-whose')">Whose? &amp; imperatives</button>
+    <button class="part-tab hw" data-part="part-homework" onclick="showPart('part-homework')">Homework</button>
   </div>
 </nav>
 
@@ -342,7 +369,6 @@ html.watching .teacher-only{display:block;margin-top:14px;background:#FDEAF2;bor
   <div class="wrap">
     <a href="#dg7a">1 · Which two letters?</a>
     <a href="#dg7b">2 · Write the word</a>
-    <a href="#dg7c">3 · Tongue twisters</a>
   </div>
 </nav>
 
@@ -410,36 +436,6 @@ html.watching .teacher-only{display:block;margin-top:14px;background:#FDEAF2;bor
     </div>
   </section>
 
-  <section class="step" id="dg7c">
-    <div class="step-head">
-      <div class="step-num">3</div>
-      <div>
-        <div class="step-meta">Read and play</div>
-        <h2>Tongue twisters</h2>
-      </div>
-    </div>
-    <div class="card">
-      <div class="exercise-label">Tongue twisters</div>
-      <h3>Read each one slowly, then faster… three times without a mistake! Check with 🔊.</h3>
-      <p class="ru-hint" lang="ru" data-auto>Прочитай каждую скороговорку медленно, потом быстрее… три раза без ошибок! Проверь себя кнопкой 🔊.</p>
-      <div class="riddle"><p class="read-text"><b class="key">sh</b> She sells seashells by the seashore.</p><button class="say" data-say="She sells seashells by the seashore." data-file="l15-twister-1">Listen</button></div>
-      <div class="riddle"><p class="read-text"><b class="key">ch</b> Charlie chooses chips and cheese for lunch.</p><button class="say" data-say="Charlie chooses chips and cheese for lunch." data-file="l15-twister-2">Listen</button></div>
-      <div class="riddle"><p class="read-text"><b class="key">ph</b> Philip’s phone has photos of a dolphin and an elephant.</p><button class="say" data-say="Philip’s phone has photos of a dolphin and an elephant." data-file="l15-twister-3">Listen</button></div>
-      <div class="riddle"><p class="read-text"><b class="key">ck</b> A quick black duck kicks a rock.</p><button class="say" data-say="A quick black duck kicks a rock." data-file="l15-twister-4">Listen</button></div>
-      <div class="riddle"><p class="read-text"><b class="key">th</b> Three thin moths think about the thunder.</p><button class="say" data-say="Three thin moths think about the thunder." data-file="l15-twister-5">Listen</button></div>
-      <div class="riddle"><p class="read-text"><b class="key">th</b> This is my brother, that is my mother, and they are together with my father.</p><button class="say" data-say="This is my brother, that is my mother, and they are together with my father." data-file="l15-twister-6">Listen</button></div>
-      <p style="margin-top:16px"><b>Record yourself:</b> choose your best twister and say it as fast as you can. Then listen: can you hear every <b>th</b>?</p>
-      <p class="ru-hint" lang="ru" data-auto>Запиши себя: выбери лучшую скороговорку и скажи её как можно быстрее. Потом послушай: слышен ли каждый <b>th</b>?</p>
-      <div class="rec"></div>
-    </div>
-    <div class="card">
-      <div class="exercise-label">Writing</div>
-      <h3>Your turn! Write your own tongue twister with <b>sh</b>, <b>ch</b> or <b>th</b> for your teacher.</h3>
-      <p class="ru-hint" lang="ru" data-auto>Твоя очередь! Придумай для учителя свою скороговорку со звуками <b>sh</b>, <b>ch</b> или <b>th</b>.</p>
-      <textarea class="free-write" id="fw-dg-twister" placeholder="Three…" rows="3"></textarea>
-      <div class="char-count" id="cc-fw-dg-twister">0 characters</div>
-    </div>
-  </section>
 
   <div class="btn-row" style="justify-content:flex-end;margin-top:30px">
     <button class="btn-accent" onclick="showPart('part-grammar');window.scrollTo(0,0)">Next: Grammar →</button>
@@ -964,6 +960,238 @@ html.watching .teacher-only{display:block;margin-top:14px;background:#FDEAF2;bor
       <h3>Write two more instructions for your class.</h3>
       <p class="ru-hint" lang="ru" data-auto>Напиши ещё две инструкции для своего класса.</p>
       <textarea class="free-write" id="fw-w9-w6" rows="3" placeholder="1. …&#10;2. Don’t …"></textarea>
+    </div>
+  </section>
+
+  <div class="btn-row" style="justify-content:flex-end;margin-top:30px">
+    <button class="btn-accent" onclick="showPart('part-homework');window.scrollTo(0,0)">Go to homework →</button>
+  </div>
+
+</div>
+</div>
+
+<!-- ══════════ Homework: tongue twisters (moved from "All together") + this/that, my/mine, imperatives + months ══════════ -->
+<div class="lesson-part" id="part-homework">
+<nav class="chips">
+  <div class="wrap">
+    <a href="#hw1">1 · Tongue twisters</a>
+    <a href="#hw2">2 · this, that…</a>
+    <a href="#hw3">3 · my or mine?</a>
+    <a href="#hw4">4 · Imperatives</a>
+    <a href="#hw5">5 · Months</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <div class="teacher-only">
+    <div class="to-label">👩‍🏫 Teacher only · Homework</div>
+    <b>1</b> tongue twisters (moved from “All together”, recording only). <b>2</b> 1 That is · 2 These are · 3 Those are · 4 This is · 5 Those are · 6 These are · 7 That is · 8 This is; writing: This is a bag · That is a car · These are pencils · Those are frogs. <b>3</b> That’s his bike · This is their dog · These are my books · That’s our house · Those are their bags · This is your pencil; hers · mine · ours · theirs · yours · his. <b>4</b> Close the door · Don’t eat in class · Don’t run · Open your book · Don’t use your phone · Listen to the teacher · Sit down · Don’t be late (contractions, “!” and “.” all accepted). <b>5</b> stress: Feb · A · ly · Au · tem · to · vem · cem. Check by ear: the two recordings and the room rules.
+  </div>
+
+  <section class="step" id="hw1">
+    <div class="step-head">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-meta">Homework · Read and play</div>
+        <h2>Tongue twisters</h2>
+      </div>
+    </div>
+    <div class="card">
+      <div class="exercise-label hw">Tongue twisters</div>
+      <h3>Read each one slowly, then faster… three times without a mistake! Check with 🔊.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Прочитай каждую скороговорку медленно, потом быстрее… три раза без ошибок! Проверь себя кнопкой 🔊.</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>slowly: <i>She… sells… seashells…</i> → faster: <b>She sells seashells by the seashore!</b></span></div>
+      <div class="riddle"><p class="read-text"><b class="key">sh</b> She sells seashells by the seashore.</p><button class="say" data-say="She sells seashells by the seashore." data-file="l15-twister-1">Listen</button></div>
+      <div class="riddle"><p class="read-text"><b class="key">ch</b> Charlie chooses chips and cheese for lunch.</p><button class="say" data-say="Charlie chooses chips and cheese for lunch." data-file="l15-twister-2">Listen</button></div>
+      <div class="riddle"><p class="read-text"><b class="key">ph</b> Philip’s phone has photos of a dolphin and an elephant.</p><button class="say" data-say="Philip’s phone has photos of a dolphin and an elephant." data-file="l15-twister-3">Listen</button></div>
+      <div class="riddle"><p class="read-text"><b class="key">ck</b> A quick black duck kicks a rock.</p><button class="say" data-say="A quick black duck kicks a rock." data-file="l15-twister-4">Listen</button></div>
+      <div class="riddle"><p class="read-text"><b class="key">th</b> Three thin moths think about the thunder.</p><button class="say" data-say="Three thin moths think about the thunder." data-file="l15-twister-5">Listen</button></div>
+      <div class="riddle"><p class="read-text"><b class="key">th</b> This is my brother, that is my mother, and they are together with my father.</p><button class="say" data-say="This is my brother, that is my mother, and they are together with my father." data-file="l15-twister-6">Listen</button></div>
+      <p style="margin-top:16px"><b>Record yourself:</b> choose your best twister and say it as fast as you can. Then listen: can you hear every <b>th</b>?</p>
+      <p class="ru-hint" lang="ru" data-auto>Запиши себя: выбери лучшую скороговорку и скажи её как можно быстрее. Потом послушай: слышен ли каждый <b>th</b>?</p>
+      <div class="rec"></div>
+    </div>
+  </section>
+
+  <section class="step" id="hw2">
+    <div class="step-head">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-meta">Homework · this, that, these, those</div>
+        <h2>Near or far? One or many?</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-h17-dem">
+      <div class="exercise-label hw">Look and choose</div>
+      <h3>Look at the hand 👉. Is the thing <b>near</b> or <b>far</b>? Is it <b>one</b> or <b>many</b>? Choose.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Посмотри на руку 👉. Предмет <b>близко</b> или <b>далеко</b>? Он <b>один</b> или их <b>много</b>? Выбери.</p>
+      <div class="dem-key"><span><b>this</b> = near · one</span><span><b>these</b> = near · many</span><span><b>that</b> = far · one</span><span><b>those</b> = far · many</span></div>
+      <div class="pc-grid">
+        <div class="pc pc-ex"><div class="scn near" role="img" aria-label="a cat, near"><span class="scn-hand">👉</span><span class="scn-obj">🐱</span></div><p><span class="ex-tag">Example</span> <b>This is</b> a cat.</p></div>
+        <div class="pc"><div class="scn far" role="img" aria-label="a bike, far"><span class="scn-hand">👉</span><span class="scn-path"></span><span class="scn-obj">🚲</span></div><p><span class="num">1.</span> <span class="pc-gap">______</span> a bike.</p><span class="word-choice" id="h17-d1" data-answer="That is"><button class="word-choice-btn" onclick="selectWord(this)">This is</button><button class="word-choice-btn" onclick="selectWord(this)">That is</button><button class="word-choice-btn" onclick="selectWord(this)">These are</button><button class="word-choice-btn" onclick="selectWord(this)">Those are</button></span></div>
+        <div class="pc"><div class="scn near" role="img" aria-label="apples, near"><span class="scn-hand">👉</span><span class="scn-obj">🍎🍎🍎</span></div><p><span class="num">2.</span> <span class="pc-gap">______</span> apples.</p><span class="word-choice" id="h17-d2" data-answer="These are"><button class="word-choice-btn" onclick="selectWord(this)">This is</button><button class="word-choice-btn" onclick="selectWord(this)">That is</button><button class="word-choice-btn" onclick="selectWord(this)">These are</button><button class="word-choice-btn" onclick="selectWord(this)">Those are</button></span></div>
+        <div class="pc"><div class="scn far" role="img" aria-label="balls, far"><span class="scn-hand">👉</span><span class="scn-path"></span><span class="scn-obj">⚽⚽</span></div><p><span class="num">3.</span> <span class="pc-gap">______</span> balls.</p><span class="word-choice" id="h17-d3" data-answer="Those are"><button class="word-choice-btn" onclick="selectWord(this)">This is</button><button class="word-choice-btn" onclick="selectWord(this)">That is</button><button class="word-choice-btn" onclick="selectWord(this)">These are</button><button class="word-choice-btn" onclick="selectWord(this)">Those are</button></span></div>
+        <div class="pc"><div class="scn near" role="img" aria-label="a phone, near"><span class="scn-hand">👉</span><span class="scn-obj">📱</span></div><p><span class="num">4.</span> <span class="pc-gap">______</span> a phone.</p><span class="word-choice" id="h17-d4" data-answer="This is"><button class="word-choice-btn" onclick="selectWord(this)">This is</button><button class="word-choice-btn" onclick="selectWord(this)">That is</button><button class="word-choice-btn" onclick="selectWord(this)">These are</button><button class="word-choice-btn" onclick="selectWord(this)">Those are</button></span></div>
+        <div class="pc"><div class="scn far" role="img" aria-label="trees, far"><span class="scn-hand">👉</span><span class="scn-path"></span><span class="scn-obj">🌳🌳🌳</span></div><p><span class="num">5.</span> <span class="pc-gap">______</span> trees.</p><span class="word-choice" id="h17-d5" data-answer="Those are"><button class="word-choice-btn" onclick="selectWord(this)">This is</button><button class="word-choice-btn" onclick="selectWord(this)">That is</button><button class="word-choice-btn" onclick="selectWord(this)">These are</button><button class="word-choice-btn" onclick="selectWord(this)">Those are</button></span></div>
+        <div class="pc"><div class="scn near" role="img" aria-label="socks, near"><span class="scn-hand">👉</span><span class="scn-obj">🧦🧦</span></div><p><span class="num">6.</span> <span class="pc-gap">______</span> socks.</p><span class="word-choice" id="h17-d6" data-answer="These are"><button class="word-choice-btn" onclick="selectWord(this)">This is</button><button class="word-choice-btn" onclick="selectWord(this)">That is</button><button class="word-choice-btn" onclick="selectWord(this)">These are</button><button class="word-choice-btn" onclick="selectWord(this)">Those are</button></span></div>
+        <div class="pc"><div class="scn far" role="img" aria-label="a house, far"><span class="scn-hand">👉</span><span class="scn-path"></span><span class="scn-obj">🏠</span></div><p><span class="num">7.</span> <span class="pc-gap">______</span> a house.</p><span class="word-choice" id="h17-d7" data-answer="That is"><button class="word-choice-btn" onclick="selectWord(this)">This is</button><button class="word-choice-btn" onclick="selectWord(this)">That is</button><button class="word-choice-btn" onclick="selectWord(this)">These are</button><button class="word-choice-btn" onclick="selectWord(this)">Those are</button></span></div>
+        <div class="pc"><div class="scn near" role="img" aria-label="a banana, near"><span class="scn-hand">👉</span><span class="scn-obj">🍌</span></div><p><span class="num">8.</span> <span class="pc-gap">______</span> a banana.</p><span class="word-choice" id="h17-d8" data-answer="This is"><button class="word-choice-btn" onclick="selectWord(this)">This is</button><button class="word-choice-btn" onclick="selectWord(this)">That is</button><button class="word-choice-btn" onclick="selectWord(this)">These are</button><button class="word-choice-btn" onclick="selectWord(this)">Those are</button></span></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-h17-dem')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-h17-dem')">Try again</button>
+      </div>
+    </div>
+    <div class="card" id="ex-h17-dem2">
+      <div class="exercise-label hw">Look and write</div>
+      <h3>Now write the whole sentence about each picture.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Теперь напиши к каждой картинке целое предложение.</p>
+      <div class="pc-grid">
+        <div class="pc pc-ex"><div class="scn far" role="img" aria-label="dogs, far"><span class="scn-hand">👉</span><span class="scn-path"></span><span class="scn-obj">🐶🐶</span></div><p><span class="ex-tag">Example</span> <b>Those are dogs.</b></p></div>
+        <div class="pc"><div class="scn near" role="img" aria-label="a bag, near"><span class="scn-hand">👉</span><span class="scn-obj">🎒</span></div><p><span class="num">1.</span> <input class="blank wide" id="h17-dw1" data-answer="this is a bag|this is a bag!|this is a bag." placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:200px;max-width:100%"></p></div>
+        <div class="pc"><div class="scn far" role="img" aria-label="a car, far"><span class="scn-hand">👉</span><span class="scn-path"></span><span class="scn-obj">🚗</span></div><p><span class="num">2.</span> <input class="blank wide" id="h17-dw2" data-answer="that is a car|that is a car!|that is a car.|that's a car|that's a car!|that's a car.|that’s a car|that’s a car!|that’s a car." placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:200px;max-width:100%"></p></div>
+        <div class="pc"><div class="scn near" role="img" aria-label="pencils, near"><span class="scn-hand">👉</span><span class="scn-obj">✏️✏️✏️</span></div><p><span class="num">3.</span> <input class="blank wide" id="h17-dw3" data-answer="these are pencils|these are pencils!|these are pencils." placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:200px;max-width:100%"></p></div>
+        <div class="pc"><div class="scn far" role="img" aria-label="frogs, far"><span class="scn-hand">👉</span><span class="scn-path"></span><span class="scn-obj">🐸🐸</span></div><p><span class="num">4.</span> <input class="blank wide" id="h17-dw4" data-answer="those are frogs|those are frogs!|those are frogs." placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:200px;max-width:100%"></p></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-h17-dem2')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-h17-dem2')">Try again</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" id="hw3">
+    <div class="step-head">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-meta">Homework · my or mine?</div>
+        <h2>Whose things are these?</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-h17-pa">
+      <div class="exercise-label hw">Describe the picture</div>
+      <h3>Who is the owner? Look at the tag in the corner. Write a sentence with <i>this, that, these, those</i> and <b>my, your, his, her, our, their</b>.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Чьё это? Посмотри на ярлычок в углу. Напиши предложение с <i>this, that, these, those</i> и <b>my, your, his, her, our, their</b>.</p>
+      <div class="pos-key"><span>I → <b>my</b> → <i>mine</i></span><span>you → <b>your</b> → <i>yours</i></span><span>he → <b>his</b> → <i>his</i></span><span>she → <b>her</b> → <i>hers</i></span><span>we → <b>our</b> → <i>ours</i></span><span>they → <b>their</b> → <i>theirs</i></span></div>
+      <div class="pc-grid">
+        <div class="pc pc-ex"><div class="scn near" role="img" aria-label="shoes, near, she"><span class="scn-hand">👉</span><span class="scn-obj">👟👟</span><span class="scn-who">👧 she</span></div><p><span class="ex-tag">Example</span> <b>These are her shoes.</b></p></div>
+        <div class="pc"><div class="scn far" role="img" aria-label="That is his bike"><span class="scn-hand">👉</span><span class="scn-path"></span><span class="scn-obj">🚲</span><span class="scn-who">👦 he</span></div><p><span class="num">1.</span> <input class="blank wide" id="h17-pa1" data-answer="that is his bike|that is his bike!|that is his bike.|that's his bike|that's his bike!|that's his bike.|that’s his bike|that’s his bike!|that’s his bike." placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:220px;max-width:100%"></p></div>
+        <div class="pc"><div class="scn near" role="img" aria-label="This is their dog"><span class="scn-hand">👉</span><span class="scn-obj">🐶</span><span class="scn-who">👫 they</span></div><p><span class="num">2.</span> <input class="blank wide" id="h17-pa2" data-answer="this is their dog|this is their dog!|this is their dog." placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:220px;max-width:100%"></p></div>
+        <div class="pc"><div class="scn near" role="img" aria-label="These are my books"><span class="scn-hand">👉</span><span class="scn-obj">📚📚</span><span class="scn-who">🙋 I</span></div><p><span class="num">3.</span> <input class="blank wide" id="h17-pa3" data-answer="these are my books|these are my books!|these are my books." placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:220px;max-width:100%"></p></div>
+        <div class="pc"><div class="scn far" role="img" aria-label="That is our house"><span class="scn-hand">👉</span><span class="scn-path"></span><span class="scn-obj">🏠</span><span class="scn-who">👨‍👩‍👦 we</span></div><p><span class="num">4.</span> <input class="blank wide" id="h17-pa4" data-answer="that is our house|that is our house!|that is our house.|that's our house|that's our house!|that's our house.|that’s our house|that’s our house!|that’s our house." placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:220px;max-width:100%"></p></div>
+        <div class="pc"><div class="scn far" role="img" aria-label="Those are their bags"><span class="scn-hand">👉</span><span class="scn-path"></span><span class="scn-obj">🎒🎒</span><span class="scn-who">👭 they</span></div><p><span class="num">5.</span> <input class="blank wide" id="h17-pa5" data-answer="those are their bags|those are their bags!|those are their bags." placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:220px;max-width:100%"></p></div>
+        <div class="pc"><div class="scn near" role="img" aria-label="This is your pencil"><span class="scn-hand">👉</span><span class="scn-obj">✏️</span><span class="scn-who">🫵 you</span></div><p><span class="num">6.</span> <input class="blank wide" id="h17-pa6" data-answer="this is your pencil|this is your pencil!|this is your pencil." placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:220px;max-width:100%"></p></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-h17-pa')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-h17-pa')">Try again</button>
+      </div>
+    </div>
+    <div class="card" id="ex-h17-pp">
+      <div class="exercise-label hw">Whose is it?</div>
+      <h3>Answer the questions with <b>mine, yours, his, hers, ours, theirs</b>. No noun after them!</h3>
+      <p class="ru-hint" lang="ru" data-auto>Ответь на вопросы словами <b>mine, yours, his, hers, ours, theirs</b>. После них существительное не ставится!</p>
+      <div class="pc-grid">
+        <div class="pc pc-ex"><div class="scn near" role="img" aria-label="a ball, near, he"><span class="scn-hand">👉</span><span class="scn-obj">⚽</span><span class="scn-who">👦 he</span></div><p>Whose ball is this?<br><span class="ex-tag">Example</span> It’s <b>his</b>.</p></div>
+        <div class="pc"><div class="scn far" role="img" aria-label="Whose cat is that?"><span class="scn-hand">👉</span><span class="scn-path"></span><span class="scn-obj">🐱</span><span class="scn-who">👧 she</span></div><p><span class="num">1.</span> Whose cat is that?<br>It’s <input class="blank" id="h17-pp1" data-answer="hers|hers!|hers." placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:110px;max-width:100%">.</p></div>
+        <div class="pc"><div class="scn near" role="img" aria-label="Whose pens are these?"><span class="scn-hand">👉</span><span class="scn-obj">🖊️🖊️</span><span class="scn-who">🙋 I</span></div><p><span class="num">2.</span> Whose pens are these?<br>They’re <input class="blank" id="h17-pp2" data-answer="mine|mine!|mine." placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:110px;max-width:100%">.</p></div>
+        <div class="pc"><div class="scn far" role="img" aria-label="Whose house is that?"><span class="scn-hand">👉</span><span class="scn-path"></span><span class="scn-obj">🏠</span><span class="scn-who">👨‍👩‍👦 we</span></div><p><span class="num">3.</span> Whose house is that?<br>It’s <input class="blank" id="h17-pp3" data-answer="ours|ours!|ours." placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:110px;max-width:100%">.</p></div>
+        <div class="pc"><div class="scn far" role="img" aria-label="Whose shoes are those?"><span class="scn-hand">👉</span><span class="scn-path"></span><span class="scn-obj">👟👟</span><span class="scn-who">👫 they</span></div><p><span class="num">4.</span> Whose shoes are those?<br>They’re <input class="blank" id="h17-pp4" data-answer="theirs|theirs!|theirs." placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:110px;max-width:100%">.</p></div>
+        <div class="pc"><div class="scn near" role="img" aria-label="Whose phone is this?"><span class="scn-hand">👉</span><span class="scn-obj">📱</span><span class="scn-who">🫵 you</span></div><p><span class="num">5.</span> Whose phone is this?<br>It’s <input class="blank" id="h17-pp5" data-answer="yours|yours!|yours." placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:110px;max-width:100%">.</p></div>
+        <div class="pc"><div class="scn far" role="img" aria-label="Whose skateboard is that?"><span class="scn-hand">👉</span><span class="scn-path"></span><span class="scn-obj">🛹</span><span class="scn-who">👦 he</span></div><p><span class="num">6.</span> Whose skateboard is that?<br>It’s <input class="blank" id="h17-pp6" data-answer="his|his!|his." placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:110px;max-width:100%">.</p></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-h17-pp')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-h17-pp')">Try again</button>
+      </div>
+      <div class="tip">It’s <b>my</b> cat. = It’s <b>mine</b>. &nbsp;Not: <s>It’s mine cat.</s></div>
+    </div>
+  </section>
+
+  <section class="step" id="hw4">
+    <div class="step-head">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-meta">Homework · Imperatives</div>
+        <h2>Signs and rules</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-h17-imp">
+      <div class="exercise-label hw">Read the signs</div>
+      <h3>Look at the signs. Write the instruction. <b>Green</b> = do it. <b>Red</b> = <i>Don’t…!</i></h3>
+      <p class="ru-hint" lang="ru" data-auto>Посмотри на знаки. Напиши инструкцию. <b>Зелёный</b> = делай. <b>Красный</b> = <i>Don’t…!</i> (не делай).</p>
+      <p class="word-row"><span class="key"><s>be quiet</s></span> <span class="key">sit down</span> <span class="key">eat in class</span> <span class="key">open your book</span> <span class="key">run</span> <span class="key">close the door</span> <span class="key">be late</span> <span class="key">listen to the teacher</span> <span class="key">use your phone</span></p>
+      <div class="example-row"><span class="ex-tag">Example</span><span class="sign yes sign-sm">🤫</span><span><b>Be quiet!</b></span> &nbsp; <span class="sign no sign-sm">🤫</span><span><b>Don’t be quiet!</b></span></div>
+      <div class="two-col" style="--rows:4">
+      <div class="listen-q"><span class="num">1.</span><span class="sign yes" aria-label="do: Close the door">🚪</span><input class="blank wide" id="h17-im1" data-answer="close the door|close the door!|close the door." placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:230px;max-width:100%"></div>
+      <div class="listen-q"><span class="num">2.</span><span class="sign no" aria-label="don’t: Don't eat in class">🍔</span><input class="blank wide" id="h17-im2" data-answer="do not eat in class|do not eat in class!|do not eat in class.|don't eat in class|don't eat in class!|don't eat in class.|don’t eat in class|don’t eat in class!|don’t eat in class." placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:230px;max-width:100%"></div>
+      <div class="listen-q"><span class="num">3.</span><span class="sign no" aria-label="don’t: Don't run">🏃</span><input class="blank wide" id="h17-im3" data-answer="do not run|do not run!|do not run.|don't run|don't run!|don't run.|don’t run|don’t run!|don’t run." placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:230px;max-width:100%"></div>
+      <div class="listen-q"><span class="num">4.</span><span class="sign yes" aria-label="do: Open your book">📖</span><input class="blank wide" id="h17-im4" data-answer="open your book|open your book!|open your book." placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:230px;max-width:100%"></div>
+      <div class="listen-q col-top"><span class="num">5.</span><span class="sign no" aria-label="don’t: Don't use your phone">📱</span><input class="blank wide" id="h17-im5" data-answer="do not use your phone|do not use your phone!|do not use your phone.|don't use your phone|don't use your phone!|don't use your phone.|don’t use your phone|don’t use your phone!|don’t use your phone." placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:230px;max-width:100%"></div>
+      <div class="listen-q"><span class="num">6.</span><span class="sign yes" aria-label="do: Listen to the teacher">👂</span><input class="blank wide" id="h17-im6" data-answer="listen to the teacher|listen to the teacher!|listen to the teacher." placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:230px;max-width:100%"></div>
+      <div class="listen-q"><span class="num">7.</span><span class="sign yes" aria-label="do: Sit down">🪑</span><input class="blank wide" id="h17-im7" data-answer="sit down|sit down!|sit down." placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:230px;max-width:100%"></div>
+      <div class="listen-q"><span class="num">8.</span><span class="sign no" aria-label="don’t: Don't be late">⏰</span><input class="blank wide" id="h17-im8" data-answer="do not be late|do not be late!|do not be late.|don't be late|don't be late!|don't be late.|don’t be late|don’t be late!|don’t be late." placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:230px;max-width:100%"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-h17-imp')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-h17-imp')">Try again</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="exercise-label hw">Your turn</div>
+      <h3>Write three rules for <b>your room</b>: two positive and one negative.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Напиши три правила для <b>своей комнаты</b>: два «делай» и одно «не делай».</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span><b>Knock</b> on the door! <b>Don’t touch</b> my computer!</span></div>
+      <textarea class="free-write" id="fw-h17-rules" rows="3" placeholder="1. …&#10;2. …&#10;3. Don’t …"></textarea>
+    </div>
+  </section>
+
+  <section class="step" id="hw5">
+    <div class="step-head">
+      <div class="step-num">5</div>
+      <div>
+        <div class="step-meta">Homework · Pronunciation</div>
+        <h2>The twelve months</h2>
+      </div>
+    </div>
+    <div class="card">
+      <div class="exercise-label hw">Listen and repeat</div>
+      <h3>Listen and repeat each month. Say the <b>bold</b> part louder and longer.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Послушай и повтори каждый месяц. <b>Жирную</b> часть произноси громче и длиннее: это ударение.</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span><b>JAN</b>-u-a-ry &nbsp;(not jan-u-<s>A</s>-ry) &nbsp; · &nbsp; Ju-<b>LY</b> &nbsp;(not <s>JU</s>-ly)</span></div>
+      <div class="word-row month-row"><button class="say month-say" data-say="January"><b>Jan</b>uary</button> <button class="say month-say" data-say="February"><b>Feb</b>ruary</button> <button class="say month-say" data-say="March"><b>March</b></button> <button class="say month-say" data-say="April"><b>A</b>pril</button> <button class="say month-say" data-say="May"><b>May</b></button> <button class="say month-say" data-say="June"><b>June</b></button> <button class="say month-say" data-say="July">Ju<b>ly</b></button> <button class="say month-say" data-say="August"><b>Au</b>gust</button> <button class="say month-say" data-say="September">Sep<b>tem</b>ber</button> <button class="say month-say" data-say="October">Oc<b>to</b>ber</button> <button class="say month-say" data-say="November">No<b>vem</b>ber</button> <button class="say month-say" data-say="December">De<b>cem</b>ber</button></div>
+      <div class="trap"><span class="trap-title">German traps</span>
+        <b>J</b> sounds like in <i>jeans</i> <span class="ipa">/dʒ/</span>: <button class="say" data-say="January">January</button> <button class="say" data-say="June">June</button> <button class="say" data-say="July">July</button>, not “Yuni, Yuli”.<br>
+        <b>Au</b>gust starts like <i>or</i>: <button class="say" data-say="August">August</button>, not “Ow-gust”.<br>
+        <b>month</b> has the quiet <b>th</b> <span class="ipa">/θ/</span>: <button class="say" data-say="month">month</button>. Tongue between your teeth!</div>
+    </div>
+    <div class="card" id="ex-h17-stress">
+      <div class="exercise-label hw">Listen and choose</div>
+      <h3>Press ▶. Which part is the loudest? Tap it.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Нажми ▶. Какая часть слова звучит громче всего (ударная)? Нажми на неё.</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>January: <span class="key"><b>Jan</b></span> u a ry</span></div>
+      <div class="two-col" style="--rows:4">
+      <div class="listen-q"><span class="num">1.</span><button class="say say-big" data-say="February" aria-label="Listen"></button><span class="word-choice" id="h17-st1" data-answer="Feb"><button class="word-choice-btn" onclick="selectWord(this)">Feb</button><button class="word-choice-btn" onclick="selectWord(this)">ru</button><button class="word-choice-btn" onclick="selectWord(this)">a</button><button class="word-choice-btn" onclick="selectWord(this)">ry</button></span></div>
+      <div class="listen-q"><span class="num">2.</span><button class="say say-big" data-say="April" aria-label="Listen"></button><span class="word-choice" id="h17-st2" data-answer="A"><button class="word-choice-btn" onclick="selectWord(this)">A</button><button class="word-choice-btn" onclick="selectWord(this)">pril</button></span></div>
+      <div class="listen-q"><span class="num">3.</span><button class="say say-big" data-say="July" aria-label="Listen"></button><span class="word-choice" id="h17-st3" data-answer="ly"><button class="word-choice-btn" onclick="selectWord(this)">Ju</button><button class="word-choice-btn" onclick="selectWord(this)">ly</button></span></div>
+      <div class="listen-q"><span class="num">4.</span><button class="say say-big" data-say="August" aria-label="Listen"></button><span class="word-choice" id="h17-st4" data-answer="Au"><button class="word-choice-btn" onclick="selectWord(this)">Au</button><button class="word-choice-btn" onclick="selectWord(this)">gust</button></span></div>
+      <div class="listen-q col-top"><span class="num">5.</span><button class="say say-big" data-say="September" aria-label="Listen"></button><span class="word-choice" id="h17-st5" data-answer="tem"><button class="word-choice-btn" onclick="selectWord(this)">Sep</button><button class="word-choice-btn" onclick="selectWord(this)">tem</button><button class="word-choice-btn" onclick="selectWord(this)">ber</button></span></div>
+      <div class="listen-q"><span class="num">6.</span><button class="say say-big" data-say="October" aria-label="Listen"></button><span class="word-choice" id="h17-st6" data-answer="to"><button class="word-choice-btn" onclick="selectWord(this)">Oc</button><button class="word-choice-btn" onclick="selectWord(this)">to</button><button class="word-choice-btn" onclick="selectWord(this)">ber</button></span></div>
+      <div class="listen-q"><span class="num">7.</span><button class="say say-big" data-say="November" aria-label="Listen"></button><span class="word-choice" id="h17-st7" data-answer="vem"><button class="word-choice-btn" onclick="selectWord(this)">No</button><button class="word-choice-btn" onclick="selectWord(this)">vem</button><button class="word-choice-btn" onclick="selectWord(this)">ber</button></span></div>
+      <div class="listen-q"><span class="num">8.</span><button class="say say-big" data-say="December" aria-label="Listen"></button><span class="word-choice" id="h17-st8" data-answer="cem"><button class="word-choice-btn" onclick="selectWord(this)">De</button><button class="word-choice-btn" onclick="selectWord(this)">cem</button><button class="word-choice-btn" onclick="selectWord(this)">ber</button></span></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-h17-stress')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-h17-stress')">Try again</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="exercise-label hw">Say and record</div>
+      <h3>Say all twelve months in order, without looking. Then say when your birthday is. Record yourself.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Назови все двенадцать месяцев по порядку, не подглядывая. Потом скажи, когда у тебя день рождения. Запиши себя.</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>January, February, March … December. <b>My birthday is in</b> May.</span></div>
+      <div class="rec"></div>
     </div>
   </section>
 
