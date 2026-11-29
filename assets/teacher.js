@@ -34,8 +34,8 @@ const STUDENTS = [
 // unitStarts = { first lesson number of a unit: unit index (0 = Starter) }; add a line when a new unit starts.
 const COURSES = {
   timofey: { book: 'Own it! 1', from: 'A1', to: 'A2', units: 9, unitStarts: { 15: 0, 18: 1 } },
-  matvey:  { book: 'Own it! 1', from: 'A1', to: 'A2', units: 9, unitStarts: {} },
-  ksyusha: { book: 'Speakout A2+', from: 'A2+', to: 'B1', units: 10, unitStarts: {} },
+  matvey:  { book: 'Own it! 1', from: 'A1', to: 'A2', units: 9, unitStarts: { 1: 6, 6: 7 } },
+  ksyusha: { book: 'Own it! 2', from: 'A2', to: 'A2+', units: 9, unitStarts: { 1: 2, 2: 3, 5: 4 } },
   polina:  { book: 'Лицей / olympiad', from: 'B2', to: 'C1', units: 1, unitStarts: {} }
 };
 const CEFR = ['Pre-A1', 'A1', 'A1+', 'A2', 'A2+', 'B1', 'B1+', 'B2', 'B2+', 'C1'];   // steps of half a level
