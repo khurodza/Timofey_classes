@@ -621,3 +621,21 @@ reports which page and tab is open.
   to work on, a "Next class" to-do checklist and free notes. Open to-dos also
   show as a sticky note on the student's dashboard and on their lessons in
   the schedule. Code: `assets/notes.js`.
+
+## Flashcards and the unit word lists
+
+- **`decks.js`** (site root) holds every deck: Own it! 1 Starter + Units 1–9 (target vocabulary of both
+  vocabulary pages + the Useful language / Everyday English phrases of each unit) and the topics of
+  Lessons 1–14. Card = `w` English, `t` Russian, `e` example, `p` word / phrase, `l` level.
+  Deck fields: `course` ('own' or 'early'), `unit` ('Starter', 1–9), `lesson` (where it is taught).
+- **`flashcards.html`** = the flashcard page (engine `flashcards.js`, copied from Polina's site):
+  Flashcards / Learn / Match / Test, one folder per unit, the current unit open (`CURRENT_UNIT` in the
+  page script: change it when a new unit starts). `flashcards.html?deck=u1-family` opens one deck.
+  Progress is saved on the device and sent to the teacher's dashboard (🃏 Flashcards) by `sync.js`.
+- **My Dictionary** shows the same decks under "Words from my lessons" (a folder per unit, 🔊, Hide
+  Russian test, link to the flashcards). His own words (+ Word) stay separate, in the Google Sheet.
+- **Sound:** `lessons/audio/words/<word>.m4a` (Kokoro af_bella); the browser voice only if a clip is missing.
+- **Automatic level** on the teacher dashboard: `COURSES` at the top of `assets/teacher.js`
+  (book, CEFR from → to, number of units, `unitStarts` = first lesson of each unit). Estimate = position
+  in the book, half a level up at ≥ 90 % right, down half a level at 60–75 %, a whole level under 60 %
+  (only after 30 answers). Add a `unitStarts` line when a new unit begins.

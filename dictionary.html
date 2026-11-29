@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>My Dictionary</title>
 <link rel="stylesheet" href="assets/style.css">
+<style>
+.cw-unit{margin:10px 0}
+.cw-unit > summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 16px;border:2px solid var(--border);border-radius:16px;background:var(--bg);font:800 17px/1.25 var(--font-head)}
+.cw-unit > summary::-webkit-details-marker{display:none}
+.cw-unit > summary small{margin-left:auto;color:var(--muted);font:600 14px var(--font-body)}
+.cw-unit[open] > summary{border-color:var(--blue)}
+.cw-deck{margin:16px 4px 22px}
+.cw-deck h4{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 8px;font:800 16px/1.3 var(--font-head);color:var(--blue-dark)}
+.cw-deck h4 a{font:700 14px var(--font-body)}
+</style>
 </head>
 <body>
 
@@ -42,10 +52,39 @@
     </div>
   </section>
 
+  <!-- Target words and useful phrases of every unit (Own it! 1) and of Lessons 1–14: drawn from decks.js -->
+  <section class="step">
+    <div class="card">
+      <span class="exercise-label">Words from my lessons · <span id="courseCount"></span></span>
+      <p>All the target words and useful phrases of every unit. Tap 🔊 to listen. <b>Hide Russian</b> turns a list into a test.</p>
+      <p class="ru-hint" lang="ru">Все главные слова и полезные фразы каждого раздела. Нажми 🔊, чтобы послушать. <b>Hide Russian</b> прячет перевод: проверь себя.</p>
+      <div id="courseWords"></div>
+    </div>
+  </section>
+
 </div>
 
 <footer class="site-footer">Translations suggested by <a href="https://mymemory.translated.net/">MyMemory</a> · Recordings from <a href="https://dictionaryapi.dev/">Free Dictionary API</a></footer>
 
+<script src="decks.js"></script>
+<script>
+  // folders: Starter, Units 1–9, Lessons 1–14 → each deck as a word list (flashcards.js draws the lists)
+  (function () {
+    const NAMES = { Starter: 'Starter Unit · Welcome!', 1: 'Unit 1 · Friends and family', 2: 'Unit 2 · That’s life!', 3: 'Unit 3 · School days',
+      4: 'Unit 4 · You are what you eat', 5: 'Unit 5 · What’s your style?', 6: 'Unit 6 · Sport for life', 7: 'Unit 7 · Amazing animals',
+      8: 'Unit 8 · Lost and found', 9: 'Unit 9 · Outdoor life', early: 'Lessons 1–14' };
+    const box = document.getElementById('courseWords'), keyOf = d => d.course === 'early' ? 'early' : d.unit;
+    document.getElementById('courseCount').textContent = DECKS.reduce((a, d) => a + d.cards.length, 0) + ' words and phrases';
+    [...new Set(DECKS.map(keyOf))].forEach(k => {
+      const decks = DECKS.filter(d => keyOf(d) === k), f = document.createElement('details');
+      f.className = 'cw-unit';
+      f.innerHTML = '<summary>📁 ' + NAMES[k] + '<small>' + decks.reduce((a, d) => a + d.cards.length, 0) + ' words</small></summary>' +
+        decks.map(d => '<div class="cw-deck"><h4>' + d.name + ' <a href="flashcards.html?deck=' + d.id + '#deckApp">🃏 Practise as flashcards →</a></h4><div class="fc-list" data-deck="' + d.id + '"></div></div>').join('');
+      box.appendChild(f);
+    });
+  })();
+</script>
+<script src="flashcards.js"></script>
 <script src="assets/name.js"></script>
 <script src="assets/dictionary.js"></script>
 </body>

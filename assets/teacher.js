@@ -29,6 +29,16 @@ const STUDENTS = [
   { id: 'matvey',  name: 'Matvey',  ru: 'Матвей',  female: false, site: '/Matvey_classes/',  color: '#C98E22' },
   { id: 'ksyusha', name: 'Ksyusha', ru: 'Ксюша',   female: true,  site: '/Ksyusha_classes/', color: '#3F8F86' }
 ];
+// Automatic level estimate (dashboard → "Estimated level"): where the student is in the coursebook
+// (from → to = the book's CEFR range, units = how many units it has) moved up or down by how well they answer.
+// unitStarts = { first lesson number of a unit: unit index (0 = Starter) }; add a line when a new unit starts.
+const COURSES = {
+  timofey: { book: 'Own it! 1', from: 'A1', to: 'A2', units: 9, unitStarts: { 15: 0, 18: 1 } },
+  matvey:  { book: 'Own it! 1', from: 'A1', to: 'A2', units: 9, unitStarts: {} },
+  ksyusha: { book: 'Speakout A2+', from: 'A2+', to: 'B1', units: 10, unitStarts: {} },
+  polina:  { book: 'Лицей / olympiad', from: 'B2', to: 'C1', units: 1, unitStarts: {} }
+};
+const CEFR = ['Pre-A1', 'A1', 'A1+', 'A2', 'A2+', 'B1', 'B1+', 'B2', 'B2+', 'C1'];   // steps of half a level
 const FIREBASE = {
   apiKey: 'AIzaSyAHX47UEkMuLtZS4LrxIKiFQtThG4beysQ',
   authDomain: 'english-classes-37405.firebaseapp.com',
@@ -61,6 +71,7 @@ function avatar(s, cls = '', withDot = true) {
 
 /* ---------------- state ---------------- */
 const presence = {}, pages = {}, seen = {}, notes = {}, extras = {}, moved = {}, sent = {}, reports = {}, siteLists = {}, tracking = {}, markedDone = {};
+const openDone = new Set();   // students whose Done folder is open
 const timeLog = {}, levels = {};   // active seconds per day (students/<id>/time) + the level you set (teacher/levels)
 const flash = {}, deckLists = {}, openDecks = new Set();   // flashcard progress + each site's decks.js
 STUDENTS.forEach(s => { pages[s.id] = {}; seen[s.id] = {}; notes[s.id] = {}; extras[s.id] = {}; moved[s.id] = {}; reports[s.id] = {}; markedDone[s.id] = {}; });
@@ -257,7 +268,23 @@ function renderCards(s) {
       ${group('no', '✗ Still learning', no)}${group('yes', '✓ Knows', yes)}${group('un', 'Not marked yet', unseen)}
     </details>` };
   }).sort((a, b) => b.at - a.at);
-  return `<h2 class="group-title fc-title">🃏 Flashcards</h2><p class="fc-help">What she marks in Flashcards mode (✓ Know / ✗ Still learning); a wrong answer in Test moves a word back to “still learning”. 🏆 = mastered in Learn mode. Point at a word to see its translation.</p>${deckCards.map(d => d.html).join('')}`;
+  return `<h2 class="group-title fc-title">🃏 Flashcards</h2><p class="fc-help">What the student marks in Flashcards mode (✓ Know / ✗ Still learning); a wrong answer in Test moves a word back to “still learning”. 🏆 = mastered in Learn mode. Point at a word to see its translation.</p>${deckCards.map(d => d.html).join('')}`;
+}
+
+/* ---------------- automatic level estimate ---------------- */
+function estimateLevel(sid, t) {
+  const c = COURSES[sid]; if (!c) return null;
+  const from = CEFR.indexOf(c.from), to = CEFR.indexOf(c.to);
+  const newest = Math.max(0, ...pageList(sid).filter(p => !p.hw && p.rec).map(p => pageNo(p.page)));
+  const starts = Object.keys(c.unitStarts).map(Number).sort((a, b) => a - b).filter(n => n <= newest);
+  const unit = starts.length ? c.unitStarts[starts[starts.length - 1]] : 0;
+  const pos = Math.min(1, unit / Math.max(1, c.units));                        // how far through the book
+  const enough = t.answered >= 30, acc = t.answered ? t.right / t.answered : 0;
+  const adj = !enough ? 0 : acc >= .9 ? .5 : acc >= .75 ? 0 : acc >= .6 ? -1 : -2;   // in half-level steps
+  const i = Math.max(0, Math.min(CEFR.length - 1, Math.round(from + (to - from) * pos + adj)));
+  const where = c.units > 1 ? (unit ? 'Unit ' + unit : 'Starter') + ' of ' + c.units : '';
+  return { level: CEFR[i], why: [c.book, where].filter(Boolean).join(' · ') + (enough ? ` · ${Math.round(acc * 100)}% right` : ' · too few answers yet'),
+    trend: adj > 0 ? '▲ answers above the book level' : adj < 0 ? '▼ answers below the book level' : enough ? '= on the book level' : '' };
 }
 
 /* ---------------- one student's dashboard ---------------- */
@@ -286,14 +313,15 @@ function renderDash() {
   const nx = ctx.nextLessonFor ? ctx.nextLessonFor(s.id) : null;
   const inDays = nx ? Math.round((new Date(new Date(nx.at).toDateString()) - new Date(new Date().toDateString())) / 864e5) : 0;
   const zoom = nx && ctx.zoomFor ? ctx.zoomFor(nx.e) : '';
-  const LEVELS = ['Pre-A1', 'A1', 'A1+', 'A2', 'A2+', 'B1', 'B1+', 'B2', 'B2+', 'C1'], lv = levels[s.id] || '';
+  const LEVELS = CEFR, lv = levels[s.id] || '', est = estimateLevel(s.id, t2);
   if (!(document.activeElement && document.activeElement.id === 'd-level')) $('d-tiles').innerHTML =
     ix('t-active', isLive(p) ? 'Online <small>now</small>' : lastAct ? ago(lastAct) : '—', 'Last active',
       isLive(p) ? esc(lastPage) : lastAct ? new Date(lastAct).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) + (lastPage ? ' · ' + esc(lastPage) : '') : 'not connected yet') +
     ix('t-time', dur(since), lastClass ? 'Time on site since class' : 'Time on site · 7 days',
       (lastClass ? 'after ' + new Date(lastClass.at).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) : 'no past class in the schedule') + spark) +
-    ix('t-level', `<select id="d-level" aria-label="English level"><option value="">set…</option>${LEVELS.map(l => `<option ${l === lv ? 'selected' : ''}>${l}</option>`).join('')}</select>`, 'Estimated level',
-      t2.answered ? `${pct(t2.right, t2.answered)}% right · ${t2.answered} answers` : 'your estimate · pick from the list') +
+    ix('t-level', est ? est.level : '—', 'Estimated level',
+      (est ? `auto · ${esc(est.why)}${est.trend ? '<br>' + est.trend : ''}` : 'no course set in COURSES') +
+      `<label class="t-lv-own">your view <select id="d-level" aria-label="Your estimate"><option value="">—</option>${LEVELS.map(l => `<option ${l === lv ? 'selected' : ''}>${l}</option>`).join('')}</select></label>`) +
     ix('t-next', nx ? (inDays === 0 ? 'Today' : inDays === 1 ? 'Tomorrow' : new Date(nx.at).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })) + `<small> ${ctx.fmtTime(nx.at)}</small>` : '—', 'Next class',
       nx ? `${ctx.fmtTime(nx.at, 'Europe/Moscow')} Moscow · ${nx.e.minutes || 60} min${inDays > 1 ? ' · in ' + inDays + ' days' : ''}${zoom ? ` · <a href="${esc(zoom)}" target="_blank" rel="noopener">Join&nbsp;Zoom&nbsp;↗</a>` : ''}` : '<a href="#/schedule">add it to the schedule</a>');
   const lvSel = $('d-level');
@@ -322,12 +350,16 @@ function renderDash() {
   };
   const now = list.filter(p => isTracked(s.id, p.page)).reverse(), earlier = list.filter(p => !isTracked(s.id, p.page));
   const col = (key, title) => { const items = now.filter(p => stage(p) === key);
-    return `<div class="col col-${key}"><h3>${title}<span>${items.length}</span></h3>${items.map(card).join('') || '<p class="col-empty">—</p>'}</div>`; };
+    const inner = items.map(card).join('') || '<p class="col-empty">—</p>';
+    // finished lessons sit in a folded folder so the list stays short (open/closed is remembered)
+    const body = key === 'done' && items.length ? `<details class="done-folder" data-sid="${s.id}" ${openDone.has(s.id) ? 'open' : ''}><summary>📁 ${items.length} finished · ${openDone.has(s.id) ? 'hide' : 'show'}</summary>${inner}</details>` : inner;
+    return `<div class="col col-${key}"><h3>${title}<span>${items.length}</span></h3>${body}</div>`; };
   $('d-pages').innerHTML = (now.length ? `<div class="board">${col('todo', 'To do')}${col('doing', 'In progress')}${col('done', 'Done')}</div>` : '')
     + (earlier.length ? `<details class="earlier"><summary class="group-title">Earlier lessons · not counted (${earlier.length})</summary><div class="pages">${earlier.map(card).join('')}</div></details>` : '')
     + (list.length ? '' : '<p class="empty">Loading the lessons…</p>');
   $('d-cards').innerHTML = renderCards(s);
   $('d-cards').querySelectorAll('.fc-deck').forEach(d => d.addEventListener('toggle', () => { d.open ? openDecks.add(s.id + d.dataset.deck) : openDecks.delete(s.id + d.dataset.deck); }));
+  $('d-pages').querySelectorAll('.done-folder').forEach(d => d.addEventListener('toggle', () => { d.open ? openDone.add(d.dataset.sid) : openDone.delete(d.dataset.sid); d.querySelector('summary').textContent = d.querySelector('summary').textContent.replace(/show|hide/, d.open ? 'hide' : 'show'); }));
   $('d-pages').querySelectorAll('[data-open]').forEach(b => b.onclick = () => { $('follow').checked = false; go('#/s/' + s.id + '/live'); showPage(s.id, b.dataset.open, b.dataset.path); });
   $('d-pages').querySelectorAll('[data-done]').forEach(b => b.onclick = () => set(ref(db, `teacher/done/${s.id}/${b.dataset.done}`), Date.now()).then(() => toast('Marked done')));
   $('d-pages').querySelectorAll('[data-undone]').forEach(b => b.onclick = () => remove(ref(db, `teacher/done/${s.id}/${b.dataset.undone}`)).then(() => toast('Back on the board')));
