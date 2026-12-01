@@ -604,6 +604,12 @@ reports which page and tab is open.
   (the layout is detected in `sync.js`: Timofey/Matvey → Homework tab,
   Polina → `#tab-hw`, Ksyusha and tab-less lessons → a "🏠 Homework" block at the
   end of the lesson page). Stored at `students/<id>/moved/<page>`.
+- **Flashcards for homework:** the pink bar at the top of the live view has a
+  **🃏 Flashcards for homework…** menu (decks from `decks.js`, by unit). Pick a deck →
+  a "Learn the new words" task appears first in that page's Homework (a Homework tab
+  is made if needed), one button per deck → `flashcards.html?deck=<id>`, with the
+  student's ✓ known / total and a progress bar. Pick it again (✓ in the menu) or ✕ on the
+  deck to take it off. Stored at `students/<id>/hwcards/<page>` (code: `sync.js` + `teacher.js`).
 - **Reset:** the whole page (dashboard or live view) or one task (hover a
   task in the live view → ↺ Reset task). The student's open page updates.
 - **Progress report** (Russian, printable): topics and skills per lesson
