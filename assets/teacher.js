@@ -151,13 +151,17 @@ function pageList(sid) {               // site pages + any page with saved answe
   const m = new Map((siteLists[sid] || []).map(p => [p.page, { ...p }]));
   Object.entries(pages[sid]).forEach(([page, r]) => { if (!m.has(page)) m.set(page, { page, path: r.path, title: r.title }); else if (!m.get(page).title) m.get(page).title = r.title; });
   return [...m.values()].map(p => ({ ...p, rec: pages[sid][p.page], hw: /homework|^hw-/.test(p.path + p.page) }))
-    .sort((a, b) => b.page.localeCompare(a.page, undefined, { numeric: true }));
+    .sort((a, b) => pageNo(b.page) - pageNo(a.page) || b.page.localeCompare(a.page, undefined, { numeric: true }));
 }
 const isNew = (sid, page) => { const r = pages[sid][page]; return !!(r && r.at > (seen[sid][page] || 0) && r.dev !== 'teacher'); };
 const newCount = sid => Object.keys(pages[sid]).filter(p => isNew(sid, p) && isTracked(sid, p)).length;
 // Counting starts at each student's newest lesson that existed when tracking began (and lessons after it);
 // work saved before that moment isn't counted. teacher/tracking/<id> = { from: lesson number, since: time }
-const pageNo = page => +((String(page).match(/\d+/) || [])[0] || 0);
+// lesson order: old numbers (lesson-07 = 7), then book-unit codes (lesson-1-2 = 1.2 → 1102), then exam / reserve (lesson-e-1, lesson-r-1)
+const pageNo = page => {
+  const p = String(page), u = p.match(/^lesson-(\d+)-(\d+)$/), x = p.match(/^lesson-([er])-?(\d+)$/i);
+  return u ? 1000 + u[1] * 100 + +u[2] : x ? (x[1].toLowerCase() === 'e' ? 3000 : 3100) + +x[2] : +((p.match(/\d+/) || [])[0] || 0);
+};
 function initTracking(sid) {
   if (tracking[sid] !== null || !siteLists[sid] || !siteLists[sid].length) return;   // already set, or not loaded yet
   const from = Math.max(...siteLists[sid].filter(p => !/homework|^hw-/.test(p.path + p.page)).map(p => pageNo(p.page)));
