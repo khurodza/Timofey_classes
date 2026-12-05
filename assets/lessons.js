@@ -665,6 +665,31 @@ function setupRecorders() {
 }
 
 /* ============================================================
+   WORD BOX: tap a word to cross it out (and tap again to bring it back)
+   <p class="word-row"><span class="key">dentist</span> … </p>
+   Words already crossed in the book (<s>…</s>) stay as they are.
+   ============================================================ */
+function crossKey(row, i, j) {
+  const box = row.closest('[id]');
+  return 'cross-' + (box ? box.id : 'page') + '-' + i + '-' + j;
+}
+function setupCrossOut() {
+  document.querySelectorAll('.word-row').forEach((row, i) => {
+    row.querySelectorAll('.key').forEach((k, j) => {
+      if (k.querySelector('s')) return;
+      const key = crossKey(row, i, j);
+      k.classList.add('cross-able');
+      k.title = 'Tap to cross out';
+      if (data[key]) k.classList.add('crossed');
+      k.addEventListener('click', () => {
+        const on = k.classList.toggle('crossed');
+        save({ [key]: on ? 1 : '' });
+      });
+    });
+  });
+}
+
+/* ============================================================
    INIT — runs on every lesson page
    ============================================================ */
 function initLesson() {
@@ -677,6 +702,7 @@ function initLesson() {
   restoreMatching();
   restoreTap();
   restoreWords();
+  setupCrossOut();
   setupAudio();
   setupRecorders();
   updateScoreBar();

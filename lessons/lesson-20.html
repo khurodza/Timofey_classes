@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 1.3 – Have got and possessive ’s</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* teacher-only notes: hidden on the student's page, shown inside teacher.html (sync.js adds html.watching) */
+.teacher-only{display:none}
+html.watching .teacher-only{display:block;margin-top:14px;background:#FDEAF2;border:2px dashed #D9628F;border-radius:var(--radius);padding:12px 16px;line-height:1.7;font-size:16px}
+.teacher-only .to-label{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#B0416C;margin-bottom:6px}
+.teacher-only b{color:#9A3F64}
+.teacher-only ul{margin:4px 0 0 20px}
+.sent-list .gap-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0;font-size:18px}
+.sent-list .word-choice{display:inline-flex;flex-wrap:wrap;gap:6px}
+.pic{display:block;width:100%;border-radius:18px;margin:12px 0;box-shadow:var(--shadow-sm)}
+.pic.small{max-width:420px;margin-left:auto;margin-right:auto}
+/* warm-up quiz show (engine from Lesson 10) */
+.wu-rounds.three{grid-template-columns:repeat(3,1fr)}
+.wu-clue{font:700 21px/1.4 var(--font-head);color:var(--ink);max-width:560px;margin:0 auto}
+/* two-minute challenge */
+.tm-box{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:12px 0}
+.tm-clock{font:800 44px/1 var(--font-head);color:var(--blue);min-width:120px;text-align:center;padding:10px 16px;border-radius:16px;background:var(--blue-soft)}
+.tm-clock.end{color:#fff;background:#E03E52;animation:quizPop .4s}
+.tm-score{display:flex;gap:12px;flex-wrap:wrap}
+.tm-score label{display:flex;align-items:center;gap:8px;font-weight:800}
+.tm-score input{width:70px}
+/* grammar tables */
+.gtab{width:100%;border-collapse:separate;border-spacing:0;border:2px solid #7B5CE6;border-radius:16px;overflow:hidden;margin:10px 0}
+.gtab th{background:#7B5CE6;color:#fff;font:800 16px/1.3 var(--font-head);padding:9px 12px;text-align:left}
+.gtab td{padding:9px 12px;border-top:1px solid var(--border);font-size:18px;vertical-align:middle}
+.gtab td + td,.gtab th + th{border-left:1px solid var(--border)}
+.gtab .sign{width:34px;text-align:center;font-weight:900;color:#7B5CE6;background:#F1ECFF}
+.gtab b{color:#5B3CC4}
+.gtab .say.sentence{font-size:17px;text-align:left}
+@media(max-width:600px){.gtab td{font-size:16px;padding:8px}}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.form-grid > div{background:var(--bg);border-radius:14px;padding:10px 14px;line-height:1.8}
+.form-grid small{display:block;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+@media(max-width:600px){.form-grid{grid-template-columns:1fr}}
+/* text with gaps */
+.gap-text{font-size:19px;line-height:2.1;background:#FDEEF3;border-radius:18px;padding:14px 18px;margin-top:12px}
+.gap-text .blank{width:130px}
+.gap-text .sign{font-weight:900;color:#B0416C}
+.band-title{font:800 30px/1.1 var(--font-head);color:#B0416C;margin:0 0 6px}
+/* ticks and crosses */
+.tick{color:var(--green);font-weight:900}.cross{color:#E03E52;font-weight:900}
+.wrong-s{text-decoration:line-through;text-decoration-color:#E03E52;text-decoration-thickness:2px;color:var(--muted)}
+/* letter snake (Finished?) */
+.snake{font:800 22px/1.6 var(--font-head);letter-spacing:.12em;word-break:break-all;background:#FDEEF3;border-radius:16px;padding:12px 16px;margin:10px 0;user-select:none}
+.snake span{cursor:pointer;border-radius:6px;padding:0 1px}
+.snake span.on{background:#FFD45C}
+/* picture letters (Workbook Ex 3) */
+.wo-line{flex-wrap:wrap}
+.pic-pick{display:inline-flex;gap:6px;margin-left:auto}
+.example-row .given{display:inline-block}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="back-home" href="../index.html">← All lessons</a>
+    <div class="hero-grid">
+      <div>
+        <h1>Lesson 1.3: Have got and possessive ’s</h1>
+        <p>Talk about what people have got: <i>I’ve got two sisters. He hasn’t got a guitar.</i> And show who things belong to: <i>Sheku’s cello, the parents’ names</i>.</p>
+        <div class="hero-badges">
+          <span class="badge">Lesson 1.3</span>
+          <span class="badge">Unit 1 · Friends and family</span>
+          <span class="badge">Student’s Book p. 13</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Own it! 1 Teacher’s Book p. 29 = Student’s Book p. 13 (Language in action: have got + possessive ’s).
+     Warm-up tab = Kanneh-Mason memory quiz show + TB Warmer (two-minute facts challenge).
+     Extras hidden until opened:
+       have got tab:   Grammar tutor p. 125 Ex 1 (x-u1-gt-have), Workbook p. 10 Ex 1–3 (x-u1-wb10-have), Finished? Ex 2 (x-u1-fin-have)
+       possessive tab: Grammar game (x-l20-game), Grammar tutor p. 125 Ex 3 (x-u1-gt-poss), Workbook p. 10 Ex 4–5 (x-u1-wb10-poss), Finished? Ex 1 (x-u1-fin-poss) -->
+<nav class="parts">
+  <div class="wrap">
+    <button class="part-tab" data-part="part-warm" onclick="showPart('part-warm')">Warm-up</button>
+    <button class="part-tab" data-part="part-have" onclick="showPart('part-have')">have got</button>
+    <button class="part-tab" data-part="part-poss" onclick="showPart('part-poss')">Possessive ’s</button>
+  </div>
+</nav>
+
+<!-- ══════════ Warm-up ══════════ -->
+<div class="lesson-part" id="part-warm">
+<nav class="chips">
+  <div class="wrap">
+    <a href="#w1">1 · Quiz show</a>
+    <a href="#w2">2 · Two-minute challenge</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section class="step" id="w1">
+    <div class="step-head">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-meta">Warm-up · Lesson 1.2 review · Game</div>
+        <h2>Kanneh-Mason Memory Quiz</h2>
+      </div>
+    </div>
+    <div class="card">
+      <div class="exercise-label">Game · Meet the Kanneh-Masons</div>
+      <h3>How much do you remember about the Kanneh-Mason family? Three rounds — answer fast and win points!</h3>
+      <p class="ru-hint" lang="ru" data-auto>Что ты помнишь о семье Каннех-Мейсон? Три раунда — отвечай быстро и зарабатывай очки!</p>
+
+      <div class="csr wu" id="wu">
+        <div class="csr-bar">
+          <span class="csr-round" id="wu-round">Kanneh-Mason Memory Quiz</span>
+          <span class="csr-dots" id="wu-dots"></span>
+          <span class="csr-score">⭐ <b id="wu-score">0</b></span>
+        </div>
+        <div class="wu-timer" id="wu-timer" hidden><i></i></div>
+
+        <div class="csr-screen" id="wu-start">
+          <div class="wu-rounds three">
+            <div class="wu-round-card"><span>🕵️</span><b>Who is it?</b></div>
+            <div class="wu-round-card"><span>✅</span><b>True or false?</b></div>
+            <div class="wu-round-card"><span>🎻</span><b>Whose instrument?</b></div>
+          </div>
+          <div class="csr-rules">
+            <p>Every round has <b>5 questions</b>. A right answer = <b>2 points</b>, a fast answer = <b>+1 bonus</b> ⚡. A wrong tap costs the bonus, so think first!</p>
+            <p class="ru-hint" lang="ru">В каждом раунде 5 вопросов. Правильный ответ = 2 очка, быстрый ответ = +1 бонус. Ошибка — и бонуса нет, так что сначала подумай!</p>
+          </div>
+          <button class="btn-accent csr-big" onclick="wuStart()">Start ▶</button>
+          <p class="csr-best" id="wu-best"></p>
+        </div>
+
+        <div class="csr-screen" id="wu-q" hidden>
+          <div class="wu-pic" id="wu-pic"></div>
+          <div class="wu-prompt" id="wu-prompt"></div>
+          <div class="wu-opts" id="wu-opts"></div>
+        </div>
+
+        <div class="csr-screen" id="wu-msg" hidden>
+          <div class="csr-msg-ico" id="wu-msg-ico">🎉</div>
+          <p class="csr-msg-text" id="wu-msg-text"></p>
+          <button class="btn-accent csr-big" id="wu-msg-btn">Next ▶</button>
+        </div>
+      </div>
+
+      <div class="teacher-only">
+        <div class="to-label">👩‍🏫 Teacher only · warm-up (5 min)</div>
+        Revises the Lesson 1.2 webpage. <b>Round 1</b>: a clue → which family member? <b>Round 2</b>: true or false? <b>Round 3</b>: <i>Sheku’s favourite instrument is the …</i> — this quietly shows the <b>possessive ’s</b> before you teach it. Questions are random (max. 45 points).
+        <ul>
+          <li>Ask him to read the clue / sentence aloud before tapping.</li>
+          <li>After a false answer in round 2, ask him to correct it: <i>They haven’t got guitars.</i></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" id="w2">
+    <div class="step-head">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-meta">Warm-up · Teacher’s Book p. 29</div>
+        <h2>Two-minute challenge</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-w2">
+      <h3>You and your teacher have two minutes. Write as many facts about the Kanneh-Mason family as you can. Who wins?</h3>
+      <p class="ru-hint" lang="ru" data-auto>У тебя и учителя две минуты. Напишите как можно больше фактов о семье Каннех-Мейсон. Кто победит?</p>
+      <div class="tm-box">
+        <div class="tm-clock" id="tm-clock">2:00</div>
+        <button class="btn-accent" id="tm-go" type="button">Start ⏱</button>
+        <button class="btn-ghost" id="tm-reset" type="button">Reset</button>
+      </div>
+      <div class="example-row"><span class="ex-tag">Example</span><span>They’ve got seven children.</span></div>
+      <textarea class="free-write" id="fw-w2" rows="6" placeholder="1. …&#10;2. …&#10;3. …"></textarea>
+      <div class="tm-score">
+        <label>Me: <input class="blank" id="w2-me" placeholder="0" autocomplete="off" inputmode="numeric"></label>
+        <label>My teacher: <input class="blank" id="w2-teacher" placeholder="0" autocomplete="off" inputmode="numeric"></label>
+      </div>
+      <p class="ru-hint" lang="ru">Запиши, сколько правильных фактов у тебя и у учителя.</p>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 29 · Warmer</div>Teams (here: he vs you) have two minutes to remember as many facts about the Kanneh-Mason family as they can. The side with the most correct facts wins. Tip: write fewer facts than him, or make one of yours wrong so he can catch it.</div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<!-- ══════════ have got: Teacher’s Book p. 29 (Student’s Book p. 13, left column) ══════════ -->
+<div class="lesson-part" id="part-have">
+<nav class="chips">
+  <div class="wrap">
+    <a href="#h1">1 · Video 1.2</a>
+    <a href="#h2">2 · The rule</a>
+    <a href="#h3">3 · Circle</a>
+    <a href="#h4">4 · ✓ or ✗</a>
+    <a href="#h5">5 · A Band of Sisters</a>
+    <a href="#h6" data-extra="x-u1-gt-have">+ · Grammar tutor</a>
+    <a href="#h7" data-extra="x-u1-wb10-have">+ · Workbook</a>
+    <a href="#h8" data-extra="x-u1-fin-have">+ · Finished?</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section class="step" id="h1">
+    <div class="step-head">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 13 · Watch video 1.2</div>
+        <h2>True or false?</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-h1">
+      <h3>Watch the video. True or false?</h3>
+      <p class="ru-hint" lang="ru" data-auto>Посмотри видео. Верно или неверно?</p>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline>
+          <source src="video/unit1-have-got.mp4" type="video/mp4">
+          <track kind="subtitles" src="video/unit1-have-got.vtt" srclang="en" label="English">
+        </video>
+      </div>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">1.</span> Tess has got two brothers. <span class="word-choice" id="h1-1" data-answer="False"><button class="word-choice-btn" onclick="selectWord(this)">True</button><button class="word-choice-btn" onclick="selectWord(this)">False</button></span></p>
+        <p class="gap-line"><span class="num">2.</span> Marco has got a big family. <span class="word-choice" id="h1-2" data-answer="True"><button class="word-choice-btn" onclick="selectWord(this)">True</button><button class="word-choice-btn" onclick="selectWord(this)">False</button></span></p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-h1')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-h1')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 29 · Video 1.2</div>Key: 1 <b>false</b> (Tess hasn’t got any brothers. She’s got two sisters.) · 2 <b>true</b>. If he did the Video 1.2 extra in Lesson 1.2 (flipped class), just check quickly.</div>
+    </div>
+  </section>
+
+  <section class="step" id="h2">
+    <div class="step-head">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 13 · Language in action</div>
+        <h2><i>have got</i>: yes and no</h2>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Look at the table. Tap a sentence to hear it. Say it after the speaker.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Посмотри на таблицу. Нажми на предложение, чтобы услышать его. Повтори за диктором.</p>
+      <table class="gtab">
+        <tr><th></th><th>I / You / We / They</th><th>He / She / It</th></tr>
+        <tr><td class="sign">+</td><td><button class="say sentence" data-say="I’ve got a lot of friends." data-file="l20-t1">I<b>’ve got</b> a lot of friends.</button></td><td><button class="say sentence" data-say="She’s got two sisters." data-file="l20-t3">She<b>’s got</b> two sisters.</button></td></tr>
+        <tr><td class="sign">−</td><td><button class="say sentence" data-say="I haven’t got any brothers or sisters." data-file="l20-t2">I <b>haven’t got</b> any brothers or sisters.</button></td><td><button class="say sentence" data-say="My friend Tess hasn’t got any brothers." data-file="l20-t4">My friend Tess <b>hasn’t got</b> any brothers.</button></td></tr>
+      </table>
+      <div class="form-grid">
+        <div><small>I / you / we / they</small><span class="key">have got = ’ve got</span><br><span class="key">have not got = haven’t got</span></div>
+        <div><small>he / she / it</small><span class="key">has got = ’s got</span><br><span class="key">has not got = hasn’t got</span></div>
+      </div>
+      <div class="tip rule"><span class="tip-title">have got = у меня есть</span><b>I’ve got</b> a cat. = У меня есть кошка. &nbsp; <b>She hasn’t got</b> a bike. = У неё нет велосипеда.</div>
+      <div class="tip"><span class="tip-title">Buzz like a bee! 🐝</span>The <b>s</b> in <i>has</i> and <i>’s got</i> sounds like <span class="ipa">/z/</span>: <span class="key">has /hæz/</span> <span class="key">she’s /ʃiːz/</span></div>
+      <p class="ru-hint" lang="ru">Буква s в has и ’s got звучит как /z/ — звонко, как жужжит пчела.</p>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 29 · Ex 1 ★★★</div>Point out that the -s in <i>has</i> is a /z/ sound. Drill the sentences in the table (the sound buttons help). Note: <i>any</i> after negatives (<i>haven’t got <b>any</b> brothers</i>).</div>
+    </div>
+  </section>
+
+  <section class="step" id="h3">
+    <div class="step-head">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 13 · Exercise 1</div>
+        <h2>Circle the correct form</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-h3">
+      <div class="exercise-label">Exercise 1</div>
+      <h3>Choose the correct form of <i>have got</i>. Check your answers in the webpage on page 12 (Lesson 1.2).</h3>
+      <p class="ru-hint" lang="ru" data-auto>Выбери правильную форму have got. Проверь ответы по тексту на странице 12 (урок 1.2).</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>1. Mariatu Kanneh-Mason <b>has got</b> four sisters.</span></div>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">2.</span> The Kanneh-Masons <span class="word-choice" id="h3-2" data-answer="haven’t got"><button class="word-choice-btn" onclick="selectWord(this)">have got</button><button class="word-choice-btn" onclick="selectWord(this)">haven’t got</button></span> any guitars.</p>
+        <p class="gap-line"><span class="num">3.</span> Jeneba <span class="word-choice" id="h3-3" data-answer="’s got"><button class="word-choice-btn" onclick="selectWord(this)">’s got</button><button class="word-choice-btn" onclick="selectWord(this)">hasn’t got</button></span> good marks in her piano exams.</p>
+        <p class="gap-line"><span class="num">4.</span> Mariatu <span class="word-choice" id="h3-4" data-answer="hasn’t got"><button class="word-choice-btn" onclick="selectWord(this)">’s got</button><button class="word-choice-btn" onclick="selectWord(this)">hasn’t got</button></span> an album.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-h3')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-h3')">Try again</button>
+      </div>
+      <p style="margin-top:12px"><a href="lesson-19.html#part-read">📖 Open the webpage (Lesson 1.2)</a></p>
+      <div class="tip class-note"><span class="tip-title">In class: one more!</span>Say the right sentence, then add one more: <span class="key">Mariatu has got four sisters.</span> → <span class="key">She’s got two brothers.</span></div>
+      <p class="ru-hint" lang="ru">Скажи правильное предложение и добавь ещё одно своё.</p>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 29 · Ex 1</div>Key: 1 has got · 2 haven’t got · 3 ’s got · 4 hasn’t got. In pairs: one says the correct sentence, the other makes an extra sentence (<i>She’s got two brothers.</i>). Continue with 2–4.</div>
+    </div>
+  </section>
+
+  <section class="step" id="h4">
+    <div class="step-head">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 13 · Exercise 2</div>
+        <h2>Tick or cross?</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-h4">
+      <div class="exercise-label">Exercise 2</div>
+      <h3>Complete the sentences with <i>has / have (not) got</i>.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Закончи предложения: has / have got или hasn’t / haven’t got.</p>
+      <div class="tip"><span class="tip-title">✓ and ✗</span><span class="tick">✓</span> = yes (+) &nbsp; <span class="cross">✗</span> = no (−)</div>
+      <div class="example-row"><span class="ex-tag">Example</span><span>1. My best friend <b>’s got</b> <span class="tick">✓</span> three sisters.</span></div>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">2.</span> Their grandparents <input class="blank" id="h4-2" data-answer="haven’t got|have not got" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:150px;max-width:100%"> <span class="cross">✗</span> a car.</p>
+        <p class="gap-line"><span class="num">3.</span> Your parents <input class="blank" id="h4-3" data-answer="have got|’ve got" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:150px;max-width:100%"> <span class="tick">✓</span> two nephews.</p>
+        <p class="gap-line"><span class="num">4.</span> I <input class="blank" id="h4-4" data-answer="haven’t got|have not got" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:150px;max-width:100%"> <span class="cross">✗</span> any cousins.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-h4')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-h4')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 29 · Ex 2 ★</div>Key: 2 haven’t got · 3 have got · 4 haven’t got. Clarify that a tick means positive and a cross means negative.</div>
+    </div>
+  </section>
+
+  <section class="step" id="h5">
+    <div class="step-head">
+      <div class="step-num">5</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 13 · 1.04</div>
+        <h2>A Band of Sisters</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-h5">
+      <div class="exercise-label">Exercise 3 · 1.04</div>
+      <h3>Complete the text with the correct form of <i>have got</i>. Listen and check.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Заполни пропуски правильной формой have got. Послушай и проверь.</p>
+      <div class="tip"><span class="tip-title">One or more?</span>Find who the sentence is about. <b>They / the band / she?</b> One person or thing → <span class="key">has</span>, more → <span class="key">have</span>.</div>
+      <p class="ru-hint" lang="ru">Найди, о ком предложение. Один человек или предмет → has, несколько → have.</p>
+      <img class="pic small" src="images/family/haim.jpg" alt="The three Haim sisters on stage with guitars">
+      <div class="gap-text">
+        <div class="band-title">A Band of Sisters</div>
+        Alana, Danielle and Este Haim are sisters and they’re from California. They <b>haven’t got</b> <span class="sign">(−)</span> any brothers. They’re great musicians and they
+        <input class="blank" id="h5-2" data-answer="’ve got|have got" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="sign">(+)</span> a rock band – Haim. The band
+        <input class="blank" id="h5-3" data-answer="hasn’t got|has not got" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="sign">(−)</span> any men in it. Danielle’s the singer and she
+        <input class="blank" id="h5-4" data-answer="’s got|has got" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="sign">(+)</span> a guitar too. Alana’s favourite instruments are the piano and the guitar. Alana, Danielle and Este
+        <input class="blank" id="h5-5" data-answer="have got|’ve got" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="sign">(+)</span> three albums. They
+        <input class="blank" id="h5-6" data-answer="’ve got|have got" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="sign">(+)</span> more than 2 million fans on social media and all over the world. They
+        <input class="blank" id="h5-7" data-answer="’ve got|have got" autocomplete="off" autocapitalize="off" spellcheck="false"> <span class="sign">(+)</span> a lot of famous friends – for example, Taylor Swift.
+      </div>
+      <div class="audio-wrap" style="margin-top:14px"><audio controls preload="metadata"><source src="audio/lesson-20-1-04.m4a" type="audio/mp4">Your browser does not support audio.</audio></div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-h5')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-h5')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 29 · Ex 3 · 1.04 ★</div>Key: 2 ’ve got · 3 hasn’t got · 4 ’s got · 5 have got · 6 ’ve got · 7 ’ve got (full forms accepted too). He can underline singular and plural subjects in different colours first. Audioscript SB p. 124.</div>
+    </div>
+  </section>
+
+  <section class="step" id="h6" data-extra="x-u1-gt-have">
+    <div class="step-head">
+      <div class="step-num plus">+</div>
+      <div>
+        <div class="step-meta">Grammar tutor p. 125 · Exercise 1 <span class="extra-badge">extra</span></div>
+        <h2>Paulo and Aline</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-h6">
+      <h3>Look at the table and complete the text with the correct form of <i>have got</i>. Use short forms where possible.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Посмотри на таблицу и закончи текст правильной формой have got. Где можно, используй краткие формы.</p>
+      <table class="gtab" style="max-width:420px">
+        <tr><th></th><th>Paulo</th><th>Aline</th></tr>
+        <tr><td>sisters</td><td>1</td><td>2</td></tr>
+        <tr><td>brothers</td><td>0</td><td>1</td></tr>
+        <tr><td>cousins</td><td>4</td><td>4</td></tr>
+        <tr><td>blue eyes</td><td class="tick">✓</td><td class="cross">✗</td></tr>
+        <tr><td>pet</td><td class="cross">✗</td><td class="cross">✗</td></tr>
+      </table>
+      <div class="gap-text" style="background:var(--bg)">
+        Paulo <b>’s got</b> one sister, her name is Bertha. He
+        <input class="blank" id="h6-2" data-answer="hasn’t got|has not got" autocomplete="off" autocapitalize="off" spellcheck="false"> any brothers. He
+        <input class="blank" id="h6-3" data-answer="’s got|has got" autocomplete="off" autocapitalize="off" spellcheck="false"> blue eyes. Aline
+        <input class="blank" id="h6-4" data-answer="’s got|has got" autocomplete="off" autocapitalize="off" spellcheck="false"> two sisters and one brother. She
+        <input class="blank" id="h6-5" data-answer="hasn’t got|has not got" autocomplete="off" autocapitalize="off" spellcheck="false"> blue eyes. Paulo and Aline
+        <input class="blank" id="h6-6" data-answer="’ve got|have got" autocomplete="off" autocapitalize="off" spellcheck="false"> four cousins. They
+        <input class="blank" id="h6-7" data-answer="haven’t got|have not got" autocomplete="off" autocapitalize="off" spellcheck="false"> a pet.
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-h6')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-h6')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 Key</div>2 hasn’t got · 3 ’s got · 4 ’s got · 5 hasn’t got · 6 ’ve got · 7 haven’t got</div>
+    </div>
+  </section>
+
+  <section class="step" id="h7" data-extra="x-u1-wb10-have">
+    <div class="step-head">
+      <div class="step-num plus">+</div>
+      <div>
+        <div class="step-meta">Workbook p. 10 · Homework in TB p. 29 <span class="extra-badge">extra</span></div>
+        <h2>Workbook p. 10: <i>have got</i></h2>
+      </div>
+    </div>
+    <div class="card" id="ex-wb10-1">
+      <div class="exercise-label hw">Workbook · Exercise 1</div>
+      <h3>Choose the correct options.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Выбери правильные варианты.</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>1. Richard and Helen <b>have</b> got six children.</span></div>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">2.</span> My grandma <span class="word-choice" id="wb10-1-2" data-answer="has"><button class="word-choice-btn" onclick="selectWord(this)">have</button><button class="word-choice-btn" onclick="selectWord(this)">has</button></span> got a red car.</p>
+        <p class="gap-line"><span class="num">3.</span> I <span class="word-choice" id="wb10-1-3" data-answer="haven’t"><button class="word-choice-btn" onclick="selectWord(this)">haven’t</button><button class="word-choice-btn" onclick="selectWord(this)">hasn’t</button></span> got a big family.</p>
+        <p class="gap-line"><span class="num">4.</span> My dad <span class="word-choice" id="wb10-1-4" data-answer="hasn’t"><button class="word-choice-btn" onclick="selectWord(this)">haven’t</button><button class="word-choice-btn" onclick="selectWord(this)">hasn’t</button></span> got any cousins.</p>
+        <p class="gap-line"><span class="num">5.</span> My friend’s parents <span class="word-choice" id="wb10-1-5" data-answer="have"><button class="word-choice-btn" onclick="selectWord(this)">have</button><button class="word-choice-btn" onclick="selectWord(this)">has</button></span> got a big house.</p>
+        <p class="gap-line"><span class="num">6.</span> Uncle David <span class="word-choice" id="wb10-1-6" data-answer="hasn’t"><button class="word-choice-btn" onclick="selectWord(this)">haven’t</button><button class="word-choice-btn" onclick="selectWord(this)">hasn’t</button></span> got any children.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-wb10-1')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-wb10-1')">Try again</button>
+      </div>
+    </div>
+
+    <div class="card" id="ex-wb10-2">
+      <div class="exercise-label hw">Workbook · Exercise 2</div>
+      <h3>Complete the text with the correct form of <i>have got</i>.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Заполни пропуски правильной формой have got.</p>
+      <div class="gap-text" style="background:var(--bg)">
+        My name is Claudia. I’m from Mexico but I live in Australia with my family. I <b>’ve got</b> a big family. I
+        <input class="blank" id="wb10-2-2" data-answer="’ve got|have got" autocomplete="off" autocapitalize="off" spellcheck="false"> five brothers and two sisters. My parents
+        <input class="blank" id="wb10-2-3" data-answer="’ve got|have got" autocomplete="off" autocapitalize="off" spellcheck="false"> a big house – it’s perfect for a big family! My dad’s name is Javier. He
+        <input class="blank" id="wb10-2-4" data-answer="’s got|has got" autocomplete="off" autocapitalize="off" spellcheck="false"> lots of brothers and sisters, too. My mum is called Sandra. She
+        <input class="blank" id="wb10-2-5" data-answer="’s got|has got" autocomplete="off" autocapitalize="off" spellcheck="false"> a brother in Mexico – that’s my Uncle Sergio. I
+        <input class="blank" id="wb10-2-6" data-answer="haven’t got|have not got" autocomplete="off" autocapitalize="off" spellcheck="false"> any aunts or uncles in Australia. They’re all in different countries. My best friend, Helen, is Australian. She
+        <input class="blank" id="wb10-2-7" data-answer="hasn’t got|has not got" autocomplete="off" autocapitalize="off" spellcheck="false"> any brothers or sisters, it’s only her! She
+        <input class="blank" id="wb10-2-8" data-answer="’s got|has got" autocomplete="off" autocapitalize="off" spellcheck="false"> a small family, but they’re good fun! 🙂
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-wb10-2')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-wb10-2')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 Key</div>2 ’ve got · 3 ’ve got · 4 ’s got · 5 ’s got · 6 haven’t got · 7 hasn’t got · 8 ’s got</div>
+    </div>
+
+    <div class="card" id="ex-wb10-3">
+      <div class="exercise-label hw">Workbook · Exercise 3</div>
+      <h3>Put the words in the correct order to make sentences. Then match them with pictures a–e.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Составь предложения из слов. Потом подбери к ним картинки a–e.</p>
+      <img class="pic" src="images/family/wb10-pictures.jpg" alt="Pictures a–e: a rabbits and cats, b a girl thinking of a bike, c a classroom with two boards, d an old man thinking of a phone, e three friends">
+      <div class="example-row"><span class="ex-tag">Example</span><span>1. bike / I / haven’t / a / got → <b>I haven’t got a bike.</b> → <b>b</b></span></div>
+      <div class="wo-line"><span class="num">2.</span><div class="wo-q" id="wo-wb10-2" data-answer="My grandad hasn’t got a mobile phone ."><span class="wo-tile">My</span><span class="wo-tile">got</span><span class="wo-tile">grandad</span><span class="wo-tile">hasn’t</span><span class="wo-tile">a</span><span class="wo-tile">mobile phone</span><span class="wo-tile">.</span></div>
+        <span class="word-choice pic-pick" id="wb10-3-2" data-answer="d"><button class="word-choice-btn" onclick="selectWord(this)">a</button><button class="word-choice-btn" onclick="selectWord(this)">c</button><button class="word-choice-btn" onclick="selectWord(this)">d</button><button class="word-choice-btn" onclick="selectWord(this)">e</button></span></div>
+      <div class="wo-line"><span class="num">3.</span><div class="wo-q" id="wo-wb10-3" data-answer="We’ve got four pets at home !"><span class="wo-tile">home</span><span class="wo-tile">!</span><span class="wo-tile">We’ve</span><span class="wo-tile">pets</span><span class="wo-tile">at</span><span class="wo-tile">four</span><span class="wo-tile">got</span></div>
+        <span class="word-choice pic-pick" id="wb10-3-3" data-answer="a"><button class="word-choice-btn" onclick="selectWord(this)">a</button><button class="word-choice-btn" onclick="selectWord(this)">c</button><button class="word-choice-btn" onclick="selectWord(this)">d</button><button class="word-choice-btn" onclick="selectWord(this)">e</button></span></div>
+      <div class="wo-line"><span class="num">4.</span><div class="wo-q" id="wo-wb10-4" data-answer="I’ve got two best friends at school ."><span class="wo-tile">best friends</span><span class="wo-tile">at</span><span class="wo-tile">school</span><span class="wo-tile">two</span><span class="wo-tile">I’ve</span><span class="wo-tile">got</span><span class="wo-tile">.</span></div>
+        <span class="word-choice pic-pick" id="wb10-3-4" data-answer="e"><button class="word-choice-btn" onclick="selectWord(this)">a</button><button class="word-choice-btn" onclick="selectWord(this)">c</button><button class="word-choice-btn" onclick="selectWord(this)">d</button><button class="word-choice-btn" onclick="selectWord(this)">e</button></span></div>
+      <div class="wo-line"><span class="num">5.</span><div class="wo-q" id="wo-wb10-5" data-answer="My classroom’s got two boards ."><span class="wo-tile">My</span><span class="wo-tile">two</span><span class="wo-tile">got</span><span class="wo-tile">boards</span><span class="wo-tile">classroom’s</span><span class="wo-tile">.</span></div>
+        <span class="word-choice pic-pick" id="wb10-3-5" data-answer="c"><button class="word-choice-btn" onclick="selectWord(this)">a</button><button class="word-choice-btn" onclick="selectWord(this)">c</button><button class="word-choice-btn" onclick="selectWord(this)">d</button><button class="word-choice-btn" onclick="selectWord(this)">e</button></span></div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWordOrder('ex-wb10-3');checkWords('ex-wb10-3')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWordOrder('ex-wb10-3');resetWords('ex-wb10-3')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 Key</div>2 My grandad hasn’t got a mobile phone. (d) · 3 We’ve got four pets at home! (a) · 4 I’ve got two best friends at school. (e) · 5 My classroom’s got two boards. (c)</div>
+    </div>
+  </section>
+
+  <section class="step" id="h8" data-extra="x-u1-fin-have">
+    <div class="step-head">
+      <div class="step-num plus">+</div>
+      <div>
+        <div class="step-meta">Resources · Unit 1 Finished? · Exercise 2 <span class="extra-badge">extra</span></div>
+        <h2>What has Jack got?</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-h8">
+      <h3>Find the things and family members Jack has got in the letter snake. Tap the letters. Then complete the sentences.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Найди в «змейке» из букв вещи и родственников, которые есть у Джека. Нажимай на буквы. Потом закончи предложения.</p>
+      <div class="snake" id="snake">sbsykmfootballsiscvkuncleauntnotboiknmcousinrtionhugphonesideh</div>
+      <div class="example-row"><span class="ex-tag">Example</span><span>1. He <b>’s got</b> a football. &nbsp; 2. He <b>hasn’t got</b> a sister.</span></div>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">3.</span> He <input class="blank" id="h8-3" data-answer="’s got|has got" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"> an aunt.</p>
+        <p class="gap-line"><span class="num">4.</span> He <input class="blank" id="h8-4" data-answer="hasn’t got|has not got" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"> a notebook.</p>
+        <p class="gap-line"><span class="num">5.</span> He <input class="blank" id="h8-5" data-answer="hasn’t got|has not got" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"> a dictionary.</p>
+        <p class="gap-line"><span class="num">6.</span> He <input class="blank" id="h8-6" data-answer="’s got|has got" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"> a phone.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-h8')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-h8')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 Key</div>In the snake: football, uncle, aunt, cousin, phone. 3 ’s got · 4 hasn’t got · 5 hasn’t got · 6 ’s got. Follow-up: <i>He’s got an uncle and a cousin, too.</i></div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<!-- ══════════ Possessive ’s: Teacher’s Book p. 29 (Student’s Book p. 13, right column) ══════════ -->
+<div class="lesson-part" id="part-poss">
+<nav class="chips">
+  <div class="wrap">
+    <a href="#p1">1 · The rule</a>
+    <a href="#p2">2 · ’s or s’?</a>
+    <a href="#p3">3 · Use it!</a>
+    <a href="#p4">4 · Find the false one</a>
+    <a href="#p5" data-extra="x-l20-game">+ · Grammar game</a>
+    <a href="#p6" data-extra="x-u1-gt-poss">+ · Grammar tutor</a>
+    <a href="#p7" data-extra="x-u1-wb10-poss">+ · Workbook</a>
+    <a href="#p8" data-extra="x-u1-fin-poss">+ · Finished?</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section class="step" id="p1">
+    <div class="step-head">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 13 · Possessive ’s · Exercise 4</div>
+        <h2>Whose is it?</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-p1">
+      <h3>Look at the table. Tap a sentence to hear it.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Посмотри на таблицу. Нажми на предложение, чтобы услышать его.</p>
+      <table class="gtab">
+        <tr><th>Singular nouns <small>(one)</small></th><th>Regular plural nouns <small>(more than one)</small></th></tr>
+        <tr><td><button class="say sentence" data-say="Sheku’s favourite instrument is the cello." data-file="l20-t5">Sheku<b>’s</b> favourite instrument is the cello.</button></td><td><button class="say sentence" data-say="The parents’ names are Stuart and Kadiatu." data-file="l20-t6">The parent<b>s’</b> names are Stuart and Kadiatu.</button></td></tr>
+      </table>
+      <div class="exercise-label">Exercise 4</div>
+      <h3>Look at the table and choose the correct answers.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Посмотри на таблицу и выбери правильные ответы.</p>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">1.</span> We use <span class="word-choice" id="p1-1" data-answer="’s"><button class="word-choice-btn" onclick="selectWord(this)">’s</button><button class="word-choice-btn" onclick="selectWord(this)">s’</button></span> to show something belongs to <b>one</b> person.</p>
+        <p class="gap-line"><span class="num">2.</span> We use <span class="word-choice" id="p1-2" data-answer="s’"><button class="word-choice-btn" onclick="selectWord(this)">’s</button><button class="word-choice-btn" onclick="selectWord(this)">s’</button></span> to show something belongs to <b>more than one</b> person.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-p1')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-p1')">Try again</button>
+      </div>
+      <div class="tip rule"><span class="tip-title">’s = чей?</span><span class="key">Sheku’s cello</span> = виолончель Шеку. <span class="key">the boys’ names</span> = имена мальчиков. Один → <b>’s</b>, много (на -s) → <b>s’</b>.</div>
+      <div class="tip"><span class="tip-title">Careful! Two different ’s</span><span class="key">She<b>’s got</b> a cello.</span> = She <b>has</b> got. &nbsp; <span class="key">Sheku<b>’s</b> cello</span> = the cello of Sheku — not <i>has</i>!</div>
+      <p class="ru-hint" lang="ru">She’s got = she has got. А Sheku’s cello — это «чья?», здесь ’s не значит has.</p>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 29 · Ex 4</div>Key: 1 ’s · 2 s’. Point out where the apostrophe goes in each column. Elicit possessives with his name and things around him: <i>Timofey’s favourite instrument is the …, Mum’s phone, my cat’s name</i>.</div>
+    </div>
+  </section>
+
+  <section class="step" id="p2">
+    <div class="step-head">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 13 · Exercise 5</div>
+        <h2>’s or s’?</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-p2">
+      <div class="exercise-label">Exercise 5</div>
+      <h3>Complete the sentences with the words in brackets and <i>’s</i> or <i>s’</i>.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Закончи предложения словами в скобках с ’s или s’.</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>1. <span class="given">Isata’s</span> favourite instrument is the piano. (Isata)</span></div>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">2.</span> Kadiatu is <span class="cue-input"><span class="cue-lab">Stuart</span><input class="blank" id="p2-2" data-answer="Stuart’s" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false"></span> wife.</p>
+        <p class="gap-line"><span class="num">3.</span> The Kanneh-Mason <span class="cue-input"><span class="cue-lab">girl</span><input class="blank" id="p2-3" data-answer="girls’" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false"></span> names are Mariatu, Isata, Konya, Jeneba and Aminata.</p>
+        <p class="gap-line"><span class="num">4.</span> The <span class="cue-input"><span class="cue-lab">boy</span><input class="blank" id="p2-4" data-answer="boys’" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false"></span> names are Sheku and Braimah.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-p2')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-p2')">Try again</button>
+      </div>
+      <div class="tip class-note"><span class="tip-title">In class: so who is Stuart?</span>Kadiatu is Stuart’s wife. So Stuart is <span class="key">Kadiatu’s husband</span>.</div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 29 · Ex 5</div>Key: 2 Stuart’s · 3 girls’ · 4 boys’. Point out that the possessive ’s is not a short form of <i>has</i>. Elicit extra information: <i>Kadiatu is Stuart’s wife. So, Stuart is … (Kadiatu’s husband).</i> Grammar tutor p. 125 = hidden extra below.</div>
+    </div>
+  </section>
+
+  <section class="step" id="p3">
+    <div class="step-head">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 13 · Use it! · Exercise 6</div>
+        <h2>True or false about me</h2>
+      </div>
+    </div>
+    <div class="card">
+      <div class="exercise-label">Exercise 6 · Use it!</div>
+      <h3>Write true and false sentences with <i>’s</i> or <i>s’</i> and <i>have got</i>. Use the ideas below or your own ideas.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Напиши правдивые и ложные предложения с ’s или s’ и have got. Используй идеи ниже или свои.</p>
+      <p class="word-row"><span class="key">My …’s name is …</span> <span class="key">… got …</span> <span class="key">I haven’t got …</span></p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>My cousins’ house is pink. They’ve got a garden.</span></div>
+      <div class="tip"><span class="tip-title">Need ideas?</span><span class="key">house</span> <span class="key">garden</span> <span class="key">pet</span> <span class="key">bike</span> <span class="key">phone</span> <span class="key">classroom</span> <span class="key">board</span> <span class="key">computer</span></div>
+      <textarea class="free-write" id="fw-p3" rows="5" placeholder="1. My …’s name is …&#10;2. My … has got …&#10;3. I haven’t got …&#10;4. …"></textarea>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 29 · Ex 6 ★</div>Support him by eliciting a few nouns related to houses and classrooms (ideas box).</div>
+    </div>
+  </section>
+
+  <section class="step" id="p4">
+    <div class="step-head">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 13 · Exercise 7</div>
+        <h2>Find the false sentence!</h2>
+      </div>
+    </div>
+    <div class="card">
+      <div class="exercise-label">Exercise 7</div>
+      <h3>Take turns to say your sentences. Guess the false ones.</h3>
+      <p class="ru-hint" lang="ru" data-auto>По очереди говорите свои предложения. Угадайте, какие из них ложные.</p>
+      <div class="dialogue">
+        <span class="dl-name">A</span>
+        <p class="dl-text">My mum’s name is Sandra.</p>
+        <span class="dl-name two">B</span>
+        <p class="dl-text">False! Your mum’s name is Emma.</p>
+      </div>
+      <div class="tip class-note"><span class="tip-title">In class: play with your teacher</span><span class="key">True!</span> <span class="key">False! Your … ’s name is …</span> <span class="key">False! You haven’t got …</span> Listen to your teacher’s grammar too — can you catch a mistake?</div>
+      <p class="ru-hint" lang="ru">Слушай и грамматику учителя: сможешь поймать ошибку?</p>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 29 · Ex 7</div>In groups of three: A says a sentence, B guesses if it’s true, C checks the grammar. With one student: take turns; he guesses and also checks your grammar (slip in a mistake like <i>She have got</i> or <i>my parent’s names</i> for him to catch).</div>
+    </div>
+  </section>
+
+  <section class="step" id="p5" data-extra="x-l20-game">
+    <div class="step-head">
+      <div class="step-num plus">+</div>
+      <div>
+        <div class="step-meta">Teacher’s Book p. 29 · Grammar game <span class="extra-badge">extra</span></div>
+        <h2>Who is it? Beth’s family</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-p5">
+      <img class="pic" src="images/family/beth-family-tree.jpg" alt="Beth’s family tree: Victor and Amanda; Sara, Andy, Lizzie, Ryan; Theo, Beth, Amy, Olga and Marina">
+      <h3>Read the clues. Who is it?</h3>
+      <p class="ru-hint" lang="ru" data-auto>Прочитай подсказки. Кто это?</p>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">1.</span> It’s Sara’s husband. He’s Beth’s dad. <span class="word-choice" id="p5-1" data-answer="Andy"><button class="word-choice-btn" onclick="selectWord(this)">Ryan</button><button class="word-choice-btn" onclick="selectWord(this)">Andy</button><button class="word-choice-btn" onclick="selectWord(this)">Theo</button></span></p>
+        <p class="gap-line"><span class="num">2.</span> She’s Victor’s wife. She’s Theo’s grandma. <span class="word-choice" id="p5-2" data-answer="Amanda"><button class="word-choice-btn" onclick="selectWord(this)">Amanda</button><button class="word-choice-btn" onclick="selectWord(this)">Lizzie</button><button class="word-choice-btn" onclick="selectWord(this)">Sara</button></span></p>
+        <p class="gap-line"><span class="num">3.</span> He’s Beth’s brother. He’s Amanda’s grandson. <span class="word-choice" id="p5-3" data-answer="Theo"><button class="word-choice-btn" onclick="selectWord(this)">Victor</button><button class="word-choice-btn" onclick="selectWord(this)">Andy</button><button class="word-choice-btn" onclick="selectWord(this)">Theo</button></span></p>
+        <p class="gap-line"><span class="num">4.</span> She’s Beth’s sister. She’s Andy’s daughter. <span class="word-choice" id="p5-4" data-answer="Amy"><button class="word-choice-btn" onclick="selectWord(this)">Olga</button><button class="word-choice-btn" onclick="selectWord(this)">Amy</button><button class="word-choice-btn" onclick="selectWord(this)">Marina</button></span></p>
+        <p class="gap-line"><span class="num">5.</span> She’s Lizzie’s daughter. She’s Beth’s cousin. Her sister’s name is Marina. <span class="word-choice" id="p5-5" data-answer="Olga"><button class="word-choice-btn" onclick="selectWord(this)">Olga</button><button class="word-choice-btn" onclick="selectWord(this)">Amy</button><button class="word-choice-btn" onclick="selectWord(this)">Sara</button></span></p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-p5')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-p5')">Try again</button>
+      </div>
+      <h3 style="margin-top:18px">Now you! Choose a person. Give clues with <i>’s</i>. Can your teacher guess?</h3>
+      <p class="ru-hint" lang="ru" data-auto>Теперь ты! Выбери человека и дай подсказки с ’s. Угадает ли учитель?</p>
+      <textarea class="free-write" id="fw-p5" rows="2" placeholder="It’s …’s … He’s / She’s …’s …"></textarea>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 29 · Grammar game</div>In class (teams): one student doesn’t look at the board; write the name of a member of Beth’s family (SB p. 11); the team uses possessive ’s to help them guess: <i>It’s Sara’s husband. He’s Beth’s dad and he’s Olga’s uncle! … Andy? … Yes!</i> Here: he does the 5 clue cards, then gives you clues and you guess (and swap).</div>
+    </div>
+  </section>
+
+  <section class="step" id="p6" data-extra="x-u1-gt-poss">
+    <div class="step-head">
+      <div class="step-num plus">+</div>
+      <div>
+        <div class="step-meta">Grammar tutor p. 125 · Exercise 3 <span class="extra-badge">extra</span></div>
+        <h2>Whose is it?</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-p6">
+      <div class="tip rule"><span class="tip-title">Two people, one thing</span>When two people have something together, we put <b>’s</b> after the second name: <span class="key">Juan and Ana’s family</span></div>
+      <p class="ru-hint" lang="ru">Если что-то принадлежит двоим, ’s ставим только после второго имени.</p>
+      <h3>Rewrite the sentences with the information in brackets.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Перепиши предложения, используя слова в скобках.</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>1. Those are <u>her</u> glasses. (my mum) → Those are <b>my mum’s</b> glasses.</span></div>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">2.</span> Where are <u>their</u> bags? (Ana and Victor) → Where are <input class="blank" id="p6-2" data-answer="Ana and Victor’s" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:190px;max-width:100%"> bags?</p>
+        <p class="gap-line"><span class="num">3.</span> That’s <u>his</u> phone. (Luca) → That’s <input class="blank" id="p6-3" data-answer="Luca’s" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:150px;max-width:100%"> phone.</p>
+        <p class="gap-line"><span class="num">4.</span> <u>Its</u> name is Bingo. (the dog) → <input class="blank" id="p6-4" data-answer="The dog’s" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:150px;max-width:100%"> name is Bingo.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-p6')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-p6')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 Key</div>2 Ana and Victor’s · 3 Luca’s · 4 The dog’s. (Grammar tutor Ex 2 = questions with <i>have got</i> — that’s the next lesson, so it isn’t here.)</div>
+    </div>
+  </section>
+
+  <section class="step" id="p7" data-extra="x-u1-wb10-poss">
+    <div class="step-head">
+      <div class="step-num plus">+</div>
+      <div>
+        <div class="step-meta">Workbook p. 10 · Homework in TB p. 29 <span class="extra-badge">extra</span></div>
+        <h2>Workbook p. 10: possessive ’s</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-wb10-4">
+      <div class="exercise-label hw">Workbook · Exercise 4</div>
+      <h3>Complete the sentences with the possessive <i>’s</i> and a family word.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Закончи предложения: ’s + слово о семье.</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>1. My mum<b>’s mum</b> is my grandma.</span></div>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">2.</span> My cousin <input class="blank" id="wb10-4-2" data-answer="’s dad|’s father|’s brother" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"> is my uncle.</p>
+        <p class="gap-line"><span class="num">3.</span> My dad <input class="blank" id="wb10-4-3" data-answer="’s brother" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"> is my uncle.</p>
+        <p class="gap-line"><span class="num">4.</span> My mum <input class="blank" id="wb10-4-4" data-answer="’s sister" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"> is my aunt.</p>
+        <p class="gap-line"><span class="num">5.</span> My brother <input class="blank" id="wb10-4-5" data-answer="’s mum|’s mother" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"> is my mum.</p>
+        <p class="gap-line"><span class="num">6.</span> My dad <input class="blank" id="wb10-4-6" data-answer="’s dad|’s father" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"> is my grandad.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-wb10-4')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-wb10-4')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 Key</div>2 ’s dad / father · 3 ’s brother · 4 ’s sister · 5 ’s mum / mother · 6 ’s dad / father</div>
+    </div>
+    <div class="card">
+      <div class="exercise-label hw">Workbook · Exercise 5 ★★★</div>
+      <h3>Find four facts about a famous family. Write four sentences about them. Use <i>have got</i> and the possessive <i>’s</i>.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Найди четыре факта о знаменитой семье. Напиши о ней четыре предложения с have got и ’s.</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>Victoria and David Beckham have got four children.</span></div>
+      <textarea class="free-write" id="fw-wb10-5" rows="4" placeholder="1. …&#10;2. …&#10;3. …&#10;4. …"></textarea>
+    </div>
+  </section>
+
+  <section class="step" id="p8" data-extra="x-u1-fin-poss">
+    <div class="step-head">
+      <div class="step-num plus">+</div>
+      <div>
+        <div class="step-meta">Resources · Unit 1 Finished? · Exercise 1 <span class="extra-badge">extra</span></div>
+        <h2>Esma’s family</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-p8">
+      <h3>Read the clues and write Esma’s family members.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Прочитай подсказки и напиши, кто это из семьи Эсмы.</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>1. This is my mum’s dad. → <b>grandad</b></span></div>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">2.</span> This is my aunt and uncle’s son. <input class="blank" id="p8-2" data-answer="cousin" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"></p>
+        <p class="gap-line"><span class="num">3.</span> This is my dad’s brother. <input class="blank" id="p8-3" data-answer="uncle" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"></p>
+        <p class="gap-line"><span class="num">4.</span> This is my mum’s mum. <input class="blank" id="p8-4" data-answer="grandma" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"></p>
+        <p class="gap-line"><span class="num">5.</span> This is my mum and dad’s son. <input class="blank" id="p8-5" data-answer="brother" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"></p>
+        <p class="gap-line"><span class="num">6.</span> This is my dad’s sister. <input class="blank" id="p8-6" data-answer="aunt" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"></p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-p8')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-p8')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 Key</div>2 cousin · 3 uncle · 4 grandma · 5 brother · 6 aunt. Notice <i>my aunt and uncle’s son</i> — ’s only after the second person.</div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<script>
+  /* apostrophes: accept both ’ and ' in typed answers (runs before the checks read data-answer) */
+  document.querySelectorAll('.blank[data-answer]').forEach(b => {
+    const a = b.dataset.answer.split('|');
+    const all = new Set(a.flatMap(x => [x, x.replace(/’/g, "'")]));
+    b.dataset.answer = [...all].join('|');
+  });
+</script>
+<script src="../assets/sync.js"></script>
+<script src="../assets/lessons.js"></script>
+<script src="../assets/wordorder.js"></script>
+<script src="../assets/name.js"></script>
+<script src="../assets/dictionary.js"></script>
+<script>
+  /* letter snake: tap letters to colour them (just a helper, not saved or scored) */
+  (function () {
+    const s = document.getElementById('snake');
+    s.innerHTML = [...s.textContent.trim()].map(c => `<span>${c}</span>`).join('');
+    s.addEventListener('click', e => { if (e.target.tagName === 'SPAN') e.target.classList.toggle('on'); });
+  })();
+
+  /* two-minute challenge timer */
+  (function () {
+    const clock = document.getElementById('tm-clock'), go = document.getElementById('tm-go');
+    let left = 120, t = null;
+    const draw = () => { clock.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0'); };
+    go.addEventListener('click', () => {
+      if (t) { clearInterval(t); t = null; go.textContent = 'Go on ▶'; return; }
+      if (left === 0) left = 120;
+      clock.classList.remove('end'); go.textContent = 'Pause ⏸';
+      t = setInterval(() => {
+        left--; draw();
+        if (left <= 0) { clearInterval(t); t = null; clock.classList.add('end'); clock.textContent = 'Time!'; go.textContent = 'Start ⏱'; if (window.toast) toast('⏰ Time! Count your facts.'); }
+      }, 1000);
+    });
+    document.getElementById('tm-reset').addEventListener('click', () => { clearInterval(t); t = null; left = 120; clock.classList.remove('end'); go.textContent = 'Start ⏱'; draw(); });
+  })();
+</script>
+<script>
+/* Warm-up game "Kanneh-Mason Memory Quiz" (same engine as the Lesson 10 / 1.2 quiz show):
+   3 rounds × 5 questions — who is it?, true or false?, whose instrument?
+   Right answer = 2 points, +1 if answered in the first 6 seconds with no wrong tap. */
+(function () {
+  const PER_ROUND = 5, FAST_MS = 7000;
+  const $ = id => document.getElementById(id);
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const pick = (arr, n) => shuffle(arr).slice(0, n);
+  const gap = '<span class="wu-gap">?</span>';
+
+  // Round 1: who is it? [clue, answer, wrong, wrong]
+  const WHO = [['Her favourite instrument is the piano. She’s got four albums.', 'Isata', 'Mariatu', 'Aminata'],
+    ['He’s in a band called Clean Bandit and in an orchestra.', 'Braimah', 'Sheku', 'Stuart'],
+    ['He’s very famous. His favourite musician is Bob Marley.', 'Sheku', 'Braimah', 'Stuart'],
+    ['She’s a student at the Royal Academy of Music. She likes the piano and the violin.', 'Konya', 'Mariatu', 'Kadiatu'],
+    ['She’s got very good marks in all her piano exams.', 'Jeneba', 'Aminata', 'Kadiatu'],
+    ['She’s at school in Nottingham. She likes to sing and act.', 'Aminata', 'Isata', 'Konya'],
+    ['She hasn’t got any albums … yet!', 'Mariatu', 'Isata', 'Jeneba'],
+    ['He’s the dad. His wife’s name is Kadiatu.', 'Stuart', 'Sheku', 'Braimah']];
+  const whoQs = () => pick(WHO, PER_ROUND).map(([c, ans, ...bad]) => ({ pic: '<span class="wu-emo">🕵️</span>', prompt: `<div class="wu-clue">${c}</div>Who is it?`, answer: ans, opts: [ans, ...bad] }));
+  // Round 2: true or false?
+  const TF = [['The Kanneh-Masons have got seven children.', 'True'], ['They’ve got five sons.', 'False'], ['They’ve got a lot of guitars.', 'False'],
+    ['Meghan Markle and Prince Harry are fans of Sheku.', 'True'], ['Mariatu is at school in London.', 'False'], ['They’ve got concerts all over the world this year.', 'True'],
+    ['The parents’ names are Stuart and Kadiatu.', 'True'], ['Konya is at school in Nottingham.', 'False'], ['The children are very good classical musicians.', 'True'],
+    ['Sheku’s favourite instrument is the guitar.', 'False']];
+  const tfQs = () => pick(TF, PER_ROUND).map(([s, ans]) => ({ pic: '<span class="wu-emo">✅</span>', prompt: s, answer: ans, opts: ['True', 'False'] }));
+  // Round 3: whose instrument? (possessive ’s preview)
+  const INS = [['Sheku’s', 'cello', 'violin', 'piano'], ['Braimah’s', 'violin', 'cello', 'drums'], ['Isata’s', 'piano', 'guitar', 'cello'], ['Jeneba’s', 'piano', 'violin', 'drums'],
+    ['Konya’s', 'piano and violin', 'cello and piano', 'guitar and drums'], ['Mariatu’s', 'cello and piano', 'piano and violin', 'guitar and drums'],
+    ['Aminata’s', 'piano and violin', 'cello and piano', 'guitar and drums']];
+  const insQs = () => pick(INS, PER_ROUND).map(([who, ans, ...bad]) => ({ pic: '<span class="wu-emo">🎻</span>',
+    prompt: `${who} favourite ${ans.includes(' and ') ? 'instruments are' : 'instrument is'} the ${gap}.`, answer: ans, opts: [ans, ...bad] }));
+  const ROUNDS = [['🕵️', 'Round 1 · Who is it?', whoQs], ['✅', 'Round 2 · True or false?', tfQs], ['🎻', 'Round 3 · Whose instrument?', insQs]];
+  const MAX = ROUNDS.length * PER_ROUND * 3;
+
+  let round = 0, queue = [], idx = 0, score = 0, t0 = 0, missed = false, busy = false, tick = null;
+  function getBest() { try { return +localStorage.getItem('wu20-best') || 0; } catch (e) { return 0; } }
+  function setBest(n) { try { localStorage.setItem('wu20-best', n); } catch (e) {} }
+  function show(id) { ['wu-start', 'wu-q', 'wu-msg'].forEach(s => { $(s).hidden = s !== id; }); $('wu-timer').hidden = id !== 'wu-q'; }
+  function addScore(n) { score += n; $('wu-score').textContent = score; const s = $('wu-score').parentElement; s.classList.remove('csr-pop'); void s.offsetWidth; s.classList.add('csr-pop'); }
+  function dots() { $('wu-dots').innerHTML = queue.map((c, i) => `<i class="${i < idx ? 'done' : i === idx ? 'now' : ''}"></i>`).join(''); }
+  function msg(ico, html, btn, next) { show('wu-msg'); $('wu-msg-ico').textContent = ico; $('wu-msg-text').innerHTML = html; $('wu-msg-btn').textContent = btn; $('wu-msg-btn').onclick = next; }
+  function confetti() {
+    const box = $('wu'), cols = ['#FFC53D', '#FF7A45', '#3352E0', '#12A374', '#7B5CE6', '#E03E52'];
+    for (let i = 0; i < 40; i++) {
+      const c = document.createElement('i'); c.className = 'fc-confetti';
+      c.style.left = Math.random() * 100 + '%'; c.style.background = cols[i % cols.length]; c.style.animationDelay = Math.random() * 0.4 + 's';
+      c.style.setProperty('--x', (Math.random() * 160 - 80) + 'px'); c.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+      box.appendChild(c); setTimeout(() => c.remove(), 2200);
+    }
+  }
+  function timerBar() {
+    const bar = $('wu-timer').firstElementChild;
+    clearInterval(tick);
+    tick = setInterval(() => { const left = Math.max(0, 1 - (Date.now() - t0) / FAST_MS); bar.style.width = left * 100 + '%'; bar.classList.toggle('slow', left === 0 || missed); }, 80);
+  }
+  function nextQ() {
+    if (idx >= queue.length) return endRound();
+    dots(); busy = false; missed = false;
+    const q = queue[idx];
+    $('wu-pic').innerHTML = q.pic; $('wu-prompt').innerHTML = q.prompt;
+    $('wu-opts').className = 'wu-opts';
+    $('wu-opts').innerHTML = (q.opts.length === 2 ? q.opts : shuffle(q.opts)).map(o => `<button class="wu-opt" data-i="${q.opts.indexOf(o)}"><span>${o}</span></button>`).join('');
+    $('wu-q').classList.remove('wu-in'); void $('wu-q').offsetWidth; $('wu-q').classList.add('wu-in');
+    t0 = Date.now(); timerBar();
+  }
+  function tap(btn) {
+    if (busy) return;
+    const q = queue[idx];
+    if (q.opts[btn.dataset.i] !== q.answer) { missed = true; btn.classList.remove('wrong'); void btn.offsetWidth; btn.classList.add('wrong'); return; }
+    busy = true; clearInterval(tick);
+    const fast = !missed && Date.now() - t0 < FAST_MS, pts = 2 + (fast ? 1 : 0);
+    btn.classList.add('right');
+    $('wu-opts').querySelectorAll('.wu-opt').forEach(b => { if (b !== btn) b.classList.add('dim'); });
+    const g = $('wu-prompt').querySelector('.wu-gap'); if (g) g.textContent = q.answer;
+    addScore(pts);
+    if (window.toast) toast('+' + pts + (fast ? ' ⚡ Fast!' : ''));
+    idx++; setTimeout(nextQ, 1600);
+  }
+  function startRound(n) {
+    round = n; idx = 0; queue = ROUNDS[n][2]().slice(0, PER_ROUND);
+    $('wu-round').textContent = ROUNDS[n][1];
+    show('wu-q'); nextQ();
+  }
+  function endRound() {
+    clearInterval(tick); dots();
+    if (round < ROUNDS.length - 1) {
+      const [ico, title] = ROUNDS[round + 1];
+      return msg('🎉', `Round ${round + 1} done! You have <b>${score}</b> points.<br>Next: ${ico} <b>${title.split('· ').slice(1).join('· ')}</b>`, 'Next round ▶', () => startRound(round + 1));
+    }
+    const best = getBest(), record = score > best;
+    if (record) setBest(score);
+    $('wu-round').textContent = 'Finished!';
+    msg(record ? '🏆' : '⭐', `You got <b>${score}</b> of ${MAX} points!` + (record ? '<br>New best score!' : `<br>Best score: ${best}`), 'Play again ↻', wuStart);
+    confetti();
+  }
+  window.wuStart = function () { score = 0; $('wu-score').textContent = 0; startRound(0); };
+  $('wu-opts').addEventListener('click', e => { const b = e.target.closest('.wu-opt'); if (b) tap(b); });
+  const best = getBest(); if (best) $('wu-best').textContent = 'Best score: ' + best + ' ⭐';
+})();
+</script>
+</body>
+</html>
