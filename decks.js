@@ -492,7 +492,7 @@ window.DECKS = [
  {
   "id": "u1-family",
   "name": "Family members",
-  "lesson": "Unit 1 · SB p. 11 · Lesson 18",
+  "lesson": "Unit 1 · SB p. 11 · Lesson 1.1",
   "course": "own",
   "unit": 1,
   "level": "A1",

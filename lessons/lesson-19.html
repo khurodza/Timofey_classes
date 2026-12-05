@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 1.2 – Meet the Kanneh-Masons family</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* teacher-only notes: hidden on the student's page, shown inside teacher.html (sync.js adds html.watching) */
+.teacher-only{display:none}
+html.watching .teacher-only{display:block;margin-top:14px;background:#FDEAF2;border:2px dashed #D9628F;border-radius:var(--radius);padding:12px 16px;line-height:1.7;font-size:16px}
+.teacher-only .to-label{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#B0416C;margin-bottom:6px}
+.teacher-only b{color:#9A3F64}
+.teacher-only ul{margin:4px 0 0 20px}
+.sent-list .gap-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0;font-size:18px}
+.sent-list .word-choice{display:inline-flex;flex-wrap:wrap;gap:6px}
+.pic{display:block;width:100%;border-radius:18px;margin:12px 0;box-shadow:var(--shadow-sm)}
+/* warm-up quiz show (engine from Lesson 10) */
+.wu-rounds.three{grid-template-columns:repeat(3,1fr)}
+.wu-full{font:800 40px/1.2 var(--font-head);color:var(--ink)}
+.wu-inst{width:120px;height:120px;object-fit:contain;display:block;margin:0 auto;border-radius:16px;background:#fff}
+@media(max-width:560px){.wu-rounds.three{grid-template-columns:repeat(3,1fr)}}
+/* the webpage */
+.webpage{border:2px solid var(--border);border-radius:18px;overflow:hidden;background:#fff;box-shadow:var(--shadow-sm);margin-top:12px}
+.wp-bar{display:flex;align-items:center;gap:8px;padding:8px 14px;background:#EAF0FF;border-bottom:1px solid var(--border);font-size:13px;color:var(--muted)}
+.wp-bar i{width:11px;height:11px;border-radius:50%;background:#FF7A45}.wp-bar i:nth-child(2){background:#FFC53D}.wp-bar i:nth-child(3){background:#12A374}
+.wp-bar span{margin-left:8px;background:#fff;border-radius:999px;padding:2px 14px;flex:1;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.wp-body{padding:4px 20px 16px}
+.wp-body .pic{margin:14px 0 6px}
+.wp-title{font:800 28px/1.2 var(--font-head);color:#1F4FA8;margin:10px 0 6px}
+.wp-body .read-text{font-size:19px;line-height:1.75}
+.wp-body ul{margin:6px 0 0 4px;padding-left:18px}
+.wp-body li{margin:6px 0;font-size:19px;line-height:1.6}
+.wp-body .nm{font-weight:800;color:var(--blue-dark)}
+/* hard words */
+.gl-words{display:grid;grid-template-columns:1fr 1fr;gap:6px 24px;margin-top:6px}
+.gl-word{display:flex;align-items:center;gap:10px;padding:5px 0;border-bottom:1px dashed var(--border)}
+.gl-word small{margin-left:auto;color:var(--muted);font-size:15px;text-align:right}
+@media(max-width:640px){.gl-words{grid-template-columns:1fr}}
+/* Ex 3: instrument pictures */
+.inst-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:10px}
+.inst-card{border:1px solid var(--border);border-radius:16px;background:#fff;padding:10px;text-align:center;box-shadow:var(--shadow-sm)}
+.inst-card img{width:100%;aspect-ratio:1;object-fit:contain;display:block}
+.inst-card .lt{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#1E9BD7;color:#fff;font-weight:900;font-size:15px;margin-bottom:4px}
+.inst-card .blank,.inst-card .given{width:100%;max-width:150px;margin-top:6px}
+.inst-card .given{display:inline-block;padding:6px 0}
+@media(max-width:620px){.inst-grid{grid-template-columns:repeat(2,1fr)}}
+/* true / false rows */
+.tf-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--border);font-size:18px}
+.tf-row:first-of-type{border-top:0}
+.tf-row .word-choice{flex-shrink:0;display:inline-flex;gap:6px}
+.wrong-s{text-decoration:line-through;text-decoration-color:#E03E52;text-decoration-thickness:2px;color:var(--muted)}
+.amy-text{font-size:18px;line-height:1.7}
+.amy-text p{margin:.5em 0}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="back-home" href="../index.html">← All lessons</a>
+    <div class="hero-grid">
+      <div>
+        <h1>Lesson 1.2: Meet the Kanneh-Masons family</h1>
+        <p>A very big and very musical family! Read a webpage about seven brothers and sisters who play the <i>cello, violin</i> and <i>piano</i>.</p>
+        <div class="hero-badges">
+          <span class="badge">Lesson 1.2</span>
+          <span class="badge">Unit 1 · Friends and family</span>
+          <span class="badge">Student’s Book p. 12</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Own it! 1 Teacher’s Book p. 28 = Student’s Book p. 12 (Reading: a webpage).
+     Warm-up tab = fun quiz show (Lesson 1.1 family words + instruments + real instrument sounds) + TB Warmer (music talk).
+     Extras hidden until opened: ★★★ false sentences (x-l19-false), Workbook p. 9 (x-u1-wb9), Flipped class Video 1.2 (x-u1-flip). -->
+<nav class="parts">
+  <div class="wrap">
+    <button class="part-tab" data-part="part-warm" onclick="showPart('part-warm')">Warm-up</button>
+    <button class="part-tab" data-part="part-read" onclick="showPart('part-read')">Meet the Kanneh-Masons</button>
+  </div>
+</nav>
+
+<!-- ══════════ Warm-up ══════════ -->
+<div class="lesson-part" id="part-warm">
+<nav class="chips">
+  <div class="wrap">
+    <a href="#w1">1 · Quiz show</a>
+    <a href="#w2">2 · Music and me</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section class="step" id="w1">
+    <div class="step-head">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-meta">Warm-up · Game</div>
+        <h2>Family &amp; Music Quiz Show</h2>
+      </div>
+    </div>
+    <div class="card">
+      <div class="exercise-label">Game · family words · musical instruments</div>
+      <h3>Three rounds. Read, look, listen — answer fast and win points!</h3>
+      <p class="ru-hint" lang="ru" data-auto>Три раунда. Читай, смотри, слушай — отвечай быстро и зарабатывай очки!</p>
+
+      <div class="csr wu" id="wu">
+        <div class="csr-bar">
+          <span class="csr-round" id="wu-round">Family &amp; Music Quiz Show</span>
+          <span class="csr-dots" id="wu-dots"></span>
+          <span class="csr-score">⭐ <b id="wu-score">0</b></span>
+        </div>
+        <div class="wu-timer" id="wu-timer" hidden><i></i></div>
+
+        <!-- start screen -->
+        <div class="csr-screen" id="wu-start">
+          <div class="wu-rounds three">
+            <div class="wu-round-card"><span>👪</span><b>Family riddles</b></div>
+            <div class="wu-round-card"><span>🎸</span><b>Name it!</b></div>
+            <div class="wu-round-card"><span>🔊</span><b>Listen!</b></div>
+          </div>
+          <div class="csr-rules">
+            <p>Every round has <b>5 questions</b>. A right answer = <b>2 points</b>, a fast answer = <b>+1 bonus</b> ⚡. A wrong tap costs the bonus, so think first!</p>
+            <p class="ru-hint" lang="ru">В каждом раунде 5 вопросов. Правильный ответ = 2 очка, быстрый ответ = +1 бонус. Ошибка — и бонуса нет, так что сначала подумай!</p>
+          </div>
+          <button class="btn-accent csr-big" onclick="wuStart()">Start ▶</button>
+          <p class="csr-best" id="wu-best"></p>
+        </div>
+
+        <!-- question -->
+        <div class="csr-screen" id="wu-q" hidden>
+          <div class="wu-pic" id="wu-pic"></div>
+          <div class="wu-prompt" id="wu-prompt"></div>
+          <div class="wu-opts" id="wu-opts"></div>
+        </div>
+
+        <!-- between rounds / end -->
+        <div class="csr-screen" id="wu-msg" hidden>
+          <div class="csr-msg-ico" id="wu-msg-ico">🎉</div>
+          <p class="csr-msg-text" id="wu-msg-text"></p>
+          <button class="btn-accent csr-big" id="wu-msg-btn">Next ▶</button>
+        </div>
+      </div>
+
+      <div class="teacher-only">
+        <div class="to-label">👩‍🏫 Teacher only · warm-up (5–7 min)</div>
+        <b>Round 1</b> revises Lesson 1.1 family words (<i>My mum’s sister is my … aunt</i>). <b>Round 2</b> pre-teaches the instruments from the reading (<i>cello, violin, piano, guitar</i> + drums, trumpet, saxophone). <b>Round 3</b> = real recordings (piano, violin, cello, guitar, drums): he hears the instrument and taps it. Questions are random, so every game is different (max. 45 points).
+        <ul>
+          <li>Ask him to read each riddle aloud before tapping: <i>My dad’s brother is my uncle.</i></li>
+          <li>Cello vs violin in round 3: the cello is big and low, the violin is small and high.</li>
+          <li>Then go on to step 2 (the TB Warmer).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" id="w2">
+    <div class="step-head">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-meta">Warm-up · Teacher’s Book p. 28</div>
+        <h2>Music and me</h2>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Your teacher draws a musical instrument. What is it? Say it!</h3>
+      <p class="ru-hint" lang="ru" data-auto>Учитель рисует музыкальный инструмент. Что это? Назови его!</p>
+      <h3 style="margin-top:14px">What musical instruments do you like and don’t like? Do you play an instrument?</h3>
+      <p class="ru-hint" lang="ru" data-auto>Какие музыкальные инструменты тебе нравятся, а какие нет? Ты играешь на каком-нибудь инструменте?</p>
+      <div class="tip class-note"><span class="tip-title">Say it</span><span class="key">I like the …</span> <span class="key">I don’t like the …</span> <span class="key">I play the …</span> <span class="key">I don’t play an instrument.</span></div>
+      <div class="tip"><span class="tip-title">Little word, big job</span>We say <span class="key">play <b>the</b> piano</span> <span class="key">play <b>the</b> guitar</span>.</div>
+      <p class="ru-hint" lang="ru">Перед названием инструмента ставим <b>the</b>: play the piano.</p>
+      <textarea class="free-write" id="fw-w2" rows="3" placeholder="I like the … I don’t like the … I play the …"></textarea>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 28 · Warmer</div>Draw a musical instrument such as a guitar, violin or drums on the board and elicit what it is called. Then discuss what musical instruments he likes and dislikes and if he plays any instruments himself. He can use Russian as needed, but encourage English as much as possible.</div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<!-- ══════════ Reading: Teacher’s Book p. 28 (Student’s Book p. 12) ══════════ -->
+<div class="lesson-part" id="part-read">
+<nav class="chips">
+  <div class="wrap">
+    <a href="#rd1">1 · The photo</a>
+    <a href="#rd2">2 · The webpage</a>
+    <a href="#rd3">3 · Instruments</a>
+    <a href="#rd4">4 · Family words</a>
+    <a href="#rd5">5 · Correct it!</a>
+    <a href="#rd6">6 · Voice it!</a>
+    <a href="#rd7" data-extra="x-l19-false">+ · False sentences</a>
+    <a href="#rd8" data-extra="x-u1-wb9">+ · Workbook</a>
+    <a href="#rd9" data-extra="x-u1-flip">+ · Video 1.2</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section class="step" id="rd1">
+    <div class="step-head">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 12 · Reading: a webpage</div>
+        <h2>A special family</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-rd1">
+      <img class="pic" src="images/family/kanneh-masons.jpg" alt="Seven brothers and sisters with cellos and violins on the stairs">
+      <div class="exercise-label">Exercise 1</div>
+      <h3>Look at the photo. What is special about this family?</h3>
+      <p class="ru-hint" lang="ru" data-auto>Посмотри на фото. Что особенного в этой семье?</p>
+      <div class="mc-options" data-correct="b">
+        <label class="mc-option"><input type="radio" name="mc-rd1" value="a"><span class="mc-bullet">a</span> It’s a small family.</label>
+        <label class="mc-option"><input type="radio" name="mc-rd1" value="b"><span class="mc-bullet">b</span> The children are very good musicians.</label>
+        <label class="mc-option"><input type="radio" name="mc-rd1" value="c"><span class="mc-bullet">c</span> The children are all students in London.</label>
+      </div>
+      <p class="ru-hint" lang="ru">Сначала просто угадай. Проверишь ответ, когда прочитаешь текст (шаг 2).</p>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkMC('ex-rd1')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetMC('ex-rd1')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 28 · Ex 1</div>Encourage him to name any of the musical instruments he sees in the photo (cello, violin). Ask him to guess what kind of music they play (<b>classical</b>). Let him guess the answer now and check it in Ex 2.</div>
+    </div>
+  </section>
+
+  <section class="step" id="rd2">
+    <div class="step-head">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 12 · 1.03</div>
+        <h2>Read and listen</h2>
+      </div>
+    </div>
+    <div class="card">
+      <div class="exercise-label">Exercise 2 · 1.03</div>
+      <h3>Read the webpage and check your answer.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Прочитай веб-страницу и проверь свой ответ.</p>
+      <div class="audio-wrap"><audio controls preload="metadata"><source src="audio/lesson-19-1-03.m4a" type="audio/mp4">Your browser does not support audio.</audio></div>
+
+      <div class="webpage">
+        <div class="wp-bar"><i></i><i></i><i></i><span>www.kanneh-masons-music.com</span></div>
+        <div class="wp-body">
+          <div class="wp-title">🎵 Meet the Kanneh-Masons</div>
+          <p class="read-text">The Kanneh-Masons are a very big family. The parents’ names are <span class="nm">Stuart</span> and <span class="nm">Kadiatu</span>. They<b>’ve got</b> five daughters – Isata, Konya, Jeneba, Aminata and Mariatu – and two sons – Sheku and Braimah. The children are very good classical musicians. They<b>’ve got</b> violins, pianos and cellos. They <b>haven’t got</b> any guitars.</p>
+          <ul>
+            <li><span class="nm">Isata</span>’s favourite instrument is the piano. She<b>’s got</b> four albums – two solo albums, one with Sheku and one with all her brothers and sisters.</li>
+            <li><span class="nm">Braimah</span>’s in a band called Clean Bandit and he’s also in an orchestra. His favourite instrument is the violin.</li>
+            <li><span class="nm">Sheku</span>’s favourite instrument is the cello. He’s very famous. Meghan Markle and Prince Harry are big fans of Sheku and his family. Who is Sheku’s favourite musician? It’s Bob Marley.</li>
+            <li><span class="nm">Konya</span>’s favourite instruments are the piano and the violin. She’s a student at the Royal Academy of Music in London.</li>
+            <li><span class="nm">Jeneba</span><b>’s got</b> very good marks in all her piano exams. Her favourite instrument is the piano. She’s a student at the Royal Academy too.</li>
+            <li><span class="nm">Aminata</span>’s favourite instruments are the same as Konya’s. She’s at school in Nottingham. She likes to sing and act.</li>
+            <li><span class="nm">Mariatu</span>’s at school in Nottingham too. She <b>hasn’t got</b> any albums … yet. What are her favourite instruments? The cello and the piano.</li>
+            <li>The children are very happy – they<b>’ve got</b> concerts all over the world this year. They<b>’ve got</b> a great future!</li>
+          </ul>
+        </div>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 28 · Ex 2 · 1.03</div>Key: <b>b</b>. a is wrong (they are a very big family); c is only true for some of the children, not all (Aminata and Mariatu are at school in Nottingham). The bold <i>’ve got / ’s got / haven’t got</i> forms are the grammar of the next lesson — don’t teach them yet, just notice them.</div>
+    </div>
+
+    <div class="card">
+      <div class="exercise-label">Words to help you</div>
+      <h3>Tap a word to hear it.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Нажми на слово, чтобы услышать его.</p>
+      <div class="gl-words two-col" style="--rows:6">
+        <div class="gl-word"><button class="say" data-say="classical">classical</button><small lang="ru">классический</small></div>
+        <div class="gl-word"><button class="say" data-say="musician">musician</button><small lang="ru">музыкант</small></div>
+        <div class="gl-word"><button class="say" data-say="instrument">instrument</button><small lang="ru">инструмент</small></div>
+        <div class="gl-word"><button class="say" data-say="album">album</button><small lang="ru">альбом</small></div>
+        <div class="gl-word"><button class="say" data-say="band">band</button><small lang="ru">группа</small></div>
+        <div class="gl-word"><button class="say" data-say="orchestra">orchestra</button><small lang="ru">оркестр</small></div>
+        <div class="gl-word col-top"><button class="say" data-say="famous">famous</button><small lang="ru">знаменитый</small></div>
+        <div class="gl-word"><button class="say" data-say="fans">fans</button><small lang="ru">поклонники</small></div>
+        <div class="gl-word"><button class="say" data-say="marks">marks</button><small lang="ru">оценки</small></div>
+        <div class="gl-word"><button class="say" data-say="exams">exams</button><small lang="ru">экзамены</small></div>
+        <div class="gl-word"><button class="say" data-say="concerts">concerts</button><small lang="ru">концерты</small></div>
+        <div class="gl-word"><button class="say" data-say="all over the world">all over the world</button><small lang="ru">по всему миру</small></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" id="rd3">
+    <div class="step-head">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 12 · Exercise 3</div>
+        <h2>Musical instruments</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-rd3">
+      <div class="exercise-label">Exercise 3</div>
+      <h3>Find words in the webpage to match the photos.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Найди в тексте слова, которые подходят к фотографиям.</p>
+      <div class="inst-grid">
+        <div class="inst-card"><span class="lt">a</span><img src="images/family/cello.jpg" alt="a cello"><span class="given">cello</span><button class="say" data-say="cello">🔊</button></div>
+        <div class="inst-card"><span class="lt">b</span><img src="images/family/guitar.jpg" alt="b"><input class="blank" id="rd3-b" data-answer="guitar" placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+        <div class="inst-card"><span class="lt">c</span><img src="images/family/piano.jpg" alt="c"><input class="blank" id="rd3-c" data-answer="piano" placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+        <div class="inst-card"><span class="lt">d</span><img src="images/family/violin.jpg" alt="d"><input class="blank" id="rd3-d" data-answer="violin" placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-rd3')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-rd3')">Try again</button>
+      </div>
+      <p style="margin-top:14px">Listen and repeat: <button class="say" data-say="guitar">guitar</button> <button class="say" data-say="piano">piano</button> <button class="say" data-say="violin">violin</button> <button class="say" data-say="cello">cello</button></p>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 28 · Ex 3 ★</div>Key: a cello · b guitar · c piano · d violin. All the instruments are in the first paragraph. Watch the stress: <i>gui<b>TAR</b>, pi<b>A</b>no, vi<b>o</b>LIN, <b>CEL</b>lo</i> (cello = /ˈtʃeləʊ/, “ch” sound).</div>
+    </div>
+  </section>
+
+  <section class="step" id="rd4">
+    <div class="step-head">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 12 · Exercise 4</div>
+        <h2>Mariatu’s family</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-rd4">
+      <div class="exercise-label">Exercise 4</div>
+      <h3>Complete the sentences with family words.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Закончи предложения словами о семье.</p>
+      <div class="tip"><span class="tip-title">Be quick!</span>Don’t read every word. Find the names in the text fast.</div>
+      <p class="ru-hint" lang="ru">Не читай каждое слово. Быстро найди имена в тексте.</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>1. Isata, Konya, Jeneba and Aminata are Mariatu’s <b>sisters</b>.</span></div>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">2.</span> Braimah and Sheku are Mariatu’s <input class="blank" id="rd4-2" data-answer="brothers" placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:150px;max-width:100%">.</p>
+        <p class="gap-line"><span class="num">3.</span> Stuart is Mariatu’s <input class="blank" id="rd4-3" data-answer="father|dad" placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:150px;max-width:100%">.</p>
+        <p class="gap-line"><span class="num">4.</span> Kadiatu is Mariatu’s <input class="blank" id="rd4-4" data-answer="mother|mum" placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:150px;max-width:100%">.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-rd4')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-rd4')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 28 · Ex 4</div>Key: 2 brothers · 3 father · 4 mother (dad / mum also accepted). He should scan, not read in detail: give him one minute to find and circle the names of the family members.</div>
+    </div>
+  </section>
+
+  <section class="step" id="rd5">
+    <div class="step-head">
+      <div class="step-num">5</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 12 · Exercise 5</div>
+        <h2>Correct the sentences</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-rd5">
+      <div class="exercise-label">Exercise 5</div>
+      <h3>These sentences are wrong. Correct them.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Эти предложения неверные. Исправь их.</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>1. <span class="wrong-s">Stuart and Kadiatu are brother and sister.</span><br>Stuart and Kadiatu <b>aren’t</b> brother and sister. They’re <b>husband and wife</b>.</span></div>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">2.</span> <span class="wrong-s">Sheku and Braimah are cousins.</span></p>
+        <p class="gap-line" style="margin-top:-4px">Sheku and Braimah <input class="blank" id="rd5-2a" data-answer="aren’t|aren't|are not" placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:110px;max-width:100%"> cousins. They’re <input class="blank" id="rd5-2b" data-answer="brothers" placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%">.</p>
+        <p class="gap-line"><span class="num">3.</span> <span class="wrong-s">Konya and Jeneba are students in Nottingham.</span></p>
+        <p class="gap-line" style="margin-top:-4px">Konya and Jeneba <input class="blank" id="rd5-3a" data-answer="aren’t|aren't|are not" placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:110px;max-width:100%"> students in Nottingham. They’re students in <input class="blank" id="rd5-3b" data-answer="London" placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%">.</p>
+        <p class="gap-line"><span class="num">4.</span> <span class="wrong-s">Mariatu’s at school in London.</span></p>
+        <p class="gap-line" style="margin-top:-4px">Mariatu <input class="blank" id="rd5-4a" data-answer="isn’t|isn't|is not" placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:110px;max-width:100%"> at school in London. She’s at school in <input class="blank" id="rd5-4b" data-answer="Nottingham" placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:160px;max-width:100%">.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-rd5')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-rd5')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 28 · Ex 5</div>Key: 2 Sheku and Braimah aren’t cousins. They’re brothers. · 3 Konya and Jeneba aren’t students in Nottingham. They’re students in London. · 4 Mariatu isn’t at school in London. She’s at school in Nottingham. Ask him to read the full corrected sentences aloud (good revision of <i>be</i> negatives from the Starter unit).</div>
+    </div>
+  </section>
+
+  <section class="step" id="rd6">
+    <div class="step-head">
+      <div class="step-num">6</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 12 · Voice it!</div>
+        <h2>Let’s talk</h2>
+      </div>
+    </div>
+    <div class="card">
+      <div class="exercise-label">Exercise 6 · Voice it!</div>
+      <h3>Discuss the questions.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Обсудите вопросы.</p>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">1.</span> Is your family big?</p>
+        <p class="gap-line"><span class="num">2.</span> What do you think life in the Kanneh-Mason family is like?</p>
+        <p class="gap-line"><span class="num">3.</span> Is music important in your life? Why / Why not?</p>
+      </div>
+      <p class="ru-hint" lang="ru">1. У тебя большая семья? 2. Как ты думаешь, какая жизнь в семье Каннех-Мейсон? 3. Музыка важна в твоей жизни? Почему да / нет?</p>
+      <div class="tip class-note"><span class="tip-title">Say it</span><span class="key">My family is big / small.</span> <span class="key">I think it’s fun / noisy / busy …</span> <span class="key">Music is important to me because …</span></div>
+      <p>Make notes first (3 minutes), then talk.</p>
+      <p class="ru-hint" lang="ru">Сначала сделай заметки (3 минуты), потом говори.</p>
+      <textarea class="free-write" id="fw-rd6" rows="4" placeholder="1. My family is …&#10;2. I think …&#10;3. Music is …"></textarea>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 28 · Ex 6</div>Give him three to five minutes to make notes on his ideas before discussing the questions together.</div>
+    </div>
+  </section>
+
+  <section class="step" id="rd7" data-extra="x-l19-false">
+    <div class="step-head">
+      <div class="step-num plus">+</div>
+      <div>
+        <div class="step-meta">Teacher’s Book p. 28 · Ex 5 ★★★ <span class="extra-badge">extra</span></div>
+        <h2>Catch the mistake!</h2>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Write one or two false sentences about the Kanneh-Mason family. Your teacher corrects them. Then your teacher writes one for you!</h3>
+      <p class="ru-hint" lang="ru" data-auto>Напиши одно-два неверных предложения о семье Каннех-Мейсон. Учитель их исправит. Потом учитель напишет предложение для тебя!</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>Sheku’s favourite musician is Taylor Swift. → No! It’s Bob Marley.</span></div>
+      <textarea class="free-write" id="fw-rd7" rows="3" placeholder="1. …&#10;2. …"></textarea>
+    </div>
+  </section>
+
+  <section class="step" id="rd8" data-extra="x-u1-wb9">
+    <div class="step-head">
+      <div class="step-num plus">+</div>
+      <div>
+        <div class="step-meta">Workbook p. 9 · Homework in TB p. 28 <span class="extra-badge">extra</span></div>
+        <h2>Amy’s big family</h2>
+      </div>
+    </div>
+    <div class="card">
+      <img class="pic" src="images/family/amy-family.jpg" alt="Amy’s big family around the table">
+      <div class="amy-text">
+        <p><b>Amy is from Durham in England. She’s 12 years old today! Her parents’ names are Helen and Richard. Her mum is a dentist and her dad is a teacher at a secondary school.</b></p>
+        <p>Amy’s family isn’t very typical. She’s got two brothers and her grandma and grandad are at home with them, too. Amy’s aunt, uncle and four cousins have got a house in front of hers. The whole family are in the same street!</p>
+        <p>Amy’s favourite times are the morning and the evening. That’s when the family are all together for breakfast and dinner – there are ten people around the table!</p>
+        <p>Birthdays in Amy’s family are fun, too. They’ve got a birthday party every month! Today, everyone is at Amy’s party: her family, her friends and her neighbours.</p>
+        <p>Is Amy happy in her big family? Yes, she’s got good friends at school, and lots of family at home!</p>
+      </div>
+    </div>
+
+    <div class="card" id="ex-wb9-1">
+      <div class="exercise-label hw">Workbook · Exercise 1</div>
+      <h3>Read the webpage. What is it about? Choose the correct title.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Прочитай текст. О чём он? Выбери правильный заголовок.</p>
+      <div class="mc-options" data-correct="a">
+        <label class="mc-option"><input type="radio" name="mc-wb9-1" value="a"><span class="mc-bullet">a</span> A big family</label>
+        <label class="mc-option"><input type="radio" name="mc-wb9-1" value="b"><span class="mc-bullet">b</span> A small family</label>
+        <label class="mc-option"><input type="radio" name="mc-wb9-1" value="c"><span class="mc-bullet">c</span> A family from Canada</label>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkMC('ex-wb9-1')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetMC('ex-wb9-1')">Try again</button>
+      </div>
+    </div>
+
+    <div class="card" id="ex-wb9-2">
+      <div class="exercise-label hw">Workbook · Exercise 2</div>
+      <h3>Find the words in the webpage. Then complete the sentences.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Найди слова в тексте. Потом закончи предложения.</p>
+      <p class="word-row"><span class="key">dentist</span> <span class="key">everyone</span> <span class="key">fun</span> <span class="key"><s>neighbours</s></span> <span class="key">whole</span></p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>1. Your house is next to mine. We’re <b>neighbours</b>.</span></div>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">2.</span> My aunt is a <input class="blank" id="wb9-2-2" data-answer="dentist" placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%">. Her job is to look at teeth!</p>
+        <p class="gap-line"><span class="num">3.</span> A <input class="blank" id="wb9-2-3" data-answer="whole" placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"> day is 24 hours long.</p>
+        <p class="gap-line"><span class="num">4.</span> My favourite day is Sunday with friends and family. It’s <input class="blank" id="wb9-2-4" data-answer="fun" placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%">!</p>
+        <p class="gap-line"><span class="num">5.</span> This lesson is for all students. It’s for <input class="blank" id="wb9-2-5" data-answer="everyone" placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%">.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-wb9-2')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-wb9-2')">Try again</button>
+      </div>
+    </div>
+
+    <div class="card" id="ex-wb9-3">
+      <div class="exercise-label hw">Workbook · Exercise 3</div>
+      <h3>Read the webpage again. Are the sentences true or false?</h3>
+      <p class="ru-hint" lang="ru" data-auto>Прочитай текст ещё раз. Предложения верные (true) или неверные (false)?</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>1. Amy is English. → <b>True</b></span></div>
+      <div class="tf-row"><span><span class="num">2.</span> Her mum is a teacher.</span><span class="word-choice" id="wb9-3-2" data-answer="False"><button class="word-choice-btn" onclick="selectWord(this)">True</button><button class="word-choice-btn" onclick="selectWord(this)">False</button></span></div>
+      <div class="tf-row"><span><span class="num">3.</span> Her family is typical because it’s big.</span><span class="word-choice" id="wb9-3-3" data-answer="False"><button class="word-choice-btn" onclick="selectWord(this)">True</button><button class="word-choice-btn" onclick="selectWord(this)">False</button></span></div>
+      <div class="tf-row"><span><span class="num">4.</span> Her cousins are in a different street.</span><span class="word-choice" id="wb9-3-4" data-answer="False"><button class="word-choice-btn" onclick="selectWord(this)">True</button><button class="word-choice-btn" onclick="selectWord(this)">False</button></span></div>
+      <div class="tf-row"><span><span class="num">5.</span> The family are together in the morning and evening.</span><span class="word-choice" id="wb9-3-5" data-answer="True"><button class="word-choice-btn" onclick="selectWord(this)">True</button><button class="word-choice-btn" onclick="selectWord(this)">False</button></span></div>
+      <div class="tf-row"><span><span class="num">6.</span> Amy is happy at home.</span><span class="word-choice" id="wb9-3-6" data-answer="True"><button class="word-choice-btn" onclick="selectWord(this)">True</button><button class="word-choice-btn" onclick="selectWord(this)">False</button></span></div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-wb9-3')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-wb9-3')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 Key</div>2 F (she’s a dentist) · 3 F (it isn’t very typical) · 4 F (they’re in the same street) · 5 T · 6 T</div>
+    </div>
+
+    <div class="card">
+      <div class="exercise-label hw">Workbook · Exercise 4</div>
+      <h3>Choose the words that are true for you.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Выбери слова, которые верны для тебя.</p>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">1.</span> My family is <span class="word-choice" id="wb9-4-1"><button class="word-choice-btn" onclick="selectWord(this)">big</button><button class="word-choice-btn" onclick="selectWord(this)">small</button></span>.</p>
+        <p class="gap-line"><span class="num">2.</span> My favourite time of day is the <span class="word-choice" id="wb9-4-2"><button class="word-choice-btn" onclick="selectWord(this)">morning</button><button class="word-choice-btn" onclick="selectWord(this)">evening</button></span>.</p>
+        <p class="gap-line"><span class="num">3.</span> My neighbours <span class="word-choice" id="wb9-4-3"><button class="word-choice-btn" onclick="selectWord(this)">are</button><button class="word-choice-btn" onclick="selectWord(this)">aren’t</button></span> at my birthday parties.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" id="rd9" data-extra="x-u1-flip">
+    <div class="step-head">
+      <div class="step-num plus">+</div>
+      <div>
+        <div class="step-meta">Teacher’s Book p. 28 · Flipped class · Video 1.2 <span class="extra-badge">extra</span></div>
+        <h2>Get ready for next class</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-rd9">
+      <h3>Watch the video. Choose the correct words.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Посмотри видео. Выбери правильные слова.</p>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline>
+          <source src="video/unit1-have-got.mp4" type="video/mp4">
+          <track kind="subtitles" src="video/unit1-have-got.vtt" srclang="en" label="English">
+        </video>
+      </div>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">1.</span> Tess has got two <span class="word-choice" id="rd9-1" data-answer="sisters"><button class="word-choice-btn" onclick="selectWord(this)">brothers</button><button class="word-choice-btn" onclick="selectWord(this)">sisters</button></span>.</p>
+        <p class="gap-line"><span class="num">2.</span> Marco has got a <span class="word-choice" id="rd9-2" data-answer="big"><button class="word-choice-btn" onclick="selectWord(this)">big</button><button class="word-choice-btn" onclick="selectWord(this)">small</button></span> family.</p>
+        <p class="gap-line"><span class="num">3.</span> Marco’s aunt is his dad’s <span class="word-choice" id="rd9-3" data-answer="sister"><button class="word-choice-btn" onclick="selectWord(this)">sister</button><button class="word-choice-btn" onclick="selectWord(this)">mum</button></span>.</p>
+        <p class="gap-line"><span class="num">4.</span> The vlogger <span class="word-choice" id="rd9-4" data-answer="hasn’t got"><button class="word-choice-btn" onclick="selectWord(this)">has got</button><button class="word-choice-btn" onclick="selectWord(this)">hasn’t got</button></span> any brothers or sisters.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-rd9')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-rd9')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 28 · Flipped class</div>Video 1.2 (SB p. 13, <i>have got</i>) prepares the next lesson. Video worksheet 1.2 isn’t in our resources, so these 4 questions come from the video script. Key: 1 sisters · 2 big · 3 sister · 4 hasn’t got.</div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<script src="../assets/sync.js"></script>
+<script src="../assets/lessons.js"></script>
+<script src="../assets/name.js"></script>
+<script src="../assets/dictionary.js"></script>
+<script>
+/* Warm-up game "Family & Music Quiz Show" (same engine as the Lesson 10 quiz show):
+   3 rounds × 5 questions — family riddles (Lesson 1.1), instrument names, real instrument sounds.
+   Right answer = 2 points, +1 if answered in the first 6 seconds with no wrong tap. */
+(function () {
+  const PER_ROUND = 5, FAST_MS = 6000;
+  const $ = id => document.getElementById(id);
+  const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const pick = (arr, n) => shuffle(arr).slice(0, n);
+  const gap = '<span class="wu-gap">?</span>';
+
+  /* ---------- question banks ---------- */
+  // Round 1: family riddles [riddle, emoji, answer, wrong, wrong]
+  const FAM = [['My mum’s mum is my ___.', '👵', 'grandma', 'aunt', 'niece'], ['My dad’s brother is my ___.', '👨', 'uncle', 'cousin', 'nephew'],
+    ['My aunt’s son is my ___.', '👦', 'cousin', 'brother', 'uncle'], ['My mum’s sister is my ___.', '👩', 'aunt', 'niece', 'grandma'],
+    ['My brother’s daughter is my ___.', '👧', 'niece', 'aunt', 'cousin'], ['My sister’s son is my ___.', '👶', 'nephew', 'uncle', 'grandson'],
+    ['My dad’s dad is my ___.', '👴', 'grandad', 'uncle', 'son'], ['My mum’s husband is my ___.', '🧔', 'dad', 'uncle', 'brother'],
+    ['My grandad’s wife is my ___.', '👵', 'grandma', 'mum', 'sister'], ['My uncle’s wife is my ___.', '👩', 'aunt', 'cousin', 'daughter']];
+  const famQs = () => pick(FAM, PER_ROUND).map(([s, e, ans, ...bad]) => ({ pic: `<span class="wu-emo">${e}</span>`, prompt: s.replace('___', gap), answer: ans, opts: [ans, ...bad] }));
+  // Round 2: name the instrument (the cello is always in)
+  const pic = s => s.length > 4 ? `<img class="wu-inst" src="images/family/${s}" alt="">` : `<span class="wu-emo">${s}</span>`;
+  const CELLO = ['cello.jpg', 'cello', 'violin', 'guitar'];
+  const INST = [['🎸', 'guitar', 'violin', 'drums'], ['🎹', 'piano', 'guitar', 'trumpet'], ['🥁', 'drums', 'piano', 'cello'], ['🎻', 'violin', 'cello', 'guitar'],
+    ['🎺', 'trumpet', 'saxophone', 'violin'], ['🎷', 'saxophone', 'trumpet', 'drums'], ['piano.jpg', 'piano', 'drums', 'guitar'], ['guitar.jpg', 'guitar', 'cello', 'piano']];
+  const instQs = () => shuffle([CELLO, ...pick(INST, PER_ROUND - 1)]).map(([p, ans, ...bad]) => ({ pic: pic(p), prompt: `It’s a ${gap}.`, answer: ans, opts: [ans, ...bad] }));
+  // Round 3: listen — which instrument? (real recordings, Wikimedia Commons)
+  const SOUND = { piano: '🎹 piano', violin: '🎻 violin', cello: 'cello', guitar: '🎸 guitar', drums: '🥁 drums' };   // no cello emoji: plain word
+  let clip = null;
+  const play = k => { try { if (clip) clip.pause(); clip = new Audio(`audio/l19-inst-${k}.m4a`); clip.play(); } catch (e) {} };
+  const soundQs = () => shuffle(Object.keys(SOUND)).map(k => ({ pic: `<button class="wu-listen" type="button" onclick="wuPlay('${k}')" aria-label="Listen again">🔊</button>`,
+    prompt: 'Listen! Which instrument is it?', answer: SOUND[k], opts: Object.values(SOUND), sound: k }));
+  window.wuPlay = play;
+  const ROUNDS = [['👪', 'Round 1 · Family riddles', famQs], ['🎸', 'Round 2 · Name it!', instQs], ['🔊', 'Round 3 · Listen!', soundQs]];
+  const MAX = ROUNDS.length * PER_ROUND * 3;
+
+  /* ---------- engine ---------- */
+  let round = 0, queue = [], idx = 0, score = 0, t0 = 0, missed = false, busy = false, tick = null;
+  function getBest() { try { return +localStorage.getItem('wu19-best') || 0; } catch (e) { return 0; } }
+  function setBest(n) { try { localStorage.setItem('wu19-best', n); } catch (e) {} }
+  function show(id) { ['wu-start', 'wu-q', 'wu-msg'].forEach(s => { $(s).hidden = s !== id; }); $('wu-timer').hidden = id !== 'wu-q'; }
+  function addScore(n) { score += n; $('wu-score').textContent = score; const s = $('wu-score').parentElement; s.classList.remove('csr-pop'); void s.offsetWidth; s.classList.add('csr-pop'); }
+  function dots() { $('wu-dots').innerHTML = queue.map((c, i) => `<i class="${i < idx ? 'done' : i === idx ? 'now' : ''}"></i>`).join(''); }
+  function msg(ico, html, btn, next) { show('wu-msg'); $('wu-msg-ico').textContent = ico; $('wu-msg-text').innerHTML = html; $('wu-msg-btn').textContent = btn; $('wu-msg-btn').onclick = next; }
+  function confetti() {
+    const box = $('wu'), cols = ['#FFC53D', '#FF7A45', '#3352E0', '#12A374', '#7B5CE6', '#E03E52'];
+    for (let i = 0; i < 40; i++) {
+      const c = document.createElement('i'); c.className = 'fc-confetti';
+      c.style.left = Math.random() * 100 + '%'; c.style.background = cols[i % cols.length]; c.style.animationDelay = Math.random() * 0.4 + 's';
+      c.style.setProperty('--x', (Math.random() * 160 - 80) + 'px'); c.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg');
+      box.appendChild(c); setTimeout(() => c.remove(), 2200);
+    }
+  }
+  function timerBar() {
+    const bar = $('wu-timer').firstElementChild;
+    clearInterval(tick);
+    tick = setInterval(() => { const left = Math.max(0, 1 - (Date.now() - t0) / FAST_MS); bar.style.width = left * 100 + '%'; bar.classList.toggle('slow', left === 0 || missed); }, 80);
+  }
+  function nextQ() {
+    if (idx >= queue.length) return endRound();
+    dots(); busy = false; missed = false;
+    const q = queue[idx];
+    $('wu-pic').innerHTML = q.pic; $('wu-prompt').innerHTML = q.prompt;
+    $('wu-opts').className = 'wu-opts';
+    $('wu-opts').innerHTML = shuffle(q.opts).map(o => `<button class="wu-opt" data-i="${q.opts.indexOf(o)}"><span>${o}</span></button>`).join('');
+    $('wu-q').classList.remove('wu-in'); void $('wu-q').offsetWidth; $('wu-q').classList.add('wu-in');
+    if (q.sound) play(q.sound);
+    t0 = Date.now(); timerBar();
+  }
+  function tap(btn) {
+    if (busy) return;
+    const q = queue[idx];
+    if (q.opts[btn.dataset.i] !== q.answer) { missed = true; btn.classList.remove('wrong'); void btn.offsetWidth; btn.classList.add('wrong'); return; }
+    busy = true; clearInterval(tick);
+    const fast = !missed && Date.now() - t0 < FAST_MS, pts = 2 + (fast ? 1 : 0);
+    btn.classList.add('right');
+    $('wu-opts').querySelectorAll('.wu-opt').forEach(b => { if (b !== btn) b.classList.add('dim'); });
+    const g = $('wu-prompt').querySelector('.wu-gap'); if (g) g.textContent = q.answer;   // show the full sentence
+    addScore(pts);
+    if (window.toast) toast('+' + pts + (fast ? ' ⚡ Fast!' : ''));
+    idx++; setTimeout(() => { if (clip) clip.pause(); nextQ(); }, 1600);
+  }
+  function startRound(n) {
+    round = n; idx = 0; queue = ROUNDS[n][2]().slice(0, PER_ROUND);
+    $('wu-round').textContent = ROUNDS[n][1];
+    show('wu-q'); nextQ();
+  }
+  function endRound() {
+    clearInterval(tick); dots();
+    if (round < ROUNDS.length - 1) {
+      const [ico, title] = ROUNDS[round + 1];
+      return msg('🎉', `Round ${round + 1} done! You have <b>${score}</b> points.<br>Next: ${ico} <b>${title.split('· ').slice(1).join('· ')}</b>`, 'Next round ▶', () => startRound(round + 1));
+    }
+    const best = getBest(), record = score > best;
+    if (record) setBest(score);
+    $('wu-round').textContent = 'Finished!';
+    msg(record ? '🏆' : '⭐', `You got <b>${score}</b> of ${MAX} points!` + (record ? '<br>New best score!' : `<br>Best score: ${best}`), 'Play again ↻', wuStart);
+    confetti();
+  }
+  window.wuStart = function () { score = 0; $('wu-score').textContent = 0; startRound(0); };
+  $('wu-opts').addEventListener('click', e => { const b = e.target.closest('.wu-opt'); if (b) tap(b); });
+  const best = getBest(); if (best) $('wu-best').textContent = 'Best score: ' + best + ' ⭐';
+})();
+</script>
+</body>
+</html>
