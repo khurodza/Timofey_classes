@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 1.4 – Possessive ’s and describing people</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* teacher-only notes: hidden on the student's page, shown inside teacher.html (sync.js adds html.watching) */
+.teacher-only{display:none}
+html.watching .teacher-only{display:block;margin-top:14px;background:#FDEAF2;border:2px dashed #D9628F;border-radius:var(--radius);padding:12px 16px;line-height:1.7;font-size:16px}
+.teacher-only .to-label{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#B0416C;margin-bottom:6px}
+.teacher-only b{color:#9A3F64}
+.teacher-only ul{margin:4px 0 0 20px}
+.sent-list .gap-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0;font-size:18px}
+.sent-list .word-choice{display:inline-flex;flex-wrap:wrap;gap:6px}
+.pic{display:block;width:100%;border-radius:18px;margin:12px 0;box-shadow:var(--shadow-sm)}
+.pic.small{max-width:420px;margin-left:auto;margin-right:auto}
+/* grammar tables */
+.gtab{width:100%;border-collapse:separate;border-spacing:0;border:2px solid #7B5CE6;border-radius:16px;overflow:hidden;margin:10px 0}
+.gtab th{background:#7B5CE6;color:#fff;font:800 16px/1.3 var(--font-head);padding:9px 12px;text-align:left}
+.gtab td{padding:9px 12px;border-top:1px solid var(--border);font-size:18px;vertical-align:middle}
+.gtab td + td,.gtab th + th{border-left:1px solid var(--border)}
+.gtab b{color:#5B3CC4}
+.gtab .say.sentence{font-size:17px;text-align:left}
+@media(max-width:600px){.gtab td{font-size:16px;padding:8px}}
+.example-row .given{display:inline-block}
+/* letter snake (warm-up) */
+.snake{font:800 22px/1.6 var(--font-head);letter-spacing:.12em;word-break:break-all;background:#FDEEF3;border-radius:16px;padding:12px 16px;margin:10px 0;user-select:none}
+.snake span{cursor:pointer;border-radius:6px;padding:0 1px}
+.snake span.on{background:#FFD45C}
+/* describing people table (SB p. 14 Ex 1) */
+.word-box{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;border:2px solid #29A9D6;border-radius:16px;margin:10px 0}
+.dp-tab{width:100%;border-collapse:separate;border-spacing:0;border:2px solid #29A9D6;border-radius:16px;overflow:hidden;margin:12px 0}
+.dp-tab td{border-top:1px solid #BFE6F4;padding:8px 12px;vertical-align:middle}
+.dp-tab tr:first-child td{border-top:0}
+.dp-tab .cat{width:38%;background:#F0FAFE;border-right:1px solid #BFE6F4}
+.dp-cat{display:flex;align-items:center;justify-content:space-between;gap:8px;font:800 17px/1.2 var(--font-head);color:#1B7FA8}
+.dp-cat img{height:54px;width:auto}
+.dp-tab .blank{width:110px;margin:4px 6px 4px 0}
+.dp-tab .given{display:inline-block;width:110px;margin:4px 6px 4px 0;font-weight:800;color:#1B7FA8;border-bottom:2px solid #1B7FA8;font-style:italic}
+@media(max-width:600px){.dp-tab .cat{width:30%}.dp-cat{flex-direction:column;align-items:flex-start}.dp-cat img{height:40px}}
+/* drawing board (Learn to learn) */
+.draw-words{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.draw-words button{border:2px solid var(--border);background:#fff;border-radius:999px;padding:5px 12px;font:700 15px/1.2 var(--font-body,inherit);cursor:pointer}
+.draw-words button.now{border-color:#E8A317;background:#FFF5D6}
+.draw-words button.done{border-color:var(--green);color:var(--green)}
+.draw-wrap{background:#FFF8E1;border:3px solid #F2C94C;border-radius:18px;padding:12px}
+.draw-title{font:800 22px/1.2 var(--font-head);color:#1E5A8C;margin-bottom:6px}
+.draw-canvas{display:block;width:100%;max-width:520px;aspect-ratio:3/2;background:#fff;border-radius:12px;touch-action:none;cursor:crosshair;box-shadow:inset 0 0 0 2px #F2C94C}
+.draw-tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px}
+.draw-tools .sw{width:30px;height:30px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--border);cursor:pointer}
+.draw-tools .sw.on{box-shadow:0 0 0 3px var(--ink)}
+.draw-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:12px}
+.draw-card{background:#fff;border:2px solid var(--border);border-radius:14px;padding:6px;text-align:center}
+.draw-card img{width:100%;border-radius:8px;display:block}
+.draw-card .dw{font-weight:800;margin-top:4px;min-height:1.4em}
+.draw-card.covered .dw{color:transparent;background:#E6E9F2;border-radius:8px;cursor:pointer}
+.draw-card.covered .dw::after{content:'?';color:var(--muted)}
+.draw-card .del{border:0;background:none;color:var(--muted);cursor:pointer;font-size:13px}
+/* photos side by side */
+.photo-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.photo-row figure{margin:0}
+.photo-row img{width:100%;border-radius:16px;box-shadow:var(--shadow-sm);display:block}
+.photo-row figcaption{font-weight:800;text-align:center;margin:6px 0}
+.photo-row textarea{margin-top:6px}
+@media(max-width:560px){.photo-row{grid-template-columns:1fr}}
+/* Workbook families (listening) */
+.fam-picks{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;margin-top:10px}
+.fam-picks .gap-line{margin:4px 0}
+@media(max-width:560px){.fam-picks{grid-template-columns:1fr}}
+.hemsworth{max-width:300px;margin-left:auto;margin-right:auto}
+.photo-credit{font-size:11px;color:var(--muted);text-align:right;margin:-6px 0 8px}
+/* blurred superhero picture (Ex 6 lead-in): each tap makes it clearer */
+.actor-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;max-width:620px;margin:12px auto}
+.actor-pair > img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px;box-shadow:var(--shadow-sm);display:block}
+.blur-box{position:relative;margin:0;aspect-ratio:4/5;border-radius:18px;overflow:hidden;box-shadow:var(--shadow-sm);cursor:pointer;background:#1E2C4D}
+.blur-box img{display:block;width:100%;height:100%;object-fit:cover;filter:blur(var(--b,22px));transform:scale(1.08);transition:filter .6s,transform .6s}
+.blur-box.clear img{transform:none}
+.blur-box .blur-tag{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:#FFD45C;color:var(--ink);font:800 15px/1.2 var(--font-head);padding:6px 14px;border-radius:999px;border:2px solid var(--ink);white-space:nowrap}
+.blur-box.clear .blur-tag{display:none}
+.blur-box .blur-missing{display:none;color:#fff;padding:60px 16px;text-align:center;font-weight:700}
+.blur-box.missing .blur-missing{display:block}.blur-box.missing img,.blur-box.missing .blur-tag{display:none}
+.photo-row img{aspect-ratio:4/5;object-fit:cover}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="back-home" href="../index.html">← All lessons</a>
+    <div class="hero-grid">
+      <div>
+        <h1>Lesson 1.4: Possessive ’s and describing people</h1>
+        <p>Show who things belong to: <i>Sheku’s cello, the parents’ names</i>. Then describe people: <i>She’s got long wavy hair and brown eyes. He’s tall.</i></p>
+        <div class="hero-badges">
+          <span class="badge">Lesson 1.4</span>
+          <span class="badge">Unit 1 · Friends and family</span>
+          <span class="badge">Student’s Book pp. 13–14</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Own it! 1: possessive ’s moved here from Lesson 1.3 (TB p. 29 = SB p. 13, right column);
+     warm-up = "What has Jack got?" (Finished? Ex 2, moved from Lesson 1.3);
+     then Teacher’s Book p. 30 = Student’s Book p. 14 (Vocabulary and listening: Describing people + A conversation).
+     Extras hidden until opened:
+       possessive tab: Grammar game (x-l20-game), Grammar tutor p. 125 Ex 3 (x-u1-gt-poss), Workbook p. 10 Ex 4–5 (x-u1-wb10-poss), Finished? Ex 1 (x-u1-fin-poss)
+       describing tab: Vocabulary bank (x-l21-vb), Workbook p. 11 Ex 1–2 (x-l21-wb11-vocab)
+       conversation tab: Workbook p. 11 Ex 3–5 (x-l21-wb11-listen), Flipped class Video 1.3 (x-l21-flip) -->
+<nav class="parts">
+  <div class="wrap">
+    <button class="part-tab" data-part="part-warm" onclick="showPart('part-warm')">Warm-up</button>
+    <button class="part-tab" data-part="part-poss" onclick="showPart('part-poss')">Possessive ’s</button>
+    <button class="part-tab" data-part="part-desc" onclick="showPart('part-desc')">Describing people</button>
+    <button class="part-tab" data-part="part-conv" onclick="showPart('part-conv')">A conversation</button>
+  </div>
+</nav>
+
+<!-- ══════════ Warm-up ══════════ -->
+<div class="lesson-part" id="part-warm">
+<nav class="chips">
+  <div class="wrap">
+    <a href="#h8">1 · What has Jack got?</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section class="step" id="h8">
+    <div class="step-head">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-meta">Warm-up · Lesson 1.3 review · Unit 1 Finished? · Exercise 2</div>
+        <h2>What has Jack got?</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-h8">
+      <h3>Find the things and family members Jack has got in the letter snake. Tap the letters. Then complete the sentences.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Найди в «змейке» из букв вещи и родственников, которые есть у Джека. Нажимай на буквы. Потом закончи предложения.</p>
+      <div class="snake" id="snake">sbsykmfootballsiscvkuncleauntnotboiknmcousinrtionhugphonesideh</div>
+      <div class="example-row"><span class="ex-tag">Example</span><span>1. He <b>’s got</b> a football. &nbsp; 2. He <b>hasn’t got</b> a sister.</span></div>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">3.</span> He <input class="blank" id="h8-3" data-answer="’s got|has got" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"> an aunt.</p>
+        <p class="gap-line"><span class="num">4.</span> He <input class="blank" id="h8-4" data-answer="hasn’t got|has not got" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"> a notebook.</p>
+        <p class="gap-line"><span class="num">5.</span> He <input class="blank" id="h8-5" data-answer="hasn’t got|has not got" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"> a dictionary.</p>
+        <p class="gap-line"><span class="num">6.</span> He <input class="blank" id="h8-6" data-answer="’s got|has got" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"> a phone.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-h8')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-h8')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 Warm-up · Key</div>Revises <i>have got</i> from Lesson 1.3. In the snake: football, uncle, aunt, cousin, phone. 3 ’s got · 4 hasn’t got · 5 hasn’t got · 6 ’s got. Follow-up: <i>He’s got an uncle and a cousin, too.</i></div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<!-- ══════════ Possessive ’s: Teacher’s Book p. 29 (Student’s Book p. 13, right column) ══════════ -->
+<div class="lesson-part" id="part-poss">
+<nav class="chips">
+  <div class="wrap">
+    <a href="#p1">1 · The rule</a>
+    <a href="#p2">2 · ’s or s’?</a>
+    <a href="#p3">3 · Use it!</a>
+    <a href="#p4">4 · Find the false one</a>
+    <a href="#p5" data-extra="x-l20-game">+ · Grammar game</a>
+    <a href="#p6" data-extra="x-u1-gt-poss">+ · Grammar tutor</a>
+    <a href="#p7" data-extra="x-u1-wb10-poss">+ · Workbook</a>
+    <a href="#p8" data-extra="x-u1-fin-poss">+ · Finished?</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section class="step" id="p1">
+    <div class="step-head">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 13 · Possessive ’s · Exercise 4</div>
+        <h2>Whose is it?</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-p1">
+      <h3>Look at the table. Tap a sentence to hear it.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Посмотри на таблицу. Нажми на предложение, чтобы услышать его.</p>
+      <table class="gtab">
+        <tr><th>Singular nouns <small>(one)</small></th><th>Regular plural nouns <small>(more than one)</small></th></tr>
+        <tr><td><button class="say sentence" data-say="Sheku’s favourite instrument is the cello." data-file="l20-t5">Sheku<b>’s</b> favourite instrument is the cello.</button></td><td><button class="say sentence" data-say="The parents’ names are Stuart and Kadiatu." data-file="l20-t6">The parent<b>s’</b> names are Stuart and Kadiatu.</button></td></tr>
+      </table>
+      <div class="exercise-label">Exercise 4</div>
+      <h3>Look at the table and choose the correct answers.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Посмотри на таблицу и выбери правильные ответы.</p>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">1.</span> We use <span class="word-choice" id="p1-1" data-answer="’s"><button class="word-choice-btn" onclick="selectWord(this)">’s</button><button class="word-choice-btn" onclick="selectWord(this)">s’</button></span> to show something belongs to <b>one</b> person.</p>
+        <p class="gap-line"><span class="num">2.</span> We use <span class="word-choice" id="p1-2" data-answer="s’"><button class="word-choice-btn" onclick="selectWord(this)">’s</button><button class="word-choice-btn" onclick="selectWord(this)">s’</button></span> to show something belongs to <b>more than one</b> person.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-p1')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-p1')">Try again</button>
+      </div>
+      <div class="tip rule"><span class="tip-title">’s = чей?</span><span class="key">Sheku’s cello</span> = виолончель Шеку. <span class="key">the boys’ names</span> = имена мальчиков. Один → <b>’s</b>, много (на -s) → <b>s’</b>.</div>
+      <div class="tip"><span class="tip-title">Careful! Two different ’s</span><span class="key">She<b>’s got</b> a cello.</span> = She <b>has</b> got. &nbsp; <span class="key">Sheku<b>’s</b> cello</span> = the cello of Sheku — not <i>has</i>!</div>
+      <p class="ru-hint" lang="ru">She’s got = she has got. А Sheku’s cello — это «чья?», здесь ’s не значит has.</p>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 29 · Ex 4</div>Key: 1 ’s · 2 s’. Point out where the apostrophe goes in each column. Elicit possessives with his name and things around him: <i>Timofey’s favourite instrument is the …, Mum’s phone, my cat’s name</i>.</div>
+    </div>
+  </section>
+
+  <section class="step" id="p2">
+    <div class="step-head">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 13 · Exercise 5</div>
+        <h2>’s or s’?</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-p2">
+      <div class="exercise-label">Exercise 5</div>
+      <h3>Complete the sentences with the words in brackets and <i>’s</i> or <i>s’</i>.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Закончи предложения словами в скобках с ’s или s’.</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>1. <span class="given">Isata’s</span> favourite instrument is the piano. (Isata)</span></div>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">2.</span> Kadiatu is <span class="cue-input"><span class="cue-lab">Stuart</span><input class="blank" id="p2-2" data-answer="Stuart’s" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false"></span> wife.</p>
+        <p class="gap-line"><span class="num">3.</span> The Kanneh-Mason <span class="cue-input"><span class="cue-lab">girl</span><input class="blank" id="p2-3" data-answer="girls’" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false"></span> names are Mariatu, Isata, Konya, Jeneba and Aminata.</p>
+        <p class="gap-line"><span class="num">4.</span> The <span class="cue-input"><span class="cue-lab">boy</span><input class="blank" id="p2-4" data-answer="boys’" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false"></span> names are Sheku and Braimah.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-p2')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-p2')">Try again</button>
+      </div>
+      <div class="tip class-note"><span class="tip-title">In class: so who is Stuart?</span>Kadiatu is Stuart’s wife. So Stuart is <span class="key">Kadiatu’s husband</span>.</div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 29 · Ex 5</div>Key: 2 Stuart’s · 3 girls’ · 4 boys’. Point out that the possessive ’s is not a short form of <i>has</i>. Elicit extra information: <i>Kadiatu is Stuart’s wife. So, Stuart is … (Kadiatu’s husband).</i> Grammar tutor p. 125 = hidden extra below.</div>
+    </div>
+  </section>
+
+  <section class="step" id="p3">
+    <div class="step-head">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 13 · Use it! · Exercise 6</div>
+        <h2>True or false about me</h2>
+      </div>
+    </div>
+    <div class="card">
+      <div class="exercise-label">Exercise 6 · Use it!</div>
+      <h3>Write true and false sentences with <i>’s</i> or <i>s’</i> and <i>have got</i>. Use the ideas below or your own ideas.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Напиши правдивые и ложные предложения с ’s или s’ и have got. Используй идеи ниже или свои.</p>
+      <p class="word-row"><span class="key">My …’s name is …</span> <span class="key">… got …</span> <span class="key">I haven’t got …</span></p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>My cousins’ house is pink. They’ve got a garden.</span></div>
+      <div class="tip"><span class="tip-title">Need ideas?</span><span class="key">house</span> <span class="key">garden</span> <span class="key">pet</span> <span class="key">bike</span> <span class="key">phone</span> <span class="key">classroom</span> <span class="key">board</span> <span class="key">computer</span></div>
+      <textarea class="free-write" id="fw-p3" rows="5" placeholder="1. My …’s name is …&#10;2. My … has got …&#10;3. I haven’t got …&#10;4. …"></textarea>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 29 · Ex 6 ★</div>Support him by eliciting a few nouns related to houses and classrooms (ideas box).</div>
+    </div>
+  </section>
+
+  <section class="step" id="p4">
+    <div class="step-head">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 13 · Exercise 7</div>
+        <h2>Find the false sentence!</h2>
+      </div>
+    </div>
+    <div class="card">
+      <div class="exercise-label">Exercise 7</div>
+      <h3>Take turns to say your sentences. Guess the false ones.</h3>
+      <p class="ru-hint" lang="ru" data-auto>По очереди говорите свои предложения. Угадайте, какие из них ложные.</p>
+      <div class="dialogue">
+        <span class="dl-name">A</span>
+        <p class="dl-text">My mum’s name is Sandra.</p>
+        <span class="dl-name two">B</span>
+        <p class="dl-text">False! Your mum’s name is Emma.</p>
+      </div>
+      <div class="tip class-note"><span class="tip-title">In class: play with your teacher</span><span class="key">True!</span> <span class="key">False! Your … ’s name is …</span> <span class="key">False! You haven’t got …</span> Listen to your teacher’s grammar too — can you catch a mistake?</div>
+      <p class="ru-hint" lang="ru">Слушай и грамматику учителя: сможешь поймать ошибку?</p>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 29 · Ex 7</div>In groups of three: A says a sentence, B guesses if it’s true, C checks the grammar. With one student: take turns; he guesses and also checks your grammar (slip in a mistake like <i>She have got</i> or <i>my parent’s names</i> for him to catch).</div>
+    </div>
+  </section>
+
+  <section class="step" id="p5" data-extra="x-l20-game">
+    <div class="step-head">
+      <div class="step-num plus">+</div>
+      <div>
+        <div class="step-meta">Teacher’s Book p. 29 · Grammar game <span class="extra-badge">extra</span></div>
+        <h2>Who is it? Beth’s family</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-p5">
+      <img class="pic" src="images/family/beth-family-tree.jpg" alt="Beth’s family tree: Victor and Amanda; Sara, Andy, Lizzie, Ryan; Theo, Beth, Amy, Olga and Marina">
+      <h3>Read the clues. Who is it?</h3>
+      <p class="ru-hint" lang="ru" data-auto>Прочитай подсказки. Кто это?</p>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">1.</span> It’s Sara’s husband. He’s Beth’s dad. <span class="word-choice" id="p5-1" data-answer="Andy"><button class="word-choice-btn" onclick="selectWord(this)">Ryan</button><button class="word-choice-btn" onclick="selectWord(this)">Andy</button><button class="word-choice-btn" onclick="selectWord(this)">Theo</button></span></p>
+        <p class="gap-line"><span class="num">2.</span> She’s Victor’s wife. She’s Theo’s grandma. <span class="word-choice" id="p5-2" data-answer="Amanda"><button class="word-choice-btn" onclick="selectWord(this)">Amanda</button><button class="word-choice-btn" onclick="selectWord(this)">Lizzie</button><button class="word-choice-btn" onclick="selectWord(this)">Sara</button></span></p>
+        <p class="gap-line"><span class="num">3.</span> He’s Beth’s brother. He’s Amanda’s grandson. <span class="word-choice" id="p5-3" data-answer="Theo"><button class="word-choice-btn" onclick="selectWord(this)">Victor</button><button class="word-choice-btn" onclick="selectWord(this)">Andy</button><button class="word-choice-btn" onclick="selectWord(this)">Theo</button></span></p>
+        <p class="gap-line"><span class="num">4.</span> She’s Beth’s sister. She’s Andy’s daughter. <span class="word-choice" id="p5-4" data-answer="Amy"><button class="word-choice-btn" onclick="selectWord(this)">Olga</button><button class="word-choice-btn" onclick="selectWord(this)">Amy</button><button class="word-choice-btn" onclick="selectWord(this)">Marina</button></span></p>
+        <p class="gap-line"><span class="num">5.</span> She’s Lizzie’s daughter. She’s Beth’s cousin. Her sister’s name is Marina. <span class="word-choice" id="p5-5" data-answer="Olga"><button class="word-choice-btn" onclick="selectWord(this)">Olga</button><button class="word-choice-btn" onclick="selectWord(this)">Amy</button><button class="word-choice-btn" onclick="selectWord(this)">Sara</button></span></p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-p5')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-p5')">Try again</button>
+      </div>
+      <h3 style="margin-top:18px">Now you! Choose a person. Give clues with <i>’s</i>. Can your teacher guess?</h3>
+      <p class="ru-hint" lang="ru" data-auto>Теперь ты! Выбери человека и дай подсказки с ’s. Угадает ли учитель?</p>
+      <textarea class="free-write" id="fw-p5" rows="2" placeholder="It’s …’s … He’s / She’s …’s …"></textarea>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 29 · Grammar game</div>In class (teams): one student doesn’t look at the board; write the name of a member of Beth’s family (SB p. 11); the team uses possessive ’s to help them guess: <i>It’s Sara’s husband. He’s Beth’s dad and he’s Olga’s uncle! … Andy? … Yes!</i> Here: he does the 5 clue cards, then gives you clues and you guess (and swap).</div>
+    </div>
+  </section>
+
+  <section class="step" id="p6" data-extra="x-u1-gt-poss">
+    <div class="step-head">
+      <div class="step-num plus">+</div>
+      <div>
+        <div class="step-meta">Grammar tutor p. 125 · Exercise 3 <span class="extra-badge">extra</span></div>
+        <h2>Whose is it?</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-p6">
+      <div class="tip rule"><span class="tip-title">Two people, one thing</span>When two people have something together, we put <b>’s</b> after the second name: <span class="key">Juan and Ana’s family</span></div>
+      <p class="ru-hint" lang="ru">Если что-то принадлежит двоим, ’s ставим только после второго имени.</p>
+      <h3>Rewrite the sentences with the information in brackets.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Перепиши предложения, используя слова в скобках.</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>1. Those are <u>her</u> glasses. (my mum) → Those are <b>my mum’s</b> glasses.</span></div>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">2.</span> Where are <u>their</u> bags? (Ana and Victor) → Where are <input class="blank" id="p6-2" data-answer="Ana and Victor’s" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:190px;max-width:100%"> bags?</p>
+        <p class="gap-line"><span class="num">3.</span> That’s <u>his</u> phone. (Luca) → That’s <input class="blank" id="p6-3" data-answer="Luca’s" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:150px;max-width:100%"> phone.</p>
+        <p class="gap-line"><span class="num">4.</span> <u>Its</u> name is Bingo. (the dog) → <input class="blank" id="p6-4" data-answer="The dog’s" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:150px;max-width:100%"> name is Bingo.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-p6')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-p6')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 Key</div>2 Ana and Victor’s · 3 Luca’s · 4 The dog’s. (Grammar tutor Ex 2 = questions with <i>have got</i> — that’s the next lesson, so it isn’t here.)</div>
+    </div>
+  </section>
+
+  <section class="step" id="p7" data-extra="x-u1-wb10-poss">
+    <div class="step-head">
+      <div class="step-num plus">+</div>
+      <div>
+        <div class="step-meta">Workbook p. 10 · Homework in TB p. 29 <span class="extra-badge">extra</span></div>
+        <h2>Workbook p. 10: possessive ’s</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-wb10-4">
+      <div class="exercise-label hw">Workbook · Exercise 4</div>
+      <h3>Complete the sentences with the possessive <i>’s</i> and a family word.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Закончи предложения: ’s + слово о семье.</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>1. My mum<b>’s mum</b> is my grandma.</span></div>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">2.</span> My cousin <input class="blank" id="wb10-4-2" data-answer="’s dad|’s father|’s brother" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"> is my uncle.</p>
+        <p class="gap-line"><span class="num">3.</span> My dad <input class="blank" id="wb10-4-3" data-answer="’s brother" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"> is my uncle.</p>
+        <p class="gap-line"><span class="num">4.</span> My mum <input class="blank" id="wb10-4-4" data-answer="’s sister" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"> is my aunt.</p>
+        <p class="gap-line"><span class="num">5.</span> My brother <input class="blank" id="wb10-4-5" data-answer="’s mum|’s mother" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"> is my mum.</p>
+        <p class="gap-line"><span class="num">6.</span> My dad <input class="blank" id="wb10-4-6" data-answer="’s dad|’s father" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"> is my grandad.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-wb10-4')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-wb10-4')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 Key</div>2 ’s dad / father · 3 ’s brother · 4 ’s sister · 5 ’s mum / mother · 6 ’s dad / father</div>
+    </div>
+    <div class="card">
+      <div class="exercise-label hw">Workbook · Exercise 5 ★★★</div>
+      <h3>Find four facts about a famous family. Write four sentences about them. Use <i>have got</i> and the possessive <i>’s</i>.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Найди четыре факта о знаменитой семье. Напиши о ней четыре предложения с have got и ’s.</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>Victoria and David Beckham have got four children.</span></div>
+      <textarea class="free-write" id="fw-wb10-5" rows="4" placeholder="1. …&#10;2. …&#10;3. …&#10;4. …"></textarea>
+    </div>
+  </section>
+
+  <section class="step" id="p8" data-extra="x-u1-fin-poss">
+    <div class="step-head">
+      <div class="step-num plus">+</div>
+      <div>
+        <div class="step-meta">Resources · Unit 1 Finished? · Exercise 1 <span class="extra-badge">extra</span></div>
+        <h2>Esma’s family</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-p8">
+      <h3>Read the clues and write Esma’s family members.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Прочитай подсказки и напиши, кто это из семьи Эсмы.</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>1. This is my mum’s dad. → <b>grandad</b></span></div>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">2.</span> This is my aunt and uncle’s son. <input class="blank" id="p8-2" data-answer="cousin" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"></p>
+        <p class="gap-line"><span class="num">3.</span> This is my dad’s brother. <input class="blank" id="p8-3" data-answer="uncle" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"></p>
+        <p class="gap-line"><span class="num">4.</span> This is my mum’s mum. <input class="blank" id="p8-4" data-answer="grandma" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"></p>
+        <p class="gap-line"><span class="num">5.</span> This is my mum and dad’s son. <input class="blank" id="p8-5" data-answer="brother" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"></p>
+        <p class="gap-line"><span class="num">6.</span> This is my dad’s sister. <input class="blank" id="p8-6" data-answer="aunt" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px;max-width:100%"></p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-p8')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-p8')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 Key</div>2 cousin · 3 uncle · 4 grandma · 5 brother · 6 aunt. Notice <i>my aunt and uncle’s son</i> — ’s only after the second person.</div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<!-- ══════════ Describing people: Teacher’s Book p. 30 (Student’s Book p. 14, left column + Use it!) ══════════ -->
+<div class="lesson-part" id="part-desc">
+<nav class="chips">
+  <div class="wrap">
+    <a href="#d1">1 · Guess who!</a>
+    <a href="#d2">2 · The words</a>
+    <a href="#d3">3 · Draw it!</a>
+    <a href="#d4">4 · Describe them</a>
+    <a href="#d5">5 · My family</a>
+    <a href="#d6" data-extra="x-l21-vb">+ · Vocabulary bank</a>
+    <a href="#d7" data-extra="x-l21-wb11-vocab">+ · Workbook</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section class="step" id="d1">
+    <div class="step-head">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-meta">Teacher’s Book p. 30 · Warmer</div>
+        <h2>Guess who!</h2>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Listen to your teacher. Who is it? Guess first and win a point!</h3>
+      <p class="ru-hint" lang="ru" data-auto>Послушай учителя. О ком идёт речь? Угадай первым и получи очко!</p>
+      <div class="tip class-note"><span class="tip-title">In class</span>Your teacher describes a person you know. Guess! <span class="key">Is it …?</span> Then swap.</div>
+      <p class="ru-hint" lang="ru">Учитель описывает человека, которого ты знаешь. Угадай! Потом поменяйтесь.</p>
+      <h3 style="margin-top:16px">Useful words from your teacher:</h3>
+      <p class="ru-hint" lang="ru" data-auto>Полезные слова от учителя:</p>
+      <textarea class="free-write" id="fw-d1" rows="3" placeholder="tall, short hair, …"></textarea>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 30 · Warmer</div>Describe a person (a classmate in a class; here: someone he knows — a family member, a friend, a famous person, one of the Kanneh-Masons). He writes the useful words you give him in the box. Whoever guesses first wins. Repeat a few times to elicit more vocabulary before Ex 1. Lesson aim: <i>I can describe people’s appearances.</i></div>
+    </div>
+  </section>
+
+  <section class="step" id="d2">
+    <div class="step-head">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 14 · Exercise 1 · 1.05</div>
+        <h2>Describing people</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-d2">
+      <div class="exercise-label">Exercise 1 · 1.05</div>
+      <h3>Complete the table with the words for describing people in the box. Listen, check and repeat.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Заполни таблицу словами из рамки. Послушай, проверь и повтори.</p>
+      <div class="word-box">
+        <button class="say" data-say="beard" data-file="beard">beard</button>
+        <button class="say" data-say="blonde" data-file="blonde">blonde</button>
+        <button class="say" data-say="brown" data-file="brown">brown (x2)</button>
+        <button class="say" data-say="freckles" data-file="freckles">freckles</button>
+        <button class="say" data-say="glasses" data-file="glasses">glasses</button>
+        <button class="say" data-say="grey" data-file="grey">grey (x2)</button>
+        <button class="say" data-say="long" data-file="long">long</button>
+        <button class="say" data-say="moustache" data-file="moustache">moustache</button>
+        <button class="say" data-say="red" data-file="red">red</button>
+        <button class="say" data-say="short" data-file="short">short (x2)</button>
+        <button class="say" data-say="tall" data-file="tall">tall</button>
+        <button class="say" data-say="wavy hair" data-file="wavy-hair">wavy</button>
+      </div>
+      <table class="dp-tab">
+        <tr><td class="cat"><div class="dp-cat">Eyes <img src="images/family/ic-eyes.jpg" alt="brown eyes"></div></td>
+          <td><span class="given">brown</span><input class="blank" id="d2-1" data-answer="grey" autocomplete="off" autocapitalize="off" spellcheck="false"></td></tr>
+        <tr><td class="cat"><div class="dp-cat">Hair style <img src="images/family/ic-hairstyle.jpg" alt="long hair"></div></td>
+          <td><input class="blank" id="d2-2" data-answer="long|short|wavy" autocomplete="off" autocapitalize="off" spellcheck="false"><input class="blank" id="d2-3" data-answer="long|short|wavy" autocomplete="off" autocapitalize="off" spellcheck="false"><input class="blank" id="d2-4" data-answer="long|short|wavy" autocomplete="off" autocapitalize="off" spellcheck="false"></td></tr>
+        <tr><td class="cat"><div class="dp-cat">Hair colour <img src="images/family/ic-haircolour.jpg" alt="blonde hair"></div></td>
+          <td><input class="blank" id="d2-5" data-answer="blonde|brown|grey|red" autocomplete="off" autocapitalize="off" spellcheck="false"><input class="blank" id="d2-6" data-answer="blonde|brown|grey|red" autocomplete="off" autocapitalize="off" spellcheck="false"><input class="blank" id="d2-7" data-answer="blonde|brown|grey|red" autocomplete="off" autocapitalize="off" spellcheck="false"><input class="blank" id="d2-8" data-answer="blonde|brown|grey|red" autocomplete="off" autocapitalize="off" spellcheck="false"></td></tr>
+        <tr><td class="cat"><div class="dp-cat">Height <img src="images/family/ic-height.jpg" alt="a short boy"></div></td>
+          <td><input class="blank" id="d2-9" data-answer="short|tall" autocomplete="off" autocapitalize="off" spellcheck="false"><input class="blank" id="d2-10" data-answer="short|tall" autocomplete="off" autocapitalize="off" spellcheck="false"></td></tr>
+        <tr><td class="cat"><div class="dp-cat">Other features <img src="images/family/ic-other.jpg" alt="a man with a beard and a moustache"></div></td>
+          <td><input class="blank" id="d2-11" data-answer="beard|freckles|glasses|moustache" autocomplete="off" autocapitalize="off" spellcheck="false"><input class="blank" id="d2-12" data-answer="beard|freckles|glasses|moustache" autocomplete="off" autocapitalize="off" spellcheck="false"><input class="blank" id="d2-13" data-answer="beard|freckles|glasses|moustache" autocomplete="off" autocapitalize="off" spellcheck="false"><input class="blank" id="d2-14" data-answer="beard|freckles|glasses|moustache" autocomplete="off" autocapitalize="off" spellcheck="false"></td></tr>
+      </table>
+      <div class="audio-wrap"><audio controls preload="metadata"><source src="audio/lesson-21-1-05.m4a" type="audio/mp4">Your browser does not support audio.</audio></div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-d2')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-d2')">Try again</button>
+      </div>
+      <div class="tip rule"><span class="tip-title">Слова-подсказки</span><span class="key">beard</span> борода · <span class="key">moustache</span> усы · <span class="key">freckles</span> веснушки · <span class="key">glasses</span> очки · <span class="key">wavy</span> волнистые · <span class="key">blonde</span> светлые · <span class="key">grey</span> седые / серые · <span class="key">tall</span> высокий</div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 30 · Ex 1 · 1.05 ★★★</div>Key: Eyes brown, grey · Hair style long, short, wavy · Hair colour blonde, brown, grey, red · Height short, tall · Other features beard, freckles, glasses, moustache (any order in a row is accepted). ★★★ He adds more words to the categories, using a dictionary if necessary (e.g. <i>blue / green eyes, black hair, straight hair, curly</i>). Target vocabulary: beard /bɪəd/, blonde /blɒnd/, moustache /məˈstɑːʃ/, wavy /ˈweɪvi/. Note: the <i>wavy</i> sound button says “wavy hair”.</div>
+
+      <div class="get-right"><span class="get-right-title">👁 Get it right!</span>Adjectives go <b>before</b> nouns in English: <span class="key">brown eyes ✓</span> <span class="wrong-s" style="text-decoration:line-through;color:var(--muted)">eyes brown</span> ✗
+        <p class="ru-hint" lang="ru">Прилагательное стоит перед существительным: brown eyes, а не eyes brown.</p>
+        <div class="sent-list" id="ex-d2b">
+          <p class="gap-line"><span class="num">1.</span> She’s got <span class="word-choice" id="d2b-1" data-answer="long hair"><button class="word-choice-btn" onclick="selectWord(this)">hair long</button><button class="word-choice-btn" onclick="selectWord(this)">long hair</button></span>.</p>
+          <p class="gap-line"><span class="num">2.</span> My dad has got a <span class="word-choice" id="d2b-2" data-answer="grey beard"><button class="word-choice-btn" onclick="selectWord(this)">grey beard</button><button class="word-choice-btn" onclick="selectWord(this)">beard grey</button></span>.</p>
+          <p class="gap-line"><span class="num">3.</span> Has he got <span class="word-choice" id="d2b-3" data-answer="blue eyes"><button class="word-choice-btn" onclick="selectWord(this)">eyes blue</button><button class="word-choice-btn" onclick="selectWord(this)">blue eyes</button></span>?</p>
+          <div class="btn-row">
+            <button class="btn-primary" onclick="checkWords('ex-d2b')">Check ✓</button>
+            <button class="btn-ghost" onclick="resetWords('ex-d2b')">Try again</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="step" id="d3">
+    <div class="step-head">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 14 · Learn to learn · Exercises 2–3</div>
+        <h2>Draw it!</h2>
+      </div>
+    </div>
+    <div class="card">
+      <div class="tip rule"><span class="tip-title">Learn to learn: drawing pictures</span>Drawing pictures can help you to remember new words.</div>
+      <p class="ru-hint" lang="ru">Рисунки помогают запоминать новые слова.</p>
+      <div class="exercise-label">Exercise 2</div>
+      <h3>Draw pictures of the words in Exercise 1. Choose a word, draw it and tap “Save”.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Нарисуй слова из упражнения 1. Выбери слово, нарисуй его и нажми «Save».</p>
+      <div class="draw-words" id="draw-words"></div>
+      <div class="draw-wrap">
+        <div class="draw-title" id="draw-title">brown eyes</div>
+        <canvas class="draw-canvas" id="draw-canvas" width="600" height="400"></canvas>
+        <div class="draw-tools" id="draw-tools">
+          <span class="sw on" data-c="#222222" style="background:#222222"></span>
+          <span class="sw" data-c="#7A4A1E" style="background:#7A4A1E"></span>
+          <span class="sw" data-c="#F2C94C" style="background:#F2C94C"></span>
+          <span class="sw" data-c="#E0612F" style="background:#E0612F"></span>
+          <span class="sw" data-c="#9AA0A6" style="background:#9AA0A6"></span>
+          <span class="sw" data-c="#2F80ED" style="background:#2F80ED"></span>
+          <span class="sw" data-c="#27AE60" style="background:#27AE60"></span>
+          <span class="sw" data-c="#ffffff" style="background:#ffffff" title="rubber"></span>
+          <button class="btn-ghost" type="button" id="draw-clear">Clear</button>
+          <button class="btn-accent" type="button" id="draw-save">Save ✓</button>
+        </div>
+      </div>
+      <div class="exercise-label" style="margin-top:18px">Exercise 3</div>
+      <h3>Cover the words and show your pictures to your teacher. Can your teacher guess the correct words?</h3>
+      <p class="ru-hint" lang="ru" data-auto>Закрой слова и покажи свои рисунки учителю. Угадает ли учитель слова?</p>
+      <div class="btn-row"><button class="btn-primary" type="button" id="draw-cover">Cover the words 🙈</button></div>
+      <div class="draw-gallery" id="draw-gallery"></div>
+      <p class="ru-hint" lang="ru" id="draw-empty">Здесь появятся твои рисунки.</p>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 30 · Learn to learn · Ex 2–3</div>Reassure him that the act of drawing will help, even if the drawing isn’t very good. Monitor and praise to boost his confidence. Ex 3: he covers the words (button), shares his screen / shows the pictures and you guess; then swap — you draw, he guesses (in groups: whoever guesses fastest wins a point). Drawings are saved in his browser only.</div>
+    </div>
+  </section>
+
+  <section class="step" id="d4">
+    <div class="step-head">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 14 · Use it! · Exercise 4</div>
+        <h2>Describe the people</h2>
+      </div>
+    </div>
+    <div class="card">
+      <div class="exercise-label">Exercise 4 · Use it!</div>
+      <h3>Describe the people. Use words from Exercise 1.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Опиши людей. Используй слова из упражнения 1.</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>She’s got long wavy … hair and … eyes.</span></div>
+      <div class="photo-row">
+        <figure><img src="images/family/zendaya.jpg" alt="A young woman with long wavy brown hair and brown eyes"><figcaption>Zendaya</figcaption>
+          <textarea class="free-write" id="fw-d4-1" rows="3" placeholder="She’s got …"></textarea></figure>
+        <figure><img src="images/family/gosling.jpg" alt="A man with short fair hair, blue eyes and a beard"><figcaption>Ryan Gosling</figcaption>
+          <textarea class="free-write" id="fw-d4-2" rows="3" placeholder="He’s got …"></textarea></figure>
+      </div>
+      <p class="photo-credit">Photo (Ryan Gosling): Aubrey Gemignani, public domain</p>
+      <div class="tip class-note"><span class="tip-title">★★★ Challenge</span>Can you do it without looking at the table in Exercise 1?</div>
+      <p class="ru-hint" lang="ru">Попробуй, не подглядывая в таблицу из упражнения 1.</p>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 30 · Ex 4 ★★★</div>Encourage him to do this with the table in Ex 1 covered (scroll it away). Possible answers: <b>Zendaya</b> has got long wavy brown hair and brown eyes. <b>Ryan Gosling</b> has got short blonde / brown hair, blue eyes and a beard. Check adjective + noun order (Get it right!).</div>
+    </div>
+  </section>
+
+  <section class="step" id="d5">
+    <div class="step-head">
+      <div class="step-num">5</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 14 · Exercise 5</div>
+        <h2>Who is it in my family?</h2>
+      </div>
+    </div>
+    <div class="card">
+      <div class="exercise-label">Exercise 5</div>
+      <h3>Take turns to describe a member of your family. Can your teacher guess who they are?</h3>
+      <p class="ru-hint" lang="ru" data-auto>По очереди опишите кого-нибудь из своей семьи. Угадает ли учитель, кто это?</p>
+      <div class="dialogue">
+        <span class="dl-name">A</span>
+        <p class="dl-text">He’s tall. He’s got short brown hair.</p>
+        <span class="dl-name two">B</span>
+        <p class="dl-text">Is it your dad?</p>
+        <span class="dl-name">A</span>
+        <p class="dl-text">Yes, it is. / No, it isn’t.</p>
+      </div>
+      <textarea class="free-write" id="fw-d5" rows="3" placeholder="He’s / She’s … He’s / She’s got …"></textarea>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 30 · Ex 5</div>Allow him to review the family vocabulary on SB p. 11 (Lesson 1.1) if necessary. Take turns: he describes, you guess (<i>Is it your grandma?</i>), then you describe someone in your family.</div>
+    </div>
+  </section>
+
+  <section class="step" id="d6" data-extra="x-l21-vb">
+    <div class="step-head">
+      <div class="step-num plus">+</div>
+      <div>
+        <div class="step-meta">Vocabulary bank · Unit 1 · Describing people <span class="extra-badge">extra</span></div>
+        <h2>Vocabulary bank</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-d6">
+      <div class="exercise-label">Exercise 2</div>
+      <h3>Choose the correct words.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Выбери правильные слова.</p>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">1.</span> My baby sister has got <span class="word-choice" id="d6-1" data-answer="freckles"><button class="word-choice-btn" onclick="selectWord(this)">a beard</button><button class="word-choice-btn" onclick="selectWord(this)">freckles</button><button class="word-choice-btn" onclick="selectWord(this)">a moustache</button></span>.</p>
+        <p class="gap-line"><span class="num">2.</span> My grandad is <span class="word-choice" id="d6-2" data-answer="tall"><button class="word-choice-btn" onclick="selectWord(this)">tall</button><button class="word-choice-btn" onclick="selectWord(this)">wavy</button><button class="word-choice-btn" onclick="selectWord(this)">long</button></span>.</p>
+        <p class="gap-line"><span class="num">3.</span> My cousin’s eyes are <span class="word-choice" id="d6-3" data-answer="brown"><button class="word-choice-btn" onclick="selectWord(this)">short</button><button class="word-choice-btn" onclick="selectWord(this)">red</button><button class="word-choice-btn" onclick="selectWord(this)">brown</button></span>.</p>
+        <p class="gap-line"><span class="num">4.</span> My grandma has got <span class="word-choice" id="d6-4" data-answer="glasses"><button class="word-choice-btn" onclick="selectWord(this)">glasses</button><button class="word-choice-btn" onclick="selectWord(this)">grey</button><button class="word-choice-btn" onclick="selectWord(this)">blonde</button></span>.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-d6')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-d6')">Try again</button>
+      </div>
+      <div class="exercise-label" style="margin-top:18px">Exercise 3</div>
+      <h3>Describe someone in your family to your teacher. Your teacher draws the person. Does it look like them?</h3>
+      <p class="ru-hint" lang="ru" data-auto>Опиши учителю кого-нибудь из своей семьи. Учитель рисует этого человека. Похоже?</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>My brother is tall and has short brown hair and glasses.</span></div>
+      <textarea class="free-write" id="fw-d6" rows="3" placeholder="My … is … and has got …"></textarea>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 Key</div>1 freckles · 2 tall · 3 brown · 4 glasses. Ex 3: you draw from his description (then swap — he draws on the board above).</div>
+    </div>
+  </section>
+
+  <section class="step" id="d7" data-extra="x-l21-wb11-vocab">
+    <div class="step-head">
+      <div class="step-num plus">+</div>
+      <div>
+        <div class="step-meta">Workbook p. 11 · Homework in TB p. 30 <span class="extra-badge">extra</span></div>
+        <h2>Workbook p. 11: describing people</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-wb11-1">
+      <div class="exercise-label hw">Workbook · Exercise 1</div>
+      <h3>Complete the list with the words in the box.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Дополни список словами из рамки.</p>
+      <p class="word-row"><span class="key">blonde</span> <span class="key">freckles</span> <span class="key"><s>grey</s></span> <span class="key">tall</span> <span class="key">wavy</span></p>
+      <div class="sent-list">
+        <p class="gap-line"><b>Eyes:</b> <span class="given"><b>grey</b></span>, brown</p>
+        <p class="gap-line"><b>Hairstyle:</b> long, short, <input class="blank" id="wb11-1-2" data-answer="wavy" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:120px"></p>
+        <p class="gap-line"><b>Hair colour:</b> <input class="blank" id="wb11-1-3" data-answer="blonde" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:120px">, brown, grey, red</p>
+        <p class="gap-line"><b>Height:</b> <input class="blank" id="wb11-1-4" data-answer="tall" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:120px">, short</p>
+        <p class="gap-line"><b>Other features:</b> beard, <input class="blank" id="wb11-1-5" data-answer="freckles" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:120px">, glasses, moustache</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-wb11-1')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-wb11-1')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 Key</div>2 wavy · 3 blonde · 4 tall · 5 freckles</div>
+    </div>
+    <div class="card" id="ex-wb11-2">
+      <div class="exercise-label hw">Workbook · Exercise 2</div>
+      <h3>Match the descriptions 1–4 with the photos a–d.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Подбери к описаниям 1–4 фотографии a–d.</p>
+      <img class="pic small" src="images/family/wb11-photos.jpg" alt="Photos a–d: a a woman with long blonde hair, b a man with long wavy hair and a beard, c a woman with glasses and long wavy hair, d a man with short brown hair and glasses">
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">1.</span> glasses and long wavy hair <span class="word-choice" id="wb11-2-1" data-answer="c"><button class="word-choice-btn" onclick="selectWord(this)">a</button><button class="word-choice-btn" onclick="selectWord(this)">b</button><button class="word-choice-btn" onclick="selectWord(this)">c</button><button class="word-choice-btn" onclick="selectWord(this)">d</button></span></p>
+        <p class="gap-line"><span class="num">2.</span> long hair and a beard <span class="word-choice" id="wb11-2-2" data-answer="b"><button class="word-choice-btn" onclick="selectWord(this)">a</button><button class="word-choice-btn" onclick="selectWord(this)">b</button><button class="word-choice-btn" onclick="selectWord(this)">c</button><button class="word-choice-btn" onclick="selectWord(this)">d</button></span></p>
+        <p class="gap-line"><span class="num">3.</span> long blonde hair <span class="word-choice" id="wb11-2-3" data-answer="a"><button class="word-choice-btn" onclick="selectWord(this)">a</button><button class="word-choice-btn" onclick="selectWord(this)">b</button><button class="word-choice-btn" onclick="selectWord(this)">c</button><button class="word-choice-btn" onclick="selectWord(this)">d</button></span></p>
+        <p class="gap-line"><span class="num">4.</span> short brown hair and glasses <span class="word-choice" id="wb11-2-4" data-answer="d"><button class="word-choice-btn" onclick="selectWord(this)">a</button><button class="word-choice-btn" onclick="selectWord(this)">b</button><button class="word-choice-btn" onclick="selectWord(this)">c</button><button class="word-choice-btn" onclick="selectWord(this)">d</button></span></p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-wb11-2')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-wb11-2')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 Key</div>1 c · 2 b · 3 a · 4 d</div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<!-- ══════════ A conversation: Teacher’s Book p. 30 (Student’s Book p. 14, right column) ══════════ -->
+<div class="lesson-part" id="part-conv">
+<nav class="chips">
+  <div class="wrap">
+    <a href="#c1">1 · Who is the actor?</a>
+    <a href="#c2">2 · Listen again</a>
+    <a href="#c3" data-extra="x-l21-wb11-listen">+ · Workbook</a>
+    <a href="#c4" data-extra="x-l21-flip">+ · Video 1.3</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section class="step" id="c1">
+    <div class="step-head">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 14 · Exercise 6 · 1.06</div>
+        <h2>Who is the actor?</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-c1">
+      <div class="exercise-label">Exercise 6 · 1.06</div>
+      <h3>Look at the photo and listen. Who is the actor?</h3>
+      <p class="ru-hint" lang="ru" data-auto>Посмотри на фото и послушай. Кто этот актёр?</p>
+      <div class="actor-pair">
+        <img src="images/family/hemsworth.jpg" alt="An actor with short brown hair, blue eyes and a beard">
+        <div class="blur-box" id="thor-blur">
+          <img src="images/family/thor.jpg" alt="A superhero with a hammer" onerror="this.parentElement.classList.add('missing')">
+          <span class="blur-tag">Tap 👆</span>
+          <div class="blur-missing">Picture coming soon</div>
+        </div>
+      </div>
+      <p class="photo-credit">Photo (left): Gage Skidmore, CC BY-SA 3.0</p>
+      <div class="tip class-note"><span class="tip-title">Before you listen</span>Do you know this actor? What films is he in? What do you know about him?</div>
+      <p class="ru-hint" lang="ru">Ты знаешь этого актёра? В каких фильмах он снимался? Что ты о нём знаешь?</p>
+      <div class="audio-wrap"><audio controls preload="metadata"><source src="audio/lesson-21-1-06.m4a" type="audio/mp4">Your browser does not support audio.</audio></div>
+      <div class="sent-list">
+        <p class="gap-line">The actor is <span class="word-choice" id="c1-1" data-answer="Chris Hemsworth"><button class="word-choice-btn" onclick="selectWord(this)">Chris Evans</button><button class="word-choice-btn" onclick="selectWord(this)">Chris Hemsworth</button><button class="word-choice-btn" onclick="selectWord(this)">Ryan Gosling</button></span>.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-c1')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-c1')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 30 · Ex 6 · 1.06</div>Lead-in: the Thor picture starts blurred; every tap makes it clearer (4 taps). Ask <i>Who is it? What’s his name in the film? What has he got?</i> (a hammer, long blonde hair, a beard). Key: Chris Hemsworth. Before listening, discuss the actor and any of his films he might know (Thor, Avengers, Extraction). If he knows him, ask him to guess the answers to Ex 7 before playing the audio. Audioscript SB p. 124 (Umar, a Marvel super fan, guesses the actor).</div>
+    </div>
+  </section>
+
+  <section class="step" id="c2">
+    <div class="step-head">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 14 · Exercise 7 · 1.06</div>
+        <h2>Listen again</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-c2">
+      <div class="exercise-label">Exercise 7 · 1.06</div>
+      <h3>Listen again. Choose the correct answers.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Послушай ещё раз. Выбери правильные ответы.</p>
+      <div class="audio-wrap"><audio controls preload="metadata"><source src="audio/lesson-21-1-06.m4a" type="audio/mp4">Your browser does not support audio.</audio></div>
+      <p style="font-weight:800;margin:12px 0 0">The actor …</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>1. is <s style="color:var(--muted)">American</s> / <b>Australian</b>.</span></div>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">2.</span> has got <span class="word-choice" id="c2-2" data-answer="blue"><button class="word-choice-btn" onclick="selectWord(this)">blue</button><button class="word-choice-btn" onclick="selectWord(this)">brown</button></span> eyes.</p>
+        <p class="gap-line"><span class="num">3.</span> has got two <span class="word-choice" id="c2-3" data-answer="brothers"><button class="word-choice-btn" onclick="selectWord(this)">brothers</button><button class="word-choice-btn" onclick="selectWord(this)">sisters</button></span>.</p>
+        <p class="gap-line"><span class="num">4.</span> has got <span class="word-choice" id="c2-4" data-answer="a Spanish"><button class="word-choice-btn" onclick="selectWord(this)">an Australian</button><button class="word-choice-btn" onclick="selectWord(this)">a Spanish</button></span> wife.</p>
+        <p class="gap-line"><span class="num">5.</span> has got <span class="word-choice" id="c2-5" data-answer="two sons and a daughter"><button class="word-choice-btn" onclick="selectWord(this)">two daughters and a son</button><button class="word-choice-btn" onclick="selectWord(this)">two sons and a daughter</button></span>.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-c2')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-c2')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 30 · Ex 7 · 1.06</div>Key: 1 Australian · 2 blue · 3 brothers · 4 a Spanish (Elsa Pataky) · 5 two sons and a daughter (twin sons). Follow-up: <i>Has he got a house in Australia?</i> (Yes, in Byron Bay.) <i>Who is his best friend?</i> (Chris Evans.)</div>
+    </div>
+  </section>
+
+  <section class="step" id="c3" data-extra="x-l21-wb11-listen">
+    <div class="step-head">
+      <div class="step-num plus">+</div>
+      <div>
+        <div class="step-meta">Workbook p. 11 · A conversation · 1.01 <span class="extra-badge">extra</span></div>
+        <h2>Workbook p. 11: new classmates’ families</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-wb11-3">
+      <div class="exercise-label hw">Workbook · Exercise 3 · 1.01</div>
+      <h3>Listen to the students talking about their families. Whose family is in each picture?</h3>
+      <p class="ru-hint" lang="ru" data-auto>Послушай, как ученики рассказывают о своих семьях. Чья семья на каждой картинке?</p>
+      <img class="pic small" src="images/family/wb11-families.jpg" alt="Four family pictures 1–4">
+      <div class="audio-wrap"><audio controls preload="metadata"><source src="audio/lesson-21-wb-1-01.m4a" type="audio/mp4">Your browser does not support audio.</audio></div>
+      <div class="sent-list fam-picks">
+        <p class="gap-line"><span class="num">1.</span> <span class="word-choice" id="wb11-3-1" data-answer="Sue’s family"><button class="word-choice-btn" onclick="selectWord(this)">Paul’s family</button><button class="word-choice-btn" onclick="selectWord(this)">Emma’s family</button><button class="word-choice-btn" onclick="selectWord(this)">Jon’s family</button><button class="word-choice-btn" onclick="selectWord(this)">Sue’s family</button></span></p>
+        <p class="gap-line"><span class="num">2.</span> <span class="word-choice" id="wb11-3-2" data-answer="Emma’s family"><button class="word-choice-btn" onclick="selectWord(this)">Paul’s family</button><button class="word-choice-btn" onclick="selectWord(this)">Emma’s family</button><button class="word-choice-btn" onclick="selectWord(this)">Jon’s family</button><button class="word-choice-btn" onclick="selectWord(this)">Sue’s family</button></span></p>
+        <p class="gap-line"><span class="num">3.</span> <span class="word-choice" id="wb11-3-3" data-answer="Paul’s family"><button class="word-choice-btn" onclick="selectWord(this)">Paul’s family</button><button class="word-choice-btn" onclick="selectWord(this)">Emma’s family</button><button class="word-choice-btn" onclick="selectWord(this)">Jon’s family</button><button class="word-choice-btn" onclick="selectWord(this)">Sue’s family</button></span></p>
+        <p class="gap-line"><span class="num">4.</span> <span class="word-choice" id="wb11-3-4" data-answer="Jon’s family"><button class="word-choice-btn" onclick="selectWord(this)">Paul’s family</button><button class="word-choice-btn" onclick="selectWord(this)">Emma’s family</button><button class="word-choice-btn" onclick="selectWord(this)">Jon’s family</button><button class="word-choice-btn" onclick="selectWord(this)">Sue’s family</button></span></p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-wb11-3')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-wb11-3')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 Key</div>1 Sue’s family · 2 Emma’s family · 3 Paul’s family · 4 Jon’s family</div>
+    </div>
+    <div class="card" id="ex-wb11-4">
+      <div class="exercise-label hw">Workbook · Exercise 4 · 1.01</div>
+      <h3>Listen again. Choose the correct answers.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Послушай ещё раз. Выбери правильные ответы.</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>1. Paul’s got <b>four</b> / <s style="color:var(--muted)">five</s> brothers and sisters.</span></div>
+      <div class="sent-list two-col" style="--rows:4">
+        <p class="gap-line"><span class="num">2.</span> Paul <span class="word-choice" id="wb11-4-2" data-answer="hasn’t"><button class="word-choice-btn" onclick="selectWord(this)">has</button><button class="word-choice-btn" onclick="selectWord(this)">hasn’t</button></span> got blonde hair.</p>
+        <p class="gap-line"><span class="num">3.</span> Emma’s sister <span class="word-choice" id="wb11-4-3" data-answer="has"><button class="word-choice-btn" onclick="selectWord(this)">has</button><button class="word-choice-btn" onclick="selectWord(this)">hasn’t</button></span> got freckles.</p>
+        <p class="gap-line"><span class="num">4.</span> Emma’s got a friend with <span class="word-choice" id="wb11-4-4" data-answer="long"><button class="word-choice-btn" onclick="selectWord(this)">long</button><button class="word-choice-btn" onclick="selectWord(this)">short</button></span> hair.</p>
+        <p class="gap-line"><span class="num">5.</span> Jon’s got <span class="word-choice" id="wb11-4-5" data-answer="one brother"><button class="word-choice-btn" onclick="selectWord(this)">one brother</button><button class="word-choice-btn" onclick="selectWord(this)">two brothers</button></span>.</p>
+        <p class="gap-line col-top"><span class="num">6.</span> Jon’s mum <span class="word-choice" id="wb11-4-6" data-answer="isn’t"><button class="word-choice-btn" onclick="selectWord(this)">is</button><button class="word-choice-btn" onclick="selectWord(this)">isn’t</button></span> short.</p>
+        <p class="gap-line"><span class="num">7.</span> Sue’s got <span class="word-choice" id="wb11-4-7" data-answer="one tall brother"><button class="word-choice-btn" onclick="selectWord(this)">one tall brother</button><button class="word-choice-btn" onclick="selectWord(this)">two tall brothers</button></span>.</p>
+        <p class="gap-line"><span class="num">8.</span> <span class="word-choice" id="wb11-4-8" data-answer="Sue’s"><button class="word-choice-btn" onclick="selectWord(this)">Sue’s</button><button class="word-choice-btn" onclick="selectWord(this)">Tony’s</button></span> hair is red.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-wb11-4')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-wb11-4')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 Key</div>2 hasn’t · 3 has · 4 long · 5 one brother · 6 isn’t (she’s tall) · 7 one tall brother (Mike isn’t very tall) · 8 Sue’s</div>
+    </div>
+    <div class="card">
+      <div class="exercise-label hw">Workbook · Exercise 5 ★★★</div>
+      <h3>Describe a friend. Include information from each category in Exercise 1.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Опиши друга. Используй слова из каждой группы в упражнении 1.</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>My friend’s name is Cindy. She’s got brown eyes and long red hair.</span></div>
+      <textarea class="free-write" id="fw-wb11-5" rows="4" placeholder="My friend’s name is …"></textarea>
+    </div>
+  </section>
+
+  <section class="step" id="c4" data-extra="x-l21-flip">
+    <div class="step-head">
+      <div class="step-num plus">+</div>
+      <div>
+        <div class="step-meta">Teacher’s Book p. 30 · Flipped class · Video 1.3 <span class="extra-badge">extra</span></div>
+        <h2>Before the next lesson: Video 1.3</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-c4">
+      <h3>Watch the video. True or false?</h3>
+      <p class="ru-hint" lang="ru" data-auto>Посмотри видео. Верно или неверно?</p>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline>
+          <source src="video/unit1-video-1-3.mp4" type="video/mp4">
+          <track kind="subtitles" src="video/unit1-video-1-3.vtt" srclang="en" label="English">
+        </video>
+      </div>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">1.</span> The vlogger has got green eyes. <span class="word-choice" id="c4-1" data-answer="True"><button class="word-choice-btn" onclick="selectWord(this)">True</button><button class="word-choice-btn" onclick="selectWord(this)">False</button></span></p>
+        <p class="gap-line"><span class="num">2.</span> She’s got short wavy hair. <span class="word-choice" id="c4-2" data-answer="False"><button class="word-choice-btn" onclick="selectWord(this)">True</button><button class="word-choice-btn" onclick="selectWord(this)">False</button></span></p>
+        <p class="gap-line"><span class="num">3.</span> Her best friend Raquel is Brazilian. <span class="word-choice" id="c4-3" data-answer="True"><button class="word-choice-btn" onclick="selectWord(this)">True</button><button class="word-choice-btn" onclick="selectWord(this)">False</button></span></p>
+        <p class="gap-line"><span class="num">4.</span> She’s got one brother and one sister. <span class="word-choice" id="c4-4" data-answer="False"><button class="word-choice-btn" onclick="selectWord(this)">True</button><button class="word-choice-btn" onclick="selectWord(this)">False</button></span></p>
+        <p class="gap-line"><span class="num">5.</span> Her brother has got brown eyes. <span class="word-choice" id="c4-5" data-answer="True"><button class="word-choice-btn" onclick="selectWord(this)">True</button><button class="word-choice-btn" onclick="selectWord(this)">False</button></span></p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-c4')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-c4')">Try again</button>
+      </div>
+      <h3 style="margin-top:16px">Answer the vlogger’s question: What do you look like?</h3>
+      <p class="ru-hint" lang="ru" data-auto>Ответь на вопрос блогера: как ты выглядишь?</p>
+      <textarea class="free-write" id="fw-c4" rows="3" placeholder="I’ve got … eyes. I’ve got … hair."></textarea>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 30 · Flipped class</div>Open for him to watch Video 1.3 at home before the next lesson (SB p. 15: questions with <i>have got</i>). The Video worksheet 1.3 isn’t in the resources folder, so these questions are made from the video. Key: 1 T · 2 F (long and straight) · 3 T · 4 F (one brother, no sisters) · 5 T.</div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<script>
+  /* apostrophes: accept both ’ and ' in typed answers (runs before the checks read data-answer) */
+  document.querySelectorAll('.blank[data-answer]').forEach(b => {
+    const a = b.dataset.answer.split('|');
+    const all = new Set(a.flatMap(x => [x, x.replace(/’/g, "'")]));
+    b.dataset.answer = [...all].join('|');
+  });
+</script>
+<script src="../assets/sync.js"></script>
+<script src="../assets/lessons.js"></script>
+<script src="../assets/name.js"></script>
+<script src="../assets/dictionary.js"></script>
+<script>
+  /* letter snake: tap letters to colour them (just a helper, not saved or scored) */
+  (function () {
+    const s = document.getElementById('snake');
+    if (!s) return;
+    s.innerHTML = [...s.textContent.trim()].map(c => `<span>${c}</span>`).join('');
+    s.addEventListener('click', e => { if (e.target.tagName === 'SPAN') e.target.classList.toggle('on'); });
+  })();
+
+  /* blurred Thor picture: each tap lowers the blur (22 → 12 → 6 → 0 px) */
+  (function () {
+    const box = document.getElementById('thor-blur'); if (!box) return;
+    const steps = [22, 12, 6, 0]; let i = 0;
+    box.addEventListener('click', () => {
+      if (i >= steps.length - 1) return;
+      i++; box.style.setProperty('--b', steps[i] + 'px');
+      if (i === steps.length - 1) { box.classList.add('clear'); if (window.toast) toast('⚡ It’s Thor! Who is the actor?'); }
+    });
+  })();
+
+  /* Learn to learn drawing board: pick a word, draw, save → gallery (kept in this browser);
+     "Cover the words" hides the labels so the teacher can guess (tap a label to show it). */
+  (function () {
+    const WORDS = ['brown eyes', 'grey eyes', 'long hair', 'short hair', 'wavy hair', 'blonde hair', 'brown hair', 'grey hair', 'red hair', 'short', 'tall', 'beard', 'freckles', 'glasses', 'moustache'];
+    const KEY = 'l21-drawings';
+    const $ = id => document.getElementById(id);
+    const cv = $('draw-canvas'); if (!cv) return;
+    const ctx = cv.getContext('2d');
+    let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+    let word = WORDS[0], colour = '#222222', down = false, last = null, covered = false;
+    const blank = () => { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cv.width, cv.height); };
+    const store = () => { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) { if (window.toast) toast('Too many pictures to save 😕'); } };
+    function words() {
+      $('draw-words').innerHTML = WORDS.map(w => `<button type="button" class="${w === word ? 'now' : ''} ${saved[w] ? 'done' : ''}">${w}</button>`).join('');
+    }
+    function gallery() {
+      const ws = WORDS.filter(w => saved[w]);
+      $('draw-empty').hidden = ws.length > 0;
+      $('draw-gallery').innerHTML = ws.map(w => `<div class="draw-card ${covered ? 'covered' : ''}"><img src="${saved[w]}" alt="drawing"><div class="dw">${w}</div><button class="del" type="button" data-w="${w}">✕ delete</button></div>`).join('');
+    }
+    function pick(w) {
+      word = w; $('draw-title').textContent = w; blank();
+      if (saved[w]) { const im = new Image(); im.onload = () => ctx.drawImage(im, 0, 0, cv.width, cv.height); im.src = saved[w]; }
+      words();
+    }
+    const pos = e => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * cv.width / r.width, (e.clientY - r.top) * cv.height / r.height]; };
+    cv.addEventListener('pointerdown', e => { down = true; last = pos(e); cv.setPointerCapture(e.pointerId); dot(last); });
+    cv.addEventListener('pointermove', e => { if (!down) return; const p = pos(e); line(last, p); last = p; });
+    ['pointerup', 'pointercancel', 'pointerleave'].forEach(t => cv.addEventListener(t, () => { down = false; }));
+    function style() { ctx.strokeStyle = ctx.fillStyle = colour; ctx.lineWidth = colour === '#ffffff' ? 26 : 6; ctx.lineCap = ctx.lineJoin = 'round'; }
+    function dot(p) { style(); ctx.beginPath(); ctx.arc(p[0], p[1], ctx.lineWidth / 2, 0, Math.PI * 2); ctx.fill(); }
+    function line(a, b) { style(); ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.stroke(); }
+    $('draw-tools').addEventListener('click', e => {
+      const sw = e.target.closest('.sw'); if (!sw) return;
+      colour = sw.dataset.c; $('draw-tools').querySelectorAll('.sw').forEach(s => s.classList.toggle('on', s === sw));
+    });
+    $('draw-clear').addEventListener('click', blank);
+    $('draw-save').addEventListener('click', () => {
+      const small = document.createElement('canvas'); small.width = 300; small.height = 200;
+      small.getContext('2d').drawImage(cv, 0, 0, 300, 200);
+      saved[word] = small.toDataURL('image/jpeg', 0.7); store(); gallery();
+      if (window.toast) toast('🎨 Saved: ' + word);
+      const next = WORDS.find(w => !saved[w]); pick(next || word);
+    });
+    $('draw-words').addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(b.textContent); });
+    $('draw-gallery').addEventListener('click', e => {
+      const d = e.target.closest('.del');
+      if (d) { delete saved[d.dataset.w]; store(); gallery(); words(); return; }
+      const lab = e.target.closest('.dw'); if (lab) lab.parentElement.classList.remove('covered');
+    });
+    $('draw-cover').addEventListener('click', () => {
+      covered = !covered; $('draw-cover').textContent = covered ? 'Show the words 👀' : 'Cover the words 🙈'; gallery();
+    });
+    pick(word); gallery();
+  })();
+</script>
+</body>
+</html>
