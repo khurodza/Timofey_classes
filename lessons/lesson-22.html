@@ -42,6 +42,14 @@ html.watching .teacher-only{display:block;margin-top:14px;background:#FDEAF2;bor
 .ask-tab textarea{margin:0}
 @media(max-width:560px){.ask-tab td{display:block;width:auto!important}.ask-tab td:first-child{padding-top:4px}}
 .say-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+/* celebrity photos (quiz cards like the book + small faces in sentences) */
+.quiz-card.has-photo{display:grid;grid-template-columns:130px 1fr;column-gap:16px}
+.quiz-card.has-photo > *{grid-column:2}
+.quiz-card.has-photo > .quiz-photo{grid-column:1;grid-row:1 / span 4;align-self:start;width:130px;height:130px;object-fit:cover;border-radius:16px;border:4px solid #fff;box-shadow:var(--shadow-sm);transform:rotate(-3deg);margin-top:4px}
+.quiz-card.has-photo:nth-of-type(even) > .quiz-photo{transform:rotate(3deg)}
+@media(max-width:560px){.quiz-card.has-photo{grid-template-columns:84px 1fr;column-gap:10px}.quiz-card.has-photo > .quiz-photo{width:84px;height:84px;border-width:3px}}
+.face{width:44px;height:44px;border-radius:50%;object-fit:cover;vertical-align:middle;border:2px solid #fff;box-shadow:var(--shadow-sm);margin-right:4px}
+.photo-credit{font-size:11px;color:var(--muted);text-align:right;margin:-4px 0 8px}
 </style>
 </head>
 <body>
@@ -103,7 +111,7 @@ html.watching .teacher-only{display:block;margin-top:14px;background:#FDEAF2;bor
       <h3>Choose the correct words.</h3>
       <p class="ru-hint" lang="ru" data-auto>Выбери правильные слова.</p>
       <div class="sent-list">
-        <p class="gap-line"><span class="num">1.</span> Chris Hemsworth has got <span class="word-choice" id="w1-1" data-answer="blue eyes"><button class="word-choice-btn" onclick="selectWord(this)">eyes blue</button><button class="word-choice-btn" onclick="selectWord(this)">blue eyes</button></span>.</p>
+        <p class="gap-line"><span class="num">1.</span> <img class="face" src="images/family/hemsworth.jpg" alt="Chris Hemsworth"> Chris Hemsworth has got <span class="word-choice" id="w1-1" data-answer="blue eyes"><button class="word-choice-btn" onclick="selectWord(this)">eyes blue</button><button class="word-choice-btn" onclick="selectWord(this)">blue eyes</button></span>.</p>
         <p class="gap-line"><span class="num">2.</span> He <span class="word-choice" id="w1-2" data-answer="has got"><button class="word-choice-btn" onclick="selectWord(this)">has got</button><button class="word-choice-btn" onclick="selectWord(this)">have got</button></span> two brothers.</p>
         <p class="gap-line"><span class="num">3.</span> <span class="word-choice" id="w1-3" data-answer="Sheku’s"><button class="word-choice-btn" onclick="selectWord(this)">Sheku’s</button><button class="word-choice-btn" onclick="selectWord(this)">Shekus’</button></span> favourite instrument is the cello.</p>
         <p class="gap-line"><span class="num">4.</span> The <span class="word-choice" id="w1-4" data-answer="parents’"><button class="word-choice-btn" onclick="selectWord(this)">parent’s</button><button class="word-choice-btn" onclick="selectWord(this)">parents’</button></span> names are Stuart and Kadiatu.</p>
@@ -317,7 +325,8 @@ html.watching .teacher-only{display:block;margin-top:14px;background:#FDEAF2;bor
       <p class="ru-hint" lang="ru" data-auto>Напиши вопросы и ответы о знаменитостях из викторины. Выбери правильные ответы. Послушай и проверь.</p>
       <p style="font-weight:800;margin:8px 0">We’ve got the questions. Have you got the answers?</p>
 
-      <div class="quiz-card">
+      <div class="quiz-card has-photo">
+        <img class="quiz-photo" src="images/family/jaden-smith.jpg" alt="Jaden Smith in a black cap">
         <div class="quiz-head"><span class="qn">1</span>Jaden Smith</div>
         <p class="quiz-prompt">How many / brothers and sisters / Jaden Smith?</p>
         <div class="sent-list">
@@ -328,7 +337,8 @@ html.watching .teacher-only{display:block;margin-top:14px;background:#FDEAF2;bor
         <div class="sent-list pick"><p class="gap-line">I think the answer is <span class="word-choice" id="q1-5" data-answer="a"><button class="word-choice-btn" onclick="selectWord(this)">a</button><button class="word-choice-btn" onclick="selectWord(this)">b</button></span></p></div>
       </div>
 
-      <div class="quiz-card c2">
+      <div class="quiz-card c2 has-photo">
+        <img class="quiz-photo" src="images/family/rodrigo.jpg" alt="Olivia Rodrigo with long brown hair">
         <div class="quiz-head"><span class="qn">2</span>Olivia Rodrigo</div>
         <p class="quiz-prompt">Olivia Rodrigo / green eyes?</p>
         <div class="sent-list">
@@ -339,7 +349,8 @@ html.watching .teacher-only{display:block;margin-top:14px;background:#FDEAF2;bor
         <div class="sent-list pick"><p class="gap-line">I think the answer is <span class="word-choice" id="q2-5" data-answer="b"><button class="word-choice-btn" onclick="selectWord(this)">a</button><button class="word-choice-btn" onclick="selectWord(this)">b</button></span></p></div>
       </div>
 
-      <div class="quiz-card c3">
+      <div class="quiz-card c3 has-photo">
+        <img class="quiz-photo" src="images/family/johansson.jpg" alt="Scarlett Johansson with blonde hair">
         <div class="quiz-head"><span class="qn">3</span>Scarlett Johansson</div>
         <p class="quiz-prompt">Scarlett Johansson / a brother?</p>
         <div class="sent-list">
@@ -350,6 +361,7 @@ html.watching .teacher-only{display:block;margin-top:14px;background:#FDEAF2;bor
         <div class="sent-list pick"><p class="gap-line">I think the answer is <span class="word-choice" id="q3-5" data-answer="a"><button class="word-choice-btn" onclick="selectWord(this)">a</button><button class="word-choice-btn" onclick="selectWord(this)">b</button></span></p></div>
       </div>
 
+      <p class="photo-credit">Photos (Wikimedia Commons): Jaden Smith — Web Summit, CC BY 2.0 · Olivia Rodrigo — Raph_PH, CC BY 4.0 · Scarlett Johansson — Harald Krichel, CC BY-SA 4.0</p>
       <div class="tip class-note"><span class="tip-title">Talk about it first</span><span class="key">I think …</span> <span class="key">I don’t think …</span> <span class="key">I’m not sure.</span><br><i>I think he’s got one brother and one sister. I don’t think she’s got green eyes.</i></div>
       <p class="ru-hint" lang="ru">Сначала обсудите ответы с учителем, потом слушайте.</p>
       <div class="audio-wrap"><audio controls preload="metadata"><source src="audio/lesson-22-1-10.m4a" type="audio/mp4">Your browser does not support audio.</audio></div>
@@ -610,9 +622,9 @@ html.watching .teacher-only{display:block;margin-top:14px;background:#FDEAF2;bor
       <h3>Choose the correct short answer.</h3>
       <p class="ru-hint" lang="ru" data-auto>Выбери правильный короткий ответ.</p>
       <div class="sent-list">
-        <p class="gap-line"><span class="num">1.</span> Has Olivia Rodrigo got brown eyes? <span class="word-choice" id="hw2-1" data-answer="Yes, she has."><button class="word-choice-btn" onclick="selectWord(this)">Yes, she has got.</button><button class="word-choice-btn" onclick="selectWord(this)">Yes, she has.</button><button class="word-choice-btn" onclick="selectWord(this)">Yes, she have.</button></span></p>
+        <p class="gap-line"><span class="num">1.</span> <img class="face" src="images/family/rodrigo.jpg" alt="Olivia Rodrigo"> Has Olivia Rodrigo got brown eyes? <span class="word-choice" id="hw2-1" data-answer="Yes, she has."><button class="word-choice-btn" onclick="selectWord(this)">Yes, she has got.</button><button class="word-choice-btn" onclick="selectWord(this)">Yes, she has.</button><button class="word-choice-btn" onclick="selectWord(this)">Yes, she have.</button></span></p>
         <p class="gap-line"><span class="num">2.</span> Have you got a twin brother? <span class="word-choice" id="hw2-2" data-answer="No, I haven’t."><button class="word-choice-btn" onclick="selectWord(this)">No, I haven’t.</button><button class="word-choice-btn" onclick="selectWord(this)">No, I hasn’t.</button><button class="word-choice-btn" onclick="selectWord(this)">No, I haven’t got.</button></span></p>
-        <p class="gap-line"><span class="num">3.</span> Has Scarlett Johansson got a twin brother? <span class="word-choice" id="hw2-3" data-answer="Yes, she has."><button class="word-choice-btn" onclick="selectWord(this)">Yes, she’s.</button><button class="word-choice-btn" onclick="selectWord(this)">Yes, she has.</button><button class="word-choice-btn" onclick="selectWord(this)">Yes, she is.</button></span></p>
+        <p class="gap-line"><span class="num">3.</span> <img class="face" src="images/family/johansson.jpg" alt="Scarlett Johansson"> Has Scarlett Johansson got a twin brother? <span class="word-choice" id="hw2-3" data-answer="Yes, she has."><button class="word-choice-btn" onclick="selectWord(this)">Yes, she’s.</button><button class="word-choice-btn" onclick="selectWord(this)">Yes, she has.</button><button class="word-choice-btn" onclick="selectWord(this)">Yes, she is.</button></span></p>
         <p class="gap-line"><span class="num">4.</span> Have the Kanneh-Mason children got a big family? <span class="word-choice" id="hw2-4" data-answer="Yes, they have."><button class="word-choice-btn" onclick="selectWord(this)">Yes, they has.</button><button class="word-choice-btn" onclick="selectWord(this)">Yes, they’ve.</button><button class="word-choice-btn" onclick="selectWord(this)">Yes, they have.</button></span></p>
         <p class="gap-line"><span class="num">5.</span> Has the vlogger got a sister? <span class="word-choice" id="hw2-5" data-answer="No, she hasn’t."><button class="word-choice-btn" onclick="selectWord(this)">No, she hasn’t.</button><button class="word-choice-btn" onclick="selectWord(this)">No, she haven’t.</button><button class="word-choice-btn" onclick="selectWord(this)">No, she isn’t.</button></span></p>
       </div>

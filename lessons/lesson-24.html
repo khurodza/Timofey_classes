@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 1.7 – Writing: an informal email</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* teacher-only notes: hidden on the student's page, shown inside teacher.html (sync.js adds html.watching) */
+.teacher-only{display:none}
+html.watching .teacher-only{display:block;margin-top:14px;background:#FDEAF2;border:2px dashed #D9628F;border-radius:var(--radius);padding:12px 16px;line-height:1.7;font-size:16px}
+.teacher-only .to-label{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#B0416C;margin-bottom:6px}
+.teacher-only b{color:#9A3F64}
+.teacher-only ul{margin:4px 0 0 20px}
+.sent-list .gap-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0;font-size:18px}
+.sent-list .word-choice{display:inline-flex;flex-wrap:wrap;gap:6px}
+.say-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pic{display:block;width:100%;max-width:440px;border-radius:18px;margin:12px auto;box-shadow:var(--shadow-sm)}
+/* email cards */
+.email{background:#fff;border:2px solid var(--border);border-radius:18px;box-shadow:var(--shadow-sm);margin:14px 0;overflow:hidden}
+.email-bar{display:flex;gap:10px;align-items:center;background:#EEF2FB;padding:8px 14px;font-size:14px;color:var(--muted);font-weight:700}
+.email-bar .dots{letter-spacing:3px;color:#B8C2DA}
+.email-body{padding:12px 18px 14px;font-size:18px;line-height:1.6}
+.email-body p{margin:8px 0}
+.email-body .para{display:grid;grid-template-columns:34px 1fr;gap:6px;align-items:start}
+.email-body .pn{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#E3E9FB;color:#2B3F86;font:800 15px/1 var(--font-head);margin-top:3px}
+.email-body .word-choice{display:inline-flex;flex-wrap:wrap;gap:4px;vertical-align:middle}
+.email-body .word-choice-btn{padding:3px 10px;font-size:16px}
+.email-photo{float:right;width:46%;max-width:300px;margin:4px 0 8px 14px;border-radius:12px;box-shadow:var(--shadow-sm)}
+@media(max-width:560px){.email-photo{float:none;width:100%;max-width:none;margin:8px 0}}
+.penfriend{display:flex;align-items:center;gap:14px;background:#E7E9F7;border-radius:16px;padding:10px 14px;margin:12px 0;font:800 18px/1.35 var(--font-head);color:#2B3F86}
+.penfriend img{width:78px;height:78px;border-radius:50%;object-fit:cover;border:3px solid #fff;flex:none}
+.topic-list{margin:8px 0;padding-left:0;list-style:none;font-size:17px}
+.topic-list li{margin:4px 0}
+.topic-list b{display:inline-block;width:24px;color:#1E5A8C}
+/* useful language */
+.lang-box{border:3px solid #48A9E6;background:#EAF6FD;border-radius:16px;padding:10px 14px;margin:16px 0;font-size:18px;line-height:2}
+.lang-box .lb-title{display:inline-block;font:800 15px/1 var(--font-head);background:#fff;color:#1E6FA8;border:2px solid #48A9E6;border-radius:10px;padding:6px 10px;margin:-24px 0 2px}
+.lang-box .blank{width:110px}
+.lang-box .lb-row b{color:#1E6FA8}
+/* plan / write */
+.notes-tab{width:100%;border-collapse:separate;border-spacing:0 8px}
+.notes-tab td{vertical-align:top;padding:0 6px}
+.notes-tab td:first-child{width:150px;font-weight:800;padding-top:10px}
+.notes-tab textarea{margin:0}
+@media(max-width:560px){.notes-tab td{display:block;width:auto!important}.notes-tab td:first-child{padding-top:4px}}
+.para-plan{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0}
+.para-plan div{background:var(--blue-soft);border-radius:14px;padding:10px;font-size:15px}
+.para-plan b{display:block;font:800 16px/1.2 var(--font-head);color:var(--blue-dark);margin-bottom:4px}
+@media(max-width:640px){.para-plan{grid-template-columns:1fr 1fr}}
+.write-email .email-body textarea{margin:4px 0}
+.write-email .lbl{font-size:13px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:8px}
+.photo-pick{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+.photo-pick figure{margin:0;text-align:center}
+.photo-pick img{width:100%;border-radius:14px;box-shadow:var(--shadow-sm)}
+.photo-pick figcaption{font:800 20px/1 var(--font-head);margin-top:6px}
+.sc-cols.three{grid-template-columns:repeat(3,1fr)}
+@media(max-width:560px){.sc-cols.three{grid-template-columns:1fr}.sc-cols.three .sc-col + .sc-col{border-left:0;border-top:2px solid #fff}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="back-home" href="../index.html">← All lessons</a>
+    <div class="hero-grid">
+      <div>
+        <h1>Lesson 1.7: Writing — an informal email</h1>
+        <p>Write an email to a new friend: start and end it, use contractions and paragraphs, ask questions. <i>Hello Martin, I’m Javi … Write soon!</i></p>
+        <div class="hero-badges">
+          <span class="badge">Lesson 1.7</span>
+          <span class="badge">Unit 1 · Friends and family</span>
+          <span class="badge">Student’s Book p. 17</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Own it! 1: Teacher’s Book p. 33 = Student’s Book p. 17 (Writing: An informal email).
+     Lesson aim: I can write an informal email to a new friend.
+     Tabs: Warm-up (TB Warmer: act out the Lesson 1.6 homework conversation + phone phrases) · Javi’s email (Ex 1–4)
+           · Write your email (Plan / Write / Check, Ex 5–7) · Homework (TB: Workbook p. 13 + Writing tutor p. 80, on the site)
+     Extras hidden until opened: Writing frames (x-l24-frames), Flipped class: twins (x-l24-twins).
+     Pictures cropped from SB p. 17, WB p. 13 and WB p. 80. -->
+
+<nav class="parts">
+  <div class="wrap">
+    <button class="part-tab" data-part="part-warm" onclick="showPart('part-warm')">Warm-up</button>
+    <button class="part-tab" data-part="part-javi" onclick="showPart('part-javi')">Javi’s email</button>
+    <button class="part-tab" data-part="part-write" onclick="showPart('part-write')">Write your email</button>
+    <button class="part-tab hw" data-part="part-homework" onclick="showPart('part-homework')">Homework</button>
+  </div>
+</nav>
+
+<!-- ══════════ Warm-up ══════════ -->
+<div class="lesson-part" id="part-warm">
+<nav class="chips">
+  <div class="wrap">
+    <a href="#w1">1 · Your phone conversation</a>
+    <a href="#w2">2 · Start or end?</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section class="step" id="w1">
+    <div class="step-head">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-meta">Teacher’s Book p. 33 · Warmer</div>
+        <h2>Act out your phone conversation</h2>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Read your phone conversation from the Lesson 1.6 homework with your teacher. Then swap roles!</h3>
+      <p class="ru-hint" lang="ru" data-auto>Прочитай с учителем свой телефонный разговор из домашнего задания к уроку 1.6. Потом поменяйтесь ролями!</p>
+      <p><a class="btn-ghost" href="lesson-23.html#part-homework">📞 Open Lesson 1.6 homework →</a></p>
+      <div class="tip"><span class="tip-title">Remember</span><span class="key">Hey!</span> <span class="key">How are things?</span> <span class="key">Cool!</span> <span class="key">That’s funny!</span> <span class="key">Got to go!</span> <span class="key">See you later.</span></div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 33 · Warmer</div>Pairs practise the telephone conversations they wrote for homework. One-to-one: he reads his conversation with you, then you swap roles. If he didn’t write one, improvise a call with the Lesson 1.6 Speaking frame.</div>
+    </div>
+  </section>
+
+  <section class="step" id="w2">
+    <div class="step-head">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-meta">Warm-up · Lesson 1.6 review</div>
+        <h2>Start or end?</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-w2">
+      <h3>Do we say these at the start or at the end of a phone call? Drag each phrase into a column.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Мы говорим это в начале или в конце телефонного разговора? Перетащи каждую фразу в нужную колонку.</p>
+      <div class="sc-bank" id="sc-w2">
+        <span class="sc-tile" data-col="e">See you later.</span><span class="sc-tile" data-col="s">How are things?</span><span class="sc-tile" data-col="e">Got to go!</span><span class="sc-tile" data-col="s">Hi, Lily.</span><span class="sc-tile" data-col="e">Bye!</span><span class="sc-tile" data-col="s">Are you alright?</span>
+      </div>
+      <div class="sc-cols">
+        <div class="sc-col" data-col="s"><div class="sc-head">👋 Start</div><div class="sc-drop"><span class="sc-tile given">Hey, Evan.</span></div></div>
+        <div class="sc-col" data-col="e"><div class="sc-head">📴 End</div><div class="sc-drop"></div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkSort('ex-w2')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetSort('ex-w2')">Try again</button>
+      </div>
+      <div class="tip"><span class="tip-title">Today</span>Emails also have a start and an end! Let’s see how Javi starts and ends his email.</div>
+      <p class="ru-hint" lang="ru">У писем тоже есть начало и конец! Посмотрим, как Хави начинает и заканчивает своё письмо.</p>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 Key</div>Start: Hey, Evan. · Hi, Lily. · How are things? · Are you alright? — End: Got to go! · Bye! · See you later. Lead-in to email openings and endings.</div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<!-- ══════════ Javi’s email — Student’s Book p. 17, Ex 1–4 ══════════ -->
+<div class="lesson-part" id="part-javi">
+<nav class="chips">
+  <div class="wrap">
+    <a href="#j1">1 · Which boy is Javi?</a>
+    <a href="#j2">2 · Paragraphs</a>
+    <a href="#j3">3 · Useful language</a>
+    <a href="#j4">4 · Nora’s email</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section class="step" id="j1">
+    <div class="step-head">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 17 · Exercise 1</div>
+        <h2>Which boy is Javi?</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-j1">
+      <div class="exercise-label">Exercise 1</div>
+      <h3>Look at the photo. Which boy is Javi? Read his email and find the answer.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Посмотри на фото. Который из мальчиков — Хави? Прочитай его письмо и найди ответ.</p>
+      <div class="penfriend"><img src="images/unit1/p17-martin.jpg" alt="Martin, a boy with short brown hair">Your new school penfriend is Martin, from England.</div>
+      <div class="email">
+        <div class="email-bar"><span class="dots">●●●</span> To: Martin · From: Javi</div>
+        <div class="email-body">
+          <p>Hello Martin,</p>
+          <div class="para"><span class="pn">1</span><p>I’m Javi and I’m from Montijo, a small town in the west of Spain. I’ve got a big house and a very big family!</p></div>
+          <div class="para"><span class="pn">2</span><p>I’ve got six brothers and one sister. My brother, Dani, is my twin. He’s tall. He’s got short straight brown hair and brown eyes, like me. He’s my brother and my friend! My sister, Claudia, is ten. She’s got long brown hair, blue eyes and lots of freckles! I’ve got a pet rabbit. His name’s Thumper! 🙂🐰 My best friend’s name is Toni. He’s funny! 😂</p></div>
+          <div class="para"><span class="pn">3</span><p>Here’s a photo of me with Dani (he’s got a red shirt) and Claudia. We’re in my uncle’s garden.</p></div>
+          <img class="email-photo" src="images/unit1/p17-javi-photo.jpg" alt="Two boys and a girl smiling; the boy on the left has got a red shirt">
+          <div class="para"><span class="pn">4</span><p>Have you got a big family? Have you got any pets? Who’s your best friend? 👍</p></div>
+          <p>Write soon!<br>Javi 👋</p>
+        </div>
+      </div>
+      <div class="sent-list">
+        <p class="gap-line">Javi is <span class="word-choice" id="j1-1" data-answer="the boy on the right"><button class="word-choice-btn" onclick="selectWord(this)">the boy on the left</button><button class="word-choice-btn" onclick="selectWord(this)">the boy on the right</button></span>.</p>
+      </div>
+      <h3>Read again. True or false?</h3>
+      <p class="ru-hint" lang="ru" data-auto>Прочитай ещё раз. Верно или неверно?</p>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">1.</span> Javi is from a big city in Spain. <span class="word-choice" id="j1-2" data-answer="F"><button class="word-choice-btn" onclick="selectWord(this)">T</button><button class="word-choice-btn" onclick="selectWord(this)">F</button></span></p>
+        <p class="gap-line"><span class="num">2.</span> Javi has got seven brothers and sisters. <span class="word-choice" id="j1-3" data-answer="T"><button class="word-choice-btn" onclick="selectWord(this)">T</button><button class="word-choice-btn" onclick="selectWord(this)">F</button></span></p>
+        <p class="gap-line"><span class="num">3.</span> Dani and Javi are twins. <span class="word-choice" id="j1-4" data-answer="T"><button class="word-choice-btn" onclick="selectWord(this)">T</button><button class="word-choice-btn" onclick="selectWord(this)">F</button></span></p>
+        <p class="gap-line"><span class="num">4.</span> Claudia has got short hair. <span class="word-choice" id="j1-5" data-answer="F"><button class="word-choice-btn" onclick="selectWord(this)">T</button><button class="word-choice-btn" onclick="selectWord(this)">F</button></span></p>
+        <p class="gap-line"><span class="num">5.</span> Thumper is Javi’s dog. <span class="word-choice" id="j1-6" data-answer="F"><button class="word-choice-btn" onclick="selectWord(this)">T</button><button class="word-choice-btn" onclick="selectWord(this)">F</button></span></p>
+        <p class="gap-line"><span class="num">6.</span> Toni is Javi’s best friend. <span class="word-choice" id="j1-7" data-answer="T"><button class="word-choice-btn" onclick="selectWord(this)">T</button><button class="word-choice-btn" onclick="selectWord(this)">F</button></span></p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-j1')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-j1')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 33 · Ex 1</div>Set a time limit. Key: Javi is the boy on the right — Dani has got a red shirt (paragraph 3) and the girl is Claudia. Ask him to show you the words that gave the answer (TB: highlight them). T/F (made for the site): 1 F (a small town) · 2 T (six brothers + one sister) · 3 T · 4 F (long brown hair) · 5 F (a rabbit) · 6 T.</div>
+    </div>
+  </section>
+
+  <section class="step" id="j2">
+    <div class="step-head">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 17 · Exercise 2</div>
+        <h2>Four paragraphs</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-j2">
+      <div class="exercise-label">Exercise 2</div>
+      <h3>Match topics a–d with paragraphs 1–4 in Javi’s email.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Соотнеси темы a–d с абзацами 1–4 письма Хави.</p>
+      <ul class="topic-list">
+        <li><b>a</b> Javi’s questions for Martin</li>
+        <li><b>b</b> Family and friends</li>
+        <li><b>c</b> Introduction and reason for writing</li>
+        <li><b>d</b> Extra information</li>
+      </ul>
+      <div class="sent-list">
+        <p class="gap-line">Paragraph <span class="num">1</span> <span class="word-choice" id="j2-1" data-answer="c"><button class="word-choice-btn" onclick="selectWord(this)">a</button><button class="word-choice-btn" onclick="selectWord(this)">b</button><button class="word-choice-btn" onclick="selectWord(this)">c</button><button class="word-choice-btn" onclick="selectWord(this)">d</button></span></p>
+        <p class="gap-line">Paragraph <span class="num">2</span> <span class="word-choice" id="j2-2" data-answer="b"><button class="word-choice-btn" onclick="selectWord(this)">a</button><button class="word-choice-btn" onclick="selectWord(this)">b</button><button class="word-choice-btn" onclick="selectWord(this)">c</button><button class="word-choice-btn" onclick="selectWord(this)">d</button></span></p>
+        <p class="gap-line">Paragraph <span class="num">3</span> <span class="word-choice" id="j2-3" data-answer="d"><button class="word-choice-btn" onclick="selectWord(this)">a</button><button class="word-choice-btn" onclick="selectWord(this)">b</button><button class="word-choice-btn" onclick="selectWord(this)">c</button><button class="word-choice-btn" onclick="selectWord(this)">d</button></span></p>
+        <p class="gap-line">Paragraph <span class="num">4</span> <span class="word-choice" id="j2-4" data-answer="a"><button class="word-choice-btn" onclick="selectWord(this)">a</button><button class="word-choice-btn" onclick="selectWord(this)">b</button><button class="word-choice-btn" onclick="selectWord(this)">c</button><button class="word-choice-btn" onclick="selectWord(this)">d</button></span></p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-j2')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-j2')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 33 · Ex 2</div>Key: 1 c · 2 b · 3 d · 4 a. Ask what words told him (e.g. <i>Here’s a photo</i> → extra information; question marks → questions).</div>
+    </div>
+  </section>
+
+  <section class="step" id="j3">
+    <div class="step-head">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 17 · Exercise 3</div>
+        <h2>Useful language</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-j3">
+      <div class="exercise-label">Exercise 3</div>
+      <h3>Complete the <i>Useful language</i> box with examples from Javi’s email.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Дополни рамку Useful language примерами из письма Хави.</p>
+      <div class="lang-box">
+        <span class="lb-title">Useful language</span>
+        <div class="lb-row"><b>at the start:</b> Hi, Hey, <span class="num">1</span> <input class="blank" id="j3-1" data-answer="Hello" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
+        <div class="lb-row"><b>at the end:</b> Email me soon, That’s all for now, <span class="num">2</span> <input class="blank" id="j3-2" data-answer="Write soon!|Write soon" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:140px"> !</div>
+        <div class="lb-row"><b>contractions:</b> I’m, I’ve, <span class="num">3</span> <input class="blank" id="j3-3" data-answer="He’s|Here’s|We’re" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:90px">, She’s, <span class="num">4</span> <input class="blank" id="j3-4" data-answer="Here’s|He’s|We’re" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:90px">, <span class="num">5</span> <input class="blank" id="j3-5" data-answer="We’re|He’s|Here’s" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:90px">, Who’s</div>
+        <div class="lb-row"><b>symbols:</b> use emojis to help express your feelings 🙂 😂 👍 👋</div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-j3')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-j3')">Try again</button>
+      </div>
+      <h3>Tap and repeat.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Нажми и повтори.</p>
+      <div class="say-row">
+        <button class="say" data-say="Hello">Hello</button>
+        <button class="say" data-say="Hey!" data-file="hey">Hey</button>
+        <button class="say" data-say="Hi!" data-file="hi">Hi</button>
+        <button class="say" data-say="Write soon!">Write soon!</button>
+        <button class="say" data-say="Email me soon!">Email me soon!</button>
+        <button class="say" data-say="That’s all for now.">That’s all for now.</button>
+      </div>
+      <div class="tip rule"><span class="tip-title">Contractions = short forms</span><span class="key">I am → I’m</span> <span class="key">I have → I’ve</span> <span class="key">he is → he’s</span> <span class="key">here is → here’s</span> <span class="key">we are → we’re</span> <span class="key">who is → who’s</span><br>In emails to friends we use short forms. They sound friendly!</div>
+      <p class="ru-hint" lang="ru">В письмах друзьям используем краткие формы — так звучит дружелюбно.</p>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 33 · Ex 3</div>Key: 1 Hello · 2 Write soon · 3 He’s · 4 Here’s · 5 We’re (the site accepts 3–5 in any order). TB: one reads a Useful language phrase, the other remembers another phrase in the same category — do it as a quick ping-pong.</div>
+    </div>
+  </section>
+
+  <section class="step" id="j4">
+    <div class="step-head">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 17 · Exercise 4</div>
+        <h2>Nora’s email</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-j4">
+      <div class="exercise-label">Exercise 4</div>
+      <h3>Read and choose the best options.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Прочитай и выбери лучшие варианты.</p>
+      <div class="email">
+        <div class="email-bar"><span class="dots">●●●</span> To: Lidia · From: Nora</div>
+        <div class="email-body">
+          <p><span class="num">1</span> <span class="word-choice" id="j4-1" data-answer="Hi"><button class="word-choice-btn" onclick="selectWord(this)">Hi</button><button class="word-choice-btn" onclick="selectWord(this)">Write soon</button></span> Lidia,</p>
+          <p><span class="num">2</span> <span class="word-choice" id="j4-2" data-answer="I’m"><button class="word-choice-btn" onclick="selectWord(this)">I am</button><button class="word-choice-btn" onclick="selectWord(this)">I’m</button></span> Nora and <span class="word-choice" id="j4-3" data-answer="I’m"><button class="word-choice-btn" onclick="selectWord(this)">I am</button><button class="word-choice-btn" onclick="selectWord(this)">I’m</button></span> your new penfriend.</p>
+          <p><span class="num">3</span> <span class="word-choice" id="j4-4" data-answer="I’ve got"><button class="word-choice-btn" onclick="selectWord(this)">I’ve got</button><button class="word-choice-btn" onclick="selectWord(this)">I have got</button></span> two sisters.</p>
+          <p>My best friend’s name is Eman. She’s funny. <span class="num">4</span> <span class="word-choice" id="j4-5" data-answer="😂"><button class="word-choice-btn" onclick="selectWord(this)">😢</button><button class="word-choice-btn" onclick="selectWord(this)">😂</button></span></p>
+          <p><span class="num">5</span> <span class="word-choice" id="j4-6" data-answer="Email me soon!"><button class="word-choice-btn" onclick="selectWord(this)">Hello!</button><button class="word-choice-btn" onclick="selectWord(this)">Email me soon!</button></span></p>
+          <p>Nora <span class="num">6</span> <span class="word-choice" id="j4-7" data-answer="👋"><button class="word-choice-btn" onclick="selectWord(this)">👋</button><button class="word-choice-btn" onclick="selectWord(this)">🎧</button></span></p>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-j4')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-j4')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 33 · Ex 4</div>Work through the first item together, then he finishes, looking back at Ex 1 and the Useful language box. Key: 1 Hi · 2 I’m / I’m · 3 I’ve got · 4 😂 · 5 Email me soon! · 6 👋</div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<!-- ══════════ Write your email — Student’s Book p. 17, Ex 5–7 ══════════ -->
+<div class="lesson-part" id="part-write">
+<nav class="chips">
+  <div class="wrap">
+    <a href="#e1">1 · Plan</a>
+    <a href="#e2">2 · Write</a>
+    <a href="#e3">3 · Check</a>
+    <a href="#e4" data-extra="x-l24-frames">+ · Writing frame</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section class="step" id="e1">
+    <div class="step-head">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 17 · Plan · Exercise 5</div>
+        <h2>Plan your email to Martin</h2>
+      </div>
+    </div>
+    <div class="card">
+      <div class="penfriend"><img src="images/unit1/p17-martin.jpg" alt="Martin">Write an informal email to a new friend — Martin, from England.</div>
+      <div class="exercise-label">Exercise 5 · Plan</div>
+      <h3>Make notes about these things.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Сделай заметки об этом.</p>
+      <table class="notes-tab">
+        <tr><td>🎂 Age</td><td><textarea class="free-write" id="fw-e1-1" rows="1" placeholder="12"></textarea></td></tr>
+        <tr><td>👨‍👩‍👧 Family</td><td><textarea class="free-write" id="fw-e1-2" rows="2" placeholder="mum, dad, one brother — he’s got …"></textarea></td></tr>
+        <tr><td>🐶 Pets</td><td><textarea class="free-write" id="fw-e1-3" rows="1" placeholder="a cat — name: …"></textarea></td></tr>
+        <tr><td>🧑‍🤝‍🧑 Friend(s)</td><td><textarea class="free-write" id="fw-e1-4" rows="2" placeholder="best friend: … — funny, …"></textarea></td></tr>
+      </table>
+      <h3>Decide what information to put in each paragraph.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Реши, какую информацию написать в каждом абзаце.</p>
+      <div class="para-plan">
+        <div><b>1 · Hello!</b>name, where you’re from, age</div>
+        <div><b>2 · Family &amp; friends</b>brothers, sisters, pets, best friend — what they look like</div>
+        <div><b>3 · Extra</b>a photo: Here’s a photo of …</div>
+        <div><b>4 · Questions</b>Have you got …? Who’s …?</div>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 33 · Ex 5</div>Demonstrate by planning an email about yourself first (say it or type in the notes). He may invent some or all of the information to make it more creative.</div>
+    </div>
+  </section>
+
+  <section class="step" id="e2">
+    <div class="step-head">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 17 · Write · Exercise 6</div>
+        <h2>Write your email</h2>
+      </div>
+    </div>
+    <div class="card">
+      <div class="exercise-label">Exercise 6 · Write</div>
+      <h3>Write your email. Remember to include: four paragraphs · the verbs <i>be</i> and <i>have got</i> · expressions and emojis from the <i>Useful language</i> box.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Напиши письмо. Не забудь: четыре абзаца, глаголы be и have got, фразы и эмодзи из рамки Useful language.</p>
+      <div class="email write-email">
+        <div class="email-bar"><span class="dots">●●●</span> To: Martin · From: me</div>
+        <div class="email-body">
+          <div class="lbl">Start</div>
+          <textarea class="free-write" id="fw-e2-0" rows="1" placeholder="Hi Martin, / Hey Martin, / Hello Martin,"></textarea>
+          <div class="lbl">Paragraph 1 · Hello!</div>
+          <textarea class="free-write" id="fw-e2-1" rows="2" placeholder="I’m … and I’m from … I’m … years old."></textarea>
+          <div class="lbl">Paragraph 2 · Family and friends</div>
+          <textarea class="free-write" id="fw-e2-2" rows="4" placeholder="I’ve got … My brother … He’s got … I’ve got a pet … My best friend’s name is …"></textarea>
+          <div class="lbl">Paragraph 3 · Extra information</div>
+          <textarea class="free-write" id="fw-e2-3" rows="2" placeholder="Here’s a photo of me with … We’re in …"></textarea>
+          <div class="lbl">Paragraph 4 · Questions</div>
+          <textarea class="free-write" id="fw-e2-4" rows="2" placeholder="Have you got …? Who’s your …?"></textarea>
+          <div class="lbl">End</div>
+          <textarea class="free-write" id="fw-e2-5" rows="2" placeholder="Write soon! / Email me soon! / That’s all for now,&#10;(your name) 👋"></textarea>
+        </div>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 33 · Ex 6 ★</div>★ Encourage him to follow the organisation of Javi’s email (one box = one paragraph). Open the Writing frame extra if he gets stuck.</div>
+    </div>
+  </section>
+
+  <section class="step" id="e3">
+    <div class="step-head">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 17 · Check · Exercise 7</div>
+        <h2>Check your email</h2>
+      </div>
+    </div>
+    <div class="card">
+      <div class="exercise-label">Exercise 7 · Check</div>
+      <h3>Read your email again. Do you …</h3>
+      <p class="ru-hint" lang="ru" data-auto>Перечитай своё письмо. Ты …</p>
+      <div class="reflect-list">
+        <label class="reflect-item"><input type="checkbox" id="re3-1"><span class="check-box"></span><span class="reflect-text">use expressions to start and end your email?</span></label>
+        <label class="reflect-item"><input type="checkbox" id="re3-2"><span class="check-box"></span><span class="reflect-text">give information about you and your family in the second paragraph?</span></label>
+        <label class="reflect-item"><input type="checkbox" id="re3-3"><span class="check-box"></span><span class="reflect-text">ask questions in the last paragraph?</span></label>
+        <label class="reflect-item"><input type="checkbox" id="re3-4"><span class="check-box"></span><span class="reflect-text">use contractions: I’m, I’ve, he’s …?</span></label>
+      </div>
+      <p class="ru-hint" lang="ru">Используешь фразы для начала и конца письма? Пишешь о себе и семье во втором абзаце? Задаёшь вопросы в последнем абзаце? Используешь краткие формы?</p>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 33 · Ex 7</div>He checks with the list, then you read it and reply as Martin (a short answer email out loud) — answer his questions. TB alternative: write it collaboratively (<i>We are … I have …, but my teacher has …</i>).</div>
+    </div>
+  </section>
+
+  <section class="step" id="e4" data-extra="x-l24-frames">
+    <div class="step-head">
+      <div class="step-num plus">+</div>
+      <div>
+        <div class="step-meta">Teacher’s Book p. 33 · Writing frames <span class="extra-badge">extra</span></div>
+        <h2>Email frame</h2>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Use this frame for your email. Change the words in <b>[brackets]</b>.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Используй этот шаблон для письма. Замени слова в [скобках].</p>
+      <div class="email">
+        <div class="email-bar"><span class="dots">●●●</span> Frame</div>
+        <div class="email-body">
+          <p>Hi Martin,</p>
+          <div class="para"><span class="pn">1</span><p>I’m [name] and I’m from [town], in [country]. I’m [12] years old.</p></div>
+          <div class="para"><span class="pn">2</span><p>I’ve got [one brother] and [no sisters]. My [brother] is [8]. He’s got [short brown hair] and [blue eyes]. I’ve got a pet [cat]. [Her] name’s [Musya]! 🙂 My best friend’s name is [Sasha]. He’s [funny]! 😂</p></div>
+          <div class="para"><span class="pn">3</span><p>Here’s a photo of me with [my brother]. We’re in [the park].</p></div>
+          <div class="para"><span class="pn">4</span><p>Have you got [any brothers or sisters]? Have you got [a pet]? Who’s your best friend? 👍</p></div>
+          <p>Write soon!<br>[name] 👋</p>
+        </div>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 33 · Writing frames</div>Support for weaker writers: he copies the frame into Ex 6 and changes the bracketed words.</div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<!-- ══════════ Homework (TB p. 33: Workbook p. 13, Writing tutor p. 80 — both on the site) ══════════ -->
+<div class="lesson-part" id="part-homework">
+<nav class="chips">
+  <div class="wrap">
+    <a href="#hw1">1 · Kate’s email</a>
+    <a href="#hw2">2 · Contractions</a>
+    <a href="#hw3">3 · True or false?</a>
+    <a href="#hw4">4 · Paragraphs</a>
+    <a href="#hw5">5 · Start or end?</a>
+    <a href="#hw6">6 · Lucia’s email</a>
+    <a href="#hw7">7 · Plurals</a>
+    <a href="#hw8">8 · Your email</a>
+    <a href="#hw9" data-extra="x-l24-twins">+ · Twins</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <div class="tip"><span class="tip-title">📘 From your Workbook</span>Workbook p. 13 (steps 1–4 and 8) and Writing tutor p. 80 (steps 5–7) — you can do them here on the site.</div>
+  <p class="ru-hint" lang="ru">Это задания из рабочей тетради (с. 13 и с. 80) — их можно сделать прямо здесь.</p>
+
+  <section class="step" id="hw1">
+    <div class="step-head">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-meta">Workbook p. 13 · Exercise 1</div>
+        <h2>Which photo is of Kylie and Kate?</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-hw1">
+      <div class="exercise-label hw">Exercise 1</div>
+      <h3>Look at the photos and read the email in step 2. Which photo is of Kylie and Kate?</h3>
+      <p class="ru-hint" lang="ru" data-auto>Посмотри на фото и прочитай письмо в шаге 2. На каком фото Кайли и Кейт?</p>
+      <div class="photo-pick">
+        <figure><img src="images/unit1/wb13-photo-a.jpg" alt="Photo a: two girls on a basketball court, one bouncing a ball"><figcaption>a</figcaption></figure>
+        <figure><img src="images/unit1/wb13-photo-b.jpg" alt="Photo b: two smiling girls with their arms around each other"><figcaption>b</figcaption></figure>
+      </div>
+      <div class="sent-list">
+        <p class="gap-line">The photo of Kylie and Kate is <span class="word-choice" id="hw1-1" data-answer="b"><button class="word-choice-btn" onclick="selectWord(this)">a</button><button class="word-choice-btn" onclick="selectWord(this)">b</button></span>.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-hw1')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-hw1')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 WB p. 13 · Ex 1</div>No answer key available; the site marks <b>b</b> — “We say we’re twins – we look the same!”, brown hair, best friends at basketball (ball behind them). In photo a the girls look different. Change it if your key says otherwise.</div>
+    </div>
+  </section>
+
+  <section class="step" id="hw2">
+    <div class="step-head">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-meta">Workbook p. 13 · Exercise 2</div>
+        <h2>Choose the correct contractions</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-hw2">
+      <div class="exercise-label hw">Exercise 2</div>
+      <h3>Choose the correct contractions in the email.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Выбери правильные краткие формы в письме.</p>
+      <div class="email">
+        <div class="email-bar"><span class="dots">●●●</span> To: Ed · From: Kate</div>
+        <div class="email-body">
+          <p>Hi Ed,</p>
+          <div class="para"><span class="pn">1</span><p>How are things? I’m in a new school and I’ve got a new friend. This email is about her.</p></div>
+          <div class="para"><span class="pn">2</span><p>I <b>’ve</b> got a lot of friends in my class, but one girl <span class="num">2</span> <span class="word-choice" id="hw2-2" data-answer="’s"><button class="word-choice-btn" onclick="selectWord(this)">’s</button><button class="word-choice-btn" onclick="selectWord(this)">’ve</button></span> my best friend. Her name <span class="num">3</span> <span class="word-choice" id="hw2-3" data-answer="’s"><button class="word-choice-btn" onclick="selectWord(this)">’re</button><button class="word-choice-btn" onclick="selectWord(this)">’s</button></span> Kylie. We say we <span class="num">4</span> <span class="word-choice" id="hw2-4" data-answer="’re"><button class="word-choice-btn" onclick="selectWord(this)">’re</button><button class="word-choice-btn" onclick="selectWord(this)">’ve</button></span> twins – we look the same! We <span class="num">5</span> <span class="word-choice" id="hw2-5" data-answer="’ve"><button class="word-choice-btn" onclick="selectWord(this)">’s</button><button class="word-choice-btn" onclick="selectWord(this)">’ve</button></span> got brown hair and green eyes, and we <span class="num">6</span> <span class="word-choice" id="hw2-6" data-answer="’ve"><button class="word-choice-btn" onclick="selectWord(this)">’re</button><button class="word-choice-btn" onclick="selectWord(this)">’ve</button></span> got the same birthday! It <span class="num">7</span> <span class="word-choice" id="hw2-7" data-answer="’s"><button class="word-choice-btn" onclick="selectWord(this)">’s</button><button class="word-choice-btn" onclick="selectWord(this)">’re</button></span> funny! 😆 And we <span class="num">8</span> <span class="word-choice" id="hw2-8" data-answer="’ve"><button class="word-choice-btn" onclick="selectWord(this)">’s</button><button class="word-choice-btn" onclick="selectWord(this)">’ve</button></span> both got a little brother. My brother <span class="num">9</span> <span class="word-choice" id="hw2-9" data-answer="’s"><button class="word-choice-btn" onclick="selectWord(this)">’re</button><button class="word-choice-btn" onclick="selectWord(this)">’s</button></span> ten and Kylie’s brother <span class="num">10</span> <span class="word-choice" id="hw2-10" data-answer="’s"><button class="word-choice-btn" onclick="selectWord(this)">’s</button><button class="word-choice-btn" onclick="selectWord(this)">’re</button></span> nine.</p></div>
+          <div class="para"><span class="pn">3</span><p>The photo is of Kylie and me at basketball. Kylie’s good fun and a great friend. 🙂</p></div>
+          <div class="para"><span class="pn">4</span><p>Have you got good friends at your new school? Have you got a best friend? Email me soon!</p></div>
+          <p>That’s all for now,<br>Kate</p>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-hw2')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-hw2')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 WB p. 13 · Ex 2 · Key</div>1 ’ve (example) · 2 ’s · 3 ’s · 4 ’re · 5 ’ve · 6 ’ve · 7 ’s · 8 ’ve · 9 ’s · 10 ’s</div>
+    </div>
+  </section>
+
+  <section class="step" id="hw3">
+    <div class="step-head">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-meta">Workbook p. 13 · Exercise 3</div>
+        <h2>True or false?</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-hw3">
+      <div class="exercise-label hw">Exercise 3</div>
+      <h3>Read Kate’s email again. Are the sentences true (T) or false (F)?</h3>
+      <p class="ru-hint" lang="ru" data-auto>Прочитай письмо Кейт ещё раз. Предложения верные (T) или неверные (F)?</p>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">1.</span> Kate and Kylie are best friends. <b>T</b></p>
+        <p class="gap-line"><span class="num">2.</span> They are in different classes. <span class="word-choice" id="hw3-2" data-answer="F"><button class="word-choice-btn" onclick="selectWord(this)">T</button><button class="word-choice-btn" onclick="selectWord(this)">F</button></span></p>
+        <p class="gap-line"><span class="num">3.</span> Their birthdays are on the same day. <span class="word-choice" id="hw3-3" data-answer="T"><button class="word-choice-btn" onclick="selectWord(this)">T</button><button class="word-choice-btn" onclick="selectWord(this)">F</button></span></p>
+        <p class="gap-line"><span class="num">4.</span> Kate hasn’t got brown hair. <span class="word-choice" id="hw3-4" data-answer="F"><button class="word-choice-btn" onclick="selectWord(this)">T</button><button class="word-choice-btn" onclick="selectWord(this)">F</button></span></p>
+        <p class="gap-line"><span class="num">5.</span> Kylie hasn’t got green eyes. <span class="word-choice" id="hw3-5" data-answer="F"><button class="word-choice-btn" onclick="selectWord(this)">T</button><button class="word-choice-btn" onclick="selectWord(this)">F</button></span></p>
+        <p class="gap-line"><span class="num">6.</span> They have both got a little brother. <span class="word-choice" id="hw3-6" data-answer="T"><button class="word-choice-btn" onclick="selectWord(this)">T</button><button class="word-choice-btn" onclick="selectWord(this)">F</button></span></p>
+        <p class="gap-line"><span class="num">7.</span> Kate’s brother is ten. <span class="word-choice" id="hw3-7" data-answer="T"><button class="word-choice-btn" onclick="selectWord(this)">T</button><button class="word-choice-btn" onclick="selectWord(this)">F</button></span></p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-hw3')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-hw3')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 WB p. 13 · Ex 3 · Key</div>1 T (example) · 2 F (in my class) · 3 T · 4 F · 5 F · 6 T · 7 T</div>
+    </div>
+  </section>
+
+  <section class="step" id="hw4">
+    <div class="step-head">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-meta">Workbook p. 13 · Exercise 4</div>
+        <h2>Match topics and paragraphs</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-hw4">
+      <div class="exercise-label hw">Exercise 4</div>
+      <h3>Match topics a–d with paragraphs 1–4 in Kate’s email.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Соотнеси темы a–d с абзацами 1–4 письма Кейт.</p>
+      <div class="sent-list">
+        <p class="gap-line"><b>a</b> extra information about a photo → paragraph <b>3</b></p>
+        <p class="gap-line"><b>b</b> description of a new friend at school → paragraph <span class="word-choice" id="hw4-2" data-answer="2"><button class="word-choice-btn" onclick="selectWord(this)">1</button><button class="word-choice-btn" onclick="selectWord(this)">2</button><button class="word-choice-btn" onclick="selectWord(this)">4</button></span></p>
+        <p class="gap-line"><b>c</b> introduction and reason for writing → paragraph <span class="word-choice" id="hw4-3" data-answer="1"><button class="word-choice-btn" onclick="selectWord(this)">1</button><button class="word-choice-btn" onclick="selectWord(this)">2</button><button class="word-choice-btn" onclick="selectWord(this)">4</button></span></p>
+        <p class="gap-line"><b>d</b> Kate’s questions for Ed → paragraph <span class="word-choice" id="hw4-4" data-answer="4"><button class="word-choice-btn" onclick="selectWord(this)">1</button><button class="word-choice-btn" onclick="selectWord(this)">2</button><button class="word-choice-btn" onclick="selectWord(this)">4</button></span></p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-hw4')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-hw4')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 WB p. 13 · Ex 4 · Key</div>a 3 (example) · b 2 · c 1 · d 4</div>
+    </div>
+  </section>
+
+  <section class="step" id="hw5">
+    <div class="step-head">
+      <div class="step-num">5</div>
+      <div>
+        <div class="step-meta">Writing tutor p. 80 · Exercise 1</div>
+        <h2>Start or end of an email?</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-hw5">
+      <div class="exercise-label hw">Exercise 5</div>
+      <h3>Put the phrases in the correct column: start or end of an email.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Распредели фразы по колонкам: начало или конец письма.</p>
+      <div class="tip rule"><span class="tip-title">Writing an informal email</span>Start and end with friendly phrases · use contractions (I am → I’m) · short sentences and paragraphs · say something about your photo · ask questions and be friendly!</div>
+      <p class="ru-hint" lang="ru">Начинай и заканчивай дружескими фразами, используй краткие формы, пиши короткие предложения и абзацы, расскажи о фото, задавай вопросы.</p>
+      <div class="sc-bank" id="sc-hw5">
+        <span class="sc-tile" data-col="e">All the best</span><span class="sc-tile" data-col="s">Hello</span><span class="sc-tile" data-col="e">Bye for now</span><span class="sc-tile" data-col="s">Hey</span><span class="sc-tile" data-col="e">Keep in touch</span><span class="sc-tile" data-col="s">Thanks for your email</span><span class="sc-tile" data-col="e">Write soon</span>
+      </div>
+      <div class="sc-cols">
+        <div class="sc-col" data-col="s"><div class="sc-head">✉️ Start of an email</div><div class="sc-drop"><span class="sc-tile given">Hi</span><span class="sc-tile given">How are you?</span></div></div>
+        <div class="sc-col" data-col="e"><div class="sc-head">👋 End of an email</div><div class="sc-drop"><span class="sc-tile given">Take care</span></div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkSort('ex-hw5')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetSort('ex-hw5')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 WB p. 80 · Ex 1 · Key</div>Start: Hi, How are you?, Hello, Hey, Thanks for your email · End: Take care, All the best, Bye for now, Keep in touch, Write soon</div>
+    </div>
+  </section>
+
+  <section class="step" id="hw6">
+    <div class="step-head">
+      <div class="step-num">6</div>
+      <div>
+        <div class="step-meta">Writing tutor p. 80 · Exercise 2</div>
+        <h2>Lucia’s email: contractions</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-hw6">
+      <div class="exercise-label hw">Exercise 6</div>
+      <h3>Read the email. Write the words in bold as contractions.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Прочитай письмо. Запиши выделенные слова в краткой форме.</p>
+      <div class="email">
+        <div class="email-bar"><span class="dots">●●●</span> To: Ana · From: Lucia</div>
+        <div class="email-body">
+          <img class="email-photo" src="images/unit1/wt80-photo.jpg" alt="Two girls holding their cats">
+          <p>Hello Ana!</p>
+          <p>How are you? I hope <span class="num">1</span> <b>you are</b> → <b>you’re</b> OK! Do you want to go out on Saturday?</p>
+          <p><span class="num">2</span> <b>There is</b> → <input class="blank" id="hw6-2" data-answer="There’s" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:110px"> a football match at the stadium we can see. My dad can take us. Wear warm clothes because <span class="num">3</span> <b>it is</b> → <input class="blank" id="hw6-3" data-answer="it’s" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:90px"> cold at the moment! <span class="num">4</span> <b>I have got</b> → <input class="blank" id="hw6-4" data-answer="I’ve got" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:110px"> a warm hat! <span class="num">5</span> <b>Here is</b> → <input class="blank" id="hw6-5" data-answer="Here’s" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:110px"> a photo of me and my sister and our cats. <span class="num">6</span> <b>They are</b> → <input class="blank" id="hw6-6" data-answer="They’re" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:110px"> called Ben and Bea! 🐱</p>
+          <p>See you soon,<br>Lucia</p>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-hw6')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-hw6')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 WB p. 80 · Ex 2 · Key</div>1 you’re (example) · 2 There’s · 3 it’s · 4 I’ve got · 5 Here’s · 6 They’re</div>
+    </div>
+  </section>
+
+  <section class="step" id="hw7">
+    <div class="step-head">
+      <div class="step-num">7</div>
+      <div>
+        <div class="step-meta">Writing tutor p. 80 · Exercise 3 · Spelling</div>
+        <h2>Plural nouns</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-hw7">
+      <div class="exercise-label hw">Exercise 7</div>
+      <h3>Put the words in the correct column. Then say the plurals.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Распредели слова по колонкам. Потом назови их во множественном числе.</p>
+      <div class="sc-bank" id="sc-hw7">
+        <span class="sc-tile" data-col="y">activity</span><span class="sc-tile" data-col="s">birthday</span><span class="sc-tile" data-col="i">child</span><span class="sc-tile" data-col="y">city</span><span class="sc-tile" data-col="y">country</span><span class="sc-tile" data-col="y">dictionary</span><span class="sc-tile" data-col="s">friend</span><span class="sc-tile" data-col="y">nationality</span><span class="sc-tile" data-col="y">party</span><span class="sc-tile" data-col="s">question</span><span class="sc-tile" data-col="s">student</span><span class="sc-tile" data-col="s">teacher</span><span class="sc-tile" data-col="i">wife</span>
+      </div>
+      <div class="sc-cols three">
+        <div class="sc-col" data-col="s"><div class="sc-head">+ s<br><small>book → books</small></div><div class="sc-drop"><span class="sc-tile given">book</span></div></div>
+        <div class="sc-col" data-col="y"><div class="sc-head">-y → -ies<br><small>family → families</small></div><div class="sc-drop"><span class="sc-tile given">family</span></div></div>
+        <div class="sc-col" data-col="i"><div class="sc-head">irregular<br><small>person → people</small></div><div class="sc-drop"><span class="sc-tile given">person</span></div></div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkSort('ex-hw7')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetSort('ex-hw7')">Try again</button>
+      </div>
+      <div class="tip"><span class="tip-title">Careful!</span><span class="key">birthday → birthdays</span> — a vowel before <b>y</b> (a, e, o) → just add <b>s</b>.</div>
+      <p class="ru-hint" lang="ru">Если перед y стоит гласная (birthday), просто добавляем s.</p>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 WB p. 80 · Ex 3 · Key</div>+s: birthdays, friends, questions, students, teachers · -ies: activities, cities, countries, dictionaries, nationalities, parties · irregular: children, wives. Ask him to say the plurals aloud.</div>
+    </div>
+  </section>
+
+  <section class="step" id="hw8">
+    <div class="step-head">
+      <div class="step-num">8</div>
+      <div>
+        <div class="step-meta">Workbook p. 13 · Exercises 5–8</div>
+        <h2>Write an email about a new school friend</h2>
+      </div>
+    </div>
+    <div class="card">
+      <div class="exercise-label hw">Exercise 8</div>
+      <h3>Write an informal email to a friend about a new school friend. First make notes.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Напиши неформальное письмо другу о новом школьном друге. Сначала сделай заметки.</p>
+      <table class="notes-tab">
+        <tr><td>Name and age</td><td><textarea class="free-write" id="fw-hw8-1" rows="1" placeholder="Max, 12"></textarea></td></tr>
+        <tr><td>Looks and family</td><td><textarea class="free-write" id="fw-hw8-2" rows="2" placeholder="curly black hair, glasses … two sisters"></textarea></td></tr>
+      </table>
+      <h3>Now write your email. Use four paragraphs, like Kate: 1 hello · 2 your new friend · 3 a photo · 4 questions.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Теперь напиши письмо. Четыре абзаца, как у Кейт: 1 приветствие · 2 новый друг · 3 фото · 4 вопросы.</p>
+      <textarea class="free-write" id="fw-hw8-3" rows="10" placeholder="Hi …,&#10;How are things? I’m in a new class and I’ve got a new friend. …&#10;&#10;My new friend’s name is … He’s / She’s got …&#10;&#10;The photo is of …&#10;&#10;Have you got …?&#10;Write soon!&#10;…"></textarea>
+      <div class="reflect-list">
+        <label class="reflect-item"><input type="checkbox" id="rhw8-1"><span class="check-box"></span><span class="reflect-text">I start and end my email with friendly phrases.</span></label>
+        <label class="reflect-item"><input type="checkbox" id="rhw8-2"><span class="check-box"></span><span class="reflect-text">Paragraph 2 is about my friend.</span></label>
+        <label class="reflect-item"><input type="checkbox" id="rhw8-3"><span class="check-box"></span><span class="reflect-text">Paragraph 3 is about a photo.</span></label>
+        <label class="reflect-item"><input type="checkbox" id="rhw8-4"><span class="check-box"></span><span class="reflect-text">I ask questions in the last paragraph.</span></label>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 WB p. 13 · Ex 5–8</div>Plan (5–6), write ★★★ (7) and check (8). The friend can be real or invented.</div>
+    </div>
+  </section>
+
+  <section class="step" id="hw9" data-extra="x-l24-twins">
+    <div class="step-head">
+      <div class="step-num plus">+</div>
+      <div>
+        <div class="step-meta">Teacher’s Book p. 33 · Flipped class <span class="extra-badge">extra</span></div>
+        <h2>Find facts about twins</h2>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Find two or three interesting facts about twins on the internet. Write them in English. Tell your teacher next lesson!</h3>
+      <p class="ru-hint" lang="ru" data-auto>Найди в интернете два-три интересных факта о близнецах. Запиши их по-английски. Расскажи учителю на следующем уроке!</p>
+      <div class="example-row"><span class="ex-tag">Example</span><span>Twins haven’t got the same fingerprints.</span></div>
+      <textarea class="free-write" id="fw-hw9" rows="4" placeholder="1. …&#10;2. …&#10;3. …"></textarea>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 33 · Flipped class</div>Prepares for Explore it! (SB p. 19) and the twins festival article (SB p. 18). Open it when you set the homework.</div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<script>
+  /* typed answers: accept both ’ and ', and with or without a final ? or . (runs before the checks read data-answer) */
+  document.querySelectorAll('.blank[data-answer]').forEach(b => {
+    const a = b.dataset.answer.split('|');
+    const all = new Set(a.flatMap(x => {
+      const v = [x, x.replace(/’/g, "'")];
+      return v.flatMap(y => [y, y.replace(/[?.!]\s*$/, '').trim()]);
+    }));
+    b.dataset.answer = [...all].join('|');
+  });
+</script>
+<script src="../assets/sync.js"></script>
+<script src="../assets/lessons.js"></script>
+<script src="../assets/sortcols.js"></script>
+<script src="../assets/name.js"></script>
+<script src="../assets/dictionary.js"></script>
+</body>
+</html>

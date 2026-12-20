@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lesson 1.6 – Speaking: phoning a friend</title>
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+/* teacher-only notes: hidden on the student's page, shown inside teacher.html (sync.js adds html.watching) */
+.teacher-only{display:none}
+html.watching .teacher-only{display:block;margin-top:14px;background:#FDEAF2;border:2px dashed #D9628F;border-radius:var(--radius);padding:12px 16px;line-height:1.7;font-size:16px}
+.teacher-only .to-label{font-size:.75rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#B0416C;margin-bottom:6px}
+.teacher-only b{color:#9A3F64}
+.teacher-only ul{margin:4px 0 0 20px}
+.sent-list .gap-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin:10px 0;font-size:18px}
+.sent-list .word-choice{display:inline-flex;flex-wrap:wrap;gap:6px}
+.say-row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.pic{display:block;width:100%;max-width:420px;border-radius:18px;margin:12px auto;box-shadow:var(--shadow-sm)}
+.photo-credit{font-size:11px;color:var(--muted);text-align:right;margin:-4px 0 8px}
+.face{width:48px;height:48px;border-radius:50%;object-fit:cover;vertical-align:middle;border:2px solid #fff;box-shadow:var(--shadow-sm);margin-right:4px}
+/* ways to talk to friends */
+.talk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin:12px 0}
+.talk-tile{background:var(--blue-soft);border-radius:16px;padding:12px 8px;text-align:center;font-weight:800;color:var(--blue-dark)}
+.talk-tile .ico{display:block;font-size:34px;line-height:1.2}
+.talk-tile .say{margin-top:6px}
+/* phone conversation */
+.phone-chat .dl-text{font-size:18px}
+.phone-chat .blank{width:170px}
+.lang-box{border:3px solid #48A9E6;background:#EAF6FD;border-radius:16px;padding:10px 14px;margin:14px 0}
+.lang-box .lb-title{display:inline-block;font:800 15px/1 var(--font-head);background:#fff;color:#1E6FA8;border:2px solid #48A9E6;border-radius:10px;padding:6px 10px;margin:-24px 0 6px}
+.lang-box.ee{border-color:#F2B233;background:#FFF7E3}
+.lang-box.ee .lb-title{color:#A86E00;border-color:#F2B233}
+/* plan / speak / check */
+.notes-tab{width:100%;border-collapse:separate;border-spacing:0 8px}
+.notes-tab td{vertical-align:top;padding:0 6px}
+.notes-tab td:first-child{width:130px;font-weight:800;padding-top:10px}
+.notes-tab textarea{margin:0}
+@media(max-width:560px){.notes-tab td{display:block;width:auto!important}.notes-tab td:first-child{padding-top:4px}}
+.q-ideas{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <a class="back-home" href="../index.html">← All lessons</a>
+    <div class="hero-grid">
+      <div>
+        <h1>Lesson 1.6: Speaking — phoning a friend</h1>
+        <p>Start and end a phone call, ask how things are and react: <i>Hey, Evan! — Hi, Lily. Are you alright? How are things? … Cool! Got to go! See you later.</i></p>
+        <div class="hero-badges">
+          <span class="badge">Lesson 1.6</span>
+          <span class="badge">Unit 1 · Friends and family</span>
+          <span class="badge">Student’s Book p. 16</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- Own it! 1: Teacher’s Book p. 32 = Student’s Book p. 16 (Speaking: Phoning a friend).
+     Lesson aim: I can have a phone conversation with a friend.
+     Tabs: Warm-up (Lesson 1.5 quiz faces + TB Warmer + Class challenge) · Phoning a friend (Ex 1–4, 1.11, Video 1.4)
+           · Your phone call (Plan / Speak / Check, Ex 5–7) · Homework (TB: write a short conversation + site practice)
+     Extras hidden until opened: Speaking frames (x-l23-frames).
+     Audio 1.11 → audio/lesson-23-1-11.m4a · Video 1.4 → video/unit1-video-1-4.mp4 (+ .vtt). Pictures cropped from SB p. 16. -->
+
+<nav class="parts">
+  <div class="wrap">
+    <button class="part-tab" data-part="part-warm" onclick="showPart('part-warm')">Warm-up</button>
+    <button class="part-tab" data-part="part-phone" onclick="showPart('part-phone')">Phoning a friend</button>
+    <button class="part-tab" data-part="part-call" onclick="showPart('part-call')">Your phone call</button>
+    <button class="part-tab hw" data-part="part-homework" onclick="showPart('part-homework')">Homework</button>
+  </div>
+</nav>
+
+<!-- ══════════ Warm-up ══════════ -->
+<div class="lesson-part" id="part-warm">
+<nav class="chips">
+  <div class="wrap">
+    <a href="#w1">1 · Remember the quiz?</a>
+    <a href="#w2">2 · Talking to friends</a>
+    <a href="#w3">3 · Class challenge</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section class="step" id="w1">
+    <div class="step-head">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-meta">Warm-up · Lesson 1.5 review</div>
+        <h2>Remember “This week’s quiz”?</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-w1">
+      <h3>Look at the photos. Choose the correct answers.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Посмотри на фото. Выбери правильные ответы.</p>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">1.</span> <img class="face" src="images/family/johansson.jpg" alt="Scarlett Johansson"> Has Scarlett Johansson got a twin brother? <span class="word-choice" id="w1-1" data-answer="Yes, she has."><button class="word-choice-btn" onclick="selectWord(this)">Yes, she has.</button><button class="word-choice-btn" onclick="selectWord(this)">No, she hasn’t.</button></span></p>
+        <p class="gap-line"><span class="num">2.</span> <img class="face" src="images/family/rodrigo.jpg" alt="Olivia Rodrigo"> Has Olivia Rodrigo got green eyes? <span class="word-choice" id="w1-2" data-answer="No, she hasn’t."><button class="word-choice-btn" onclick="selectWord(this)">Yes, she has.</button><button class="word-choice-btn" onclick="selectWord(this)">No, she hasn’t.</button></span></p>
+        <p class="gap-line"><span class="num">3.</span> <img class="face" src="images/family/jaden-smith.jpg" alt="Jaden Smith"> How many brothers and sisters has Jaden Smith got? <span class="word-choice" id="w1-3" data-answer="He’s got one brother and one sister."><button class="word-choice-btn" onclick="selectWord(this)">He hasn’t got any.</button><button class="word-choice-btn" onclick="selectWord(this)">He’s got one brother and one sister.</button></span></p>
+        <p class="gap-line"><span class="num">4.</span> <img class="face" src="images/family/hemsworth.jpg" alt="Chris Hemsworth"> <span class="word-choice" id="w1-4" data-answer="Has"><button class="word-choice-btn" onclick="selectWord(this)">Have</button><button class="word-choice-btn" onclick="selectWord(this)">Has</button></span> Chris Hemsworth got blue eyes? — Yes, he <span class="word-choice" id="w1-5" data-answer="has"><button class="word-choice-btn" onclick="selectWord(this)">has</button><button class="word-choice-btn" onclick="selectWord(this)">has got</button></span>.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-w1')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-w1')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 Warm-up · Key</div>1 Yes, she has. · 2 No, she hasn’t. · 3 He’s got one brother and one sister. · 4 Has · has (no <i>got</i> in short answers). Then ask about his Lesson 1.5 homework interview: <i>Who did you ask? Has your dad got …?</i></div>
+    </div>
+  </section>
+
+  <section class="step" id="w2">
+    <div class="step-head">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-meta">Teacher’s Book p. 32 · Warmer</div>
+        <h2>How do you talk to your friends?</h2>
+      </div>
+    </div>
+    <div class="card">
+      <h3>How do you talk to your friends? Which ways do you like? Which don’t you like? Tell your teacher.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Как ты общаешься с друзьями? Какие способы тебе нравятся, а какие нет? Расскажи учителю.</p>
+      <div class="talk-grid">
+        <div class="talk-tile"><span class="ico">📞</span>phone calls<br><button class="say" data-say="phone calls">🔊</button></div>
+        <div class="talk-tile"><span class="ico">💬</span>text messages<br><button class="say" data-say="text messages">🔊</button></div>
+        <div class="talk-tile"><span class="ico">🎤</span>voice messages<br><button class="say" data-say="voice messages">🔊</button></div>
+        <div class="talk-tile"><span class="ico">📹</span>video calls<br><button class="say" data-say="video calls">🔊</button></div>
+        <div class="talk-tile"><span class="ico">📱</span>social media<br><button class="say" data-say="social media">🔊</button></div>
+        <div class="talk-tile"><span class="ico">🎮</span>online games<br><button class="say" data-say="online games">🔊</button></div>
+        <div class="talk-tile"><span class="ico">📧</span>emails<br><button class="say" data-say="emails">🔊</button></div>
+        <div class="talk-tile"><span class="ico">🧍‍♂️🧍</span>face to face<br><button class="say" data-say="face to face">🔊</button></div>
+      </div>
+      <div class="example-row"><span class="ex-tag">Example</span><span>I like voice messages because they’re fast. I don’t like phone calls.</span></div>
+      <textarea class="free-write" id="fw-w2" rows="3" placeholder="I like … because …&#10;I don’t like …"></textarea>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 32 · Warmer</div>In class: groups brainstorm ways to communicate with friends (texts, social media, etc.) and discuss which they like and don’t like. One-to-one: he picks his top 2 and his least favourite; you share yours too. Lead in: <i>Do you phone your friends? What do you talk about?</i></div>
+    </div>
+  </section>
+
+  <section class="step" id="w3">
+    <div class="step-head">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-meta">Teacher’s Book p. 32 · Class challenge</div>
+        <h2>How many hours online?</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-w3">
+      <h3>Guess! Then check with your teacher.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Угадай! Потом проверь с учителем.</p>
+      <div class="sent-list">
+        <p class="gap-line">On average, teenagers spend <span class="word-choice" id="w3-1" data-answer="9"><button class="word-choice-btn" onclick="selectWord(this)">3</button><button class="word-choice-btn" onclick="selectWord(this)">6</button><button class="word-choice-btn" onclick="selectWord(this)">9</button></span> hours online every day.</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-w3')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-w3')">Try again</button>
+      </div>
+      <h3 style="margin-top:14px">And you? How many hours are you online every day?</h3>
+      <p class="ru-hint" lang="ru" data-auto>А ты? Сколько часов в день ты проводишь в интернете?</p>
+      <textarea class="free-write" id="fw-w3" rows="2" placeholder="I’m online for about … hours every day."></textarea>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 32 · Class challenge</div>The TB doesn’t print the answer; the site marks <b>9</b> (the figure usually quoted from surveys of teenagers’ daily screen/media time). Treat it as a fun guess and talk about his own screen time.</div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<!-- ══════════ Phoning a friend — Student’s Book p. 16, Ex 1–4 ══════════ -->
+<div class="lesson-part" id="part-phone">
+<nav class="chips">
+  <div class="wrap">
+    <a href="#p1">1 · Who is Jack?</a>
+    <a href="#p2">2 · Useful language</a>
+    <a href="#p3">3 · Everyday English</a>
+    <a href="#p4">4 · Practise</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section class="step" id="p1">
+    <div class="step-head">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 16 · Exercise 1 · 1.11</div>
+        <h2>Listen: who is Jack?</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-p1">
+      <div class="exercise-label">Exercise 1 · 1.11</div>
+      <h3>Listen to the conversation. Who is Jack?</h3>
+      <p class="ru-hint" lang="ru" data-auto>Послушай разговор. Кто такой Джек?</p>
+      <img class="pic" src="images/unit1/p16-lily-evan.jpg" alt="Lily and Evan talking on their phones">
+      <div class="audio-wrap"><audio controls preload="metadata"><source src="audio/lesson-23-1-11.m4a" type="audio/mp4">Your browser does not support audio.</audio></div>
+      <div class="sent-list">
+        <p class="gap-line">Jack is … <span class="word-choice" id="p1-1" data-answer="Lily’s new friend and a new boy in Evan’s class."><button class="word-choice-btn" onclick="selectWord(this)">Lily’s brother.</button><button class="word-choice-btn" onclick="selectWord(this)">Lily’s new friend and a new boy in Evan’s class.</button><button class="word-choice-btn" onclick="selectWord(this)">Evan’s cousin.</button></span></p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-p1')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-p1')">Try again</button>
+      </div>
+      <div class="tip class-note"><span class="tip-title">★★★ Challenge</span>Listen with the conversation hidden — don’t open step 2 yet!</div>
+      <p class="ru-hint" lang="ru">Попробуй ответить, не глядя на текст разговора.</p>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 32 · Ex 1 · 1.11</div>★★★ Challenge him to listen and answer with the text not visible (stay on this step). Key: Jack is Lily’s friend. Jack is a new boy in Evan’s class. (Maybe it’s the same boy — he’s got wavy black hair and blue eyes.)</div>
+    </div>
+  </section>
+
+  <section class="step" id="p2">
+    <div class="step-head">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 16 · Exercise 2 · 1.11</div>
+        <h2>Complete the conversation</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-p2">
+      <div class="exercise-label">Exercise 2 · 1.11</div>
+      <h3>Complete the conversation with the phrases from the <i>Useful language</i> box. Listen and check.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Дополни разговор фразами из рамки Useful language. Послушай и проверь.</p>
+      <div class="lang-box">
+        <span class="lb-title">Useful language</span>
+        <div class="say-row">
+          <button class="say" data-say="Bye!" data-file="bye">Bye!</button>
+          <button class="say" data-say="Hey, Evan.">Hey, (Evan).</button>
+          <button class="say" data-say="Hi, Lily.">Hi, (Lily).</button>
+          <button class="say" data-say="How are things?">How are things?</button>
+          <button class="say" data-say="OK, thanks. You?">OK / Fine, thanks. You?</button>
+          <button class="say" data-say="See you later.">See you later.</button>
+        </div>
+      </div>
+      <div class="dialogue phone-chat">
+        <span class="dl-name">Lily</span>
+        <p class="dl-text"><b>Hey</b>, Evan.</p>
+        <span class="dl-name two">Evan</span>
+        <p class="dl-text">Hi, Lily. Are you alright? <span class="num">2</span> <input class="blank" id="p2-2" data-answer="How are things?" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false"> ?</p>
+        <span class="dl-name">Lily</span>
+        <p class="dl-text">OK, thanks. <span class="num">3</span> <input class="blank" id="p2-3" data-answer="You" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:90px"> ?</p>
+        <span class="dl-name two">Evan</span>
+        <p class="dl-text"><span class="num">4</span> <input class="blank" id="p2-4" data-answer="Fine|OK" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:90px">, thanks. So, how’s school?</p>
+        <span class="dl-name">Lily</span>
+        <p class="dl-text">It’s good.</p>
+        <span class="dl-name two">Evan</span>
+        <p class="dl-text">Have you got any new friends?</p>
+        <span class="dl-name">Lily</span>
+        <p class="dl-text">Yes, I have. I’ve got one new friend. His name’s Jack.</p>
+        <span class="dl-name two">Evan</span>
+        <p class="dl-text">Cool! I’ve got a new boy in my class. His name’s Jack, too.</p>
+        <span class="dl-name">Lily</span>
+        <p class="dl-text">Has he got wavy black hair and blue eyes?</p>
+        <span class="dl-name two">Evan</span>
+        <p class="dl-text">Yes, he has. That’s funny! Maybe it’s the same boy. Imagine if it is!</p>
+        <span class="dl-name">Lily</span>
+        <p class="dl-text">That’s so not funny, Evan!</p>
+        <span class="dl-name two">Evan</span>
+        <p class="dl-text">Got to go! <span class="num">5</span> <input class="blank" id="p2-5" data-answer="Bye" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:90px"> !</p>
+        <span class="dl-name">Lily</span>
+        <p class="dl-text">OK. <span class="num">6</span> <input class="blank" id="p2-6" data-answer="See you later" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false"> .</p>
+      </div>
+      <div class="audio-wrap"><audio controls preload="metadata"><source src="audio/lesson-23-1-11.m4a" type="audio/mp4">Your browser does not support audio.</audio></div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-p2')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-p2')">Try again</button>
+      </div>
+      <div class="tip"><span class="tip-title">Say it like Lily and Evan</span>Listen again. Stop after each phrase and repeat it — copy the voice going up ↗ and down ↘.</div>
+      <p class="ru-hint" lang="ru">Послушай ещё раз. Останавливай запись после каждой фразы и повторяй — копируй интонацию.</p>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 32 · Ex 2 · 1.11</div>Key: 1 Hey · 2 How are things? · 3 You? · 4 Fine · 5 Bye! · 6 See you later. Pause the recording after each phrase and have him repeat, imitating the intonation (Audioscript p. 124).</div>
+    </div>
+  </section>
+
+  <section class="step" id="p3">
+    <div class="step-head">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 16 · Exercise 3 · Video 1.4</div>
+        <h2>Everyday English</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-p3">
+      <div class="exercise-label">Exercise 3 · Video 1.4</div>
+      <h3>Watch the video. Repeat the <i>Everyday English</i> phrases.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Посмотри видео. Повторяй фразы из рамки Everyday English.</p>
+      <div class="video-wrap">
+        <video controls preload="metadata" playsinline>
+          <source src="video/unit1-video-1-4.mp4" type="video/mp4">
+          <track kind="subtitles" src="video/unit1-video-1-4.vtt" srclang="en" label="English">
+        </video>
+      </div>
+      <div class="lang-box ee">
+        <span class="lb-title">Everyday English</span>
+        <div class="say-row">
+          <button class="say" data-say="Are you alright?">Are you alright?</button>
+          <button class="say" data-say="Cool!">Cool!</button>
+          <button class="say" data-say="Got to go!">Got to go!</button>
+          <button class="say" data-say="That’s funny!">That’s funny!</button>
+          <button class="say" data-say="That’s so not funny!">That’s so not funny!</button>
+        </div>
+      </div>
+      <h3>Find the phrases in the conversation. Who says them: Lily or Evan?</h3>
+      <p class="ru-hint" lang="ru" data-auto>Найди эти фразы в разговоре. Кто их говорит: Лили или Эван?</p>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">1.</span> Are you alright? <span class="word-choice" id="p3-1" data-answer="Evan"><button class="word-choice-btn" onclick="selectWord(this)">Lily</button><button class="word-choice-btn" onclick="selectWord(this)">Evan</button></span></p>
+        <p class="gap-line"><span class="num">2.</span> Cool! <span class="word-choice" id="p3-2" data-answer="Evan"><button class="word-choice-btn" onclick="selectWord(this)">Lily</button><button class="word-choice-btn" onclick="selectWord(this)">Evan</button></span></p>
+        <p class="gap-line"><span class="num">3.</span> That’s funny! <span class="word-choice" id="p3-3" data-answer="Evan"><button class="word-choice-btn" onclick="selectWord(this)">Lily</button><button class="word-choice-btn" onclick="selectWord(this)">Evan</button></span></p>
+        <p class="gap-line"><span class="num">4.</span> That’s so not funny! <span class="word-choice" id="p3-4" data-answer="Lily"><button class="word-choice-btn" onclick="selectWord(this)">Lily</button><button class="word-choice-btn" onclick="selectWord(this)">Evan</button></span></p>
+        <p class="gap-line"><span class="num">5.</span> Got to go! <span class="word-choice" id="p3-5" data-answer="Evan"><button class="word-choice-btn" onclick="selectWord(this)">Lily</button><button class="word-choice-btn" onclick="selectWord(this)">Evan</button></span></p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-p3')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-p3')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 32 · Ex 3 · Video 1.4</div>In the book students underline the phrases in the conversation; here he finds them and says who says them. Key: 1–3 and 5 Evan · 4 Lily. Play Video 1.4 and have him repeat the phrases with the same intonation.</div>
+    </div>
+
+    <div class="card" id="ex-match-p3">
+      <h3>What do you say? Match the situations with the phrases.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Что ты скажешь? Соедини ситуации с фразами.</p>
+      <div class="match-grid">
+        <div class="match-col" data-side="left">
+          <div class="match-item" data-pair="1" onclick="selectMatch(this,'ex-match-p3')">“Look! I’ve got a new phone!” 📱</div>
+          <div class="match-item" data-pair="2" onclick="selectMatch(this,'ex-match-p3')">Your friend falls over. “Ouch!” 🤕</div>
+          <div class="match-item" data-pair="3" onclick="selectMatch(this,'ex-match-p3')">Your friend puts your phone in the fridge. 🧊</div>
+          <div class="match-item" data-pair="4" onclick="selectMatch(this,'ex-match-p3')">“There’s a deer in the middle of the city!” 🦌</div>
+          <div class="match-item" data-pair="5" onclick="selectMatch(this,'ex-match-p3')">You’re late for your bus. 🚌</div>
+        </div>
+        <div class="match-col" data-side="right">
+          <div class="match-item" data-pair="4" onclick="selectMatch(this,'ex-match-p3')">That’s funny!</div>
+          <div class="match-item" data-pair="5" onclick="selectMatch(this,'ex-match-p3')">Got to go!</div>
+          <div class="match-item" data-pair="1" onclick="selectMatch(this,'ex-match-p3')">Cool!</div>
+          <div class="match-item" data-pair="3" onclick="selectMatch(this,'ex-match-p3')">That’s so not funny!</div>
+          <div class="match-item" data-pair="2" onclick="selectMatch(this,'ex-match-p3')">Are you alright?</div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn-ghost" onclick="resetMatchEx('ex-match-p3')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 Made for the site (from Video 1.4)</div>The situations come from the end of Video 1.4 (“I’ll say something and you respond”). Then make up two more situations for each other, as the video suggests.</div>
+    </div>
+  </section>
+
+  <section class="step" id="p4">
+    <div class="step-head">
+      <div class="step-num">4</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 16 · Exercise 4</div>
+        <h2>Practise the conversation</h2>
+      </div>
+    </div>
+    <div class="card">
+      <div class="exercise-label">Exercise 4</div>
+      <h3>Practise the conversation with your teacher. First read it with the audio. Then you are Lily, your teacher is Evan. Then swap!</h3>
+      <p class="ru-hint" lang="ru" data-auto>Разыграй разговор с учителем. Сначала читай вместе с записью. Потом ты — Лили, учитель — Эван. Потом поменяйтесь!</p>
+      <div class="audio-wrap"><audio controls preload="metadata"><source src="audio/lesson-23-1-11.m4a" type="audio/mp4">Your browser does not support audio.</audio></div>
+      <div class="tip"><span class="tip-title">Tip</span>Go back to step 2 to see the conversation. Look up from the text when you can!</div>
+      <p class="ru-hint" lang="ru">Текст разговора — в шаге 2. Старайся поднимать глаза от текста.</p>
+      <h3>Record yourself as Lily or Evan and listen.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Запиши себя в роли Лили или Эвана и послушай.</p>
+      <div class="rec"></div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 32 · Ex 4 ★</div>★ Play 1.11 again: he reads aloud along with the audio before practising it with you. Then roles, then swap.</div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<!-- ══════════ Your phone call — Student’s Book p. 16, Ex 5–7 ══════════ -->
+<div class="lesson-part" id="part-call">
+<nav class="chips">
+  <div class="wrap">
+    <a href="#c1">1 · Plan</a>
+    <a href="#c2">2 · Speak</a>
+    <a href="#c3">3 · Check</a>
+    <a href="#c4" data-extra="x-l23-frames">+ · Speaking frames</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section class="step" id="c1">
+    <div class="step-head">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 16 · Plan · Exercise 5</div>
+        <h2>Plan your questions</h2>
+      </div>
+    </div>
+    <div class="card">
+      <div class="exercise-label">Exercise 5 · Plan</div>
+      <h3>Write questions to ask your friend on the phone. Use the ideas below.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Напиши вопросы, которые ты задашь другу по телефону. Используй идеи ниже.</p>
+      <div class="tip"><span class="tip-title">Ideas</span>
+        <div class="q-ideas">
+          <span class="key">How’s school?</span> <span class="key">What’s your favourite subject?</span> <span class="key">Have you got any new friends?</span> <span class="key">What’s his / her name?</span> <span class="key">Has he / she got …?</span> <span class="key">How are your mum and dad?</span> <span class="key">Have you got a new pet?</span> <span class="key">How many cousins have you got?</span>
+        </div>
+      </div>
+      <table class="notes-tab">
+        <tr><td>🏫 School?</td><td><textarea class="free-write" id="fw-c1-1" rows="2" placeholder="How’s school? …"></textarea></td></tr>
+        <tr><td>🧑‍🤝‍🧑 New friends?</td><td><textarea class="free-write" id="fw-c1-2" rows="2" placeholder="Have you got any new friends? …"></textarea></td></tr>
+        <tr><td>👨‍👩‍👧 Family?</td><td><textarea class="free-write" id="fw-c1-3" rows="2" placeholder="Has your sister got …? …"></textarea></td></tr>
+      </table>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 32 · Ex 5</div>Elicit examples of questions different from the ones in the conversation (the Ideas box is a starter — let him add his own first).</div>
+    </div>
+  </section>
+
+  <section class="step" id="c2">
+    <div class="step-head">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 16 · Speak · Exercise 6</div>
+        <h2>Your phone call</h2>
+      </div>
+    </div>
+    <div class="card">
+      <div class="exercise-label">Exercise 6 · Speak</div>
+      <h3>Practise the phone conversation with your teacher. Remember to use:</h3>
+      <p class="ru-hint" lang="ru" data-auto>Разыграй телефонный разговор с учителем. Не забудь использовать:</p>
+      <div class="reflect-list">
+        <label class="reflect-item"><input type="checkbox" id="rc2-1"><span class="check-box"></span><span class="reflect-text"><i>have got</i> (Have you got …? Has he got …?)</span></label>
+        <label class="reflect-item"><input type="checkbox" id="rc2-2"><span class="check-box"></span><span class="reflect-text">words from this unit (family, hair, eyes …)</span></label>
+        <label class="reflect-item"><input type="checkbox" id="rc2-3"><span class="check-box"></span><span class="reflect-text"><i>Useful language</i>: Hey! · How are things? · See you later.</span></label>
+        <label class="reflect-item"><input type="checkbox" id="rc2-4"><span class="check-box"></span><span class="reflect-text"><i>Everyday English</i>: Cool! · That’s funny! · Got to go!</span></label>
+      </div>
+      <p class="ru-hint" lang="ru">Отмечай галочкой то, что уже использовал.</p>
+      <h3 style="margin-top:14px">Record your phone call and listen. Do it again if you want!</h3>
+      <p class="ru-hint" lang="ru" data-auto>Запиши свой телефонный разговор и послушай. Если хочешь — запиши ещё раз!</p>
+      <div class="rec"></div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 32 · Ex 6</div>Do it as a real call if possible (sit back to back, or he really phones you / uses a video call). TB: if appropriate, record the conversation and listen, giving time to repeat the task — this helps self-correction. Invent some “news” of your own so he has to react (<i>Cool! That’s funny!</i>).</div>
+    </div>
+  </section>
+
+  <section class="step" id="c3">
+    <div class="step-head">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-meta">Student’s Book p. 16 · Check · Exercise 7</div>
+        <h2>Listen and take notes</h2>
+      </div>
+    </div>
+    <div class="card">
+      <div class="exercise-label">Exercise 7 · Check</div>
+      <h3>Listen to your recording (or to your teacher’s answers) and complete the notes.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Послушай свою запись (или ответы учителя) и заполни заметки.</p>
+      <table class="notes-tab">
+        <tr><td>🏫 School:</td><td><textarea class="free-write" id="fw-c3-1" rows="2" placeholder="School is …"></textarea></td></tr>
+        <tr><td>🧑‍🤝‍🧑 New friends:</td><td><textarea class="free-write" id="fw-c3-2" rows="2" placeholder="He / She has got …"></textarea></td></tr>
+        <tr><td>👨‍👩‍👧 Family:</td><td><textarea class="free-write" id="fw-c3-3" rows="2" placeholder="…"></textarea></td></tr>
+      </table>
+      <h3>Did you hear any mistakes? Write one and correct it.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Ты услышал ошибки? Напиши одну и исправь её.</p>
+      <textarea class="free-write" id="fw-c3-4" rows="2" placeholder="✗ … → ✓ …"></textarea>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 32 · Ex 7</div>In class groups of four: one pair performs, one student takes notes on content and the other corrects grammar. One-to-one: he listens to his recording and does both jobs — notes and one mistake to correct (likely: <i>Yes, I have got</i>, missing <i>has</i>, <i>eyes blue</i>).</div>
+    </div>
+  </section>
+
+  <section class="step" id="c4" data-extra="x-l23-frames">
+    <div class="step-head">
+      <div class="step-num plus">+</div>
+      <div>
+        <div class="step-meta">Teacher’s Book p. 32 · Speaking frames <span class="extra-badge">extra</span></div>
+        <h2>Phone call frame</h2>
+      </div>
+    </div>
+    <div class="card">
+      <h3>Use this frame for your phone call. Change the words in <b>[brackets]</b>.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Используй этот шаблон для разговора. Замени слова в [скобках].</p>
+      <div class="dialogue">
+        <span class="dl-name">You</span>
+        <p class="dl-text">Hey, [name].</p>
+        <span class="dl-name two">Friend</span>
+        <p class="dl-text">Hi, [name]. Are you alright? How are things?</p>
+        <span class="dl-name">You</span>
+        <p class="dl-text">OK, thanks. You?</p>
+        <span class="dl-name two">Friend</span>
+        <p class="dl-text">Fine, thanks. So, how’s [school]?</p>
+        <span class="dl-name">You</span>
+        <p class="dl-text">It’s [good]. I’ve got a new [friend]. [His] name’s [Max].</p>
+        <span class="dl-name two">Friend</span>
+        <p class="dl-text">Cool! Has [he] got [curly hair]?</p>
+        <span class="dl-name">You</span>
+        <p class="dl-text">Yes, [he] has. / No, [he] hasn’t. [He]’s got [short straight hair].</p>
+        <span class="dl-name two">Friend</span>
+        <p class="dl-text">That’s funny! … Got to go! Bye!</p>
+        <span class="dl-name">You</span>
+        <p class="dl-text">OK. See you later.</p>
+      </div>
+      <textarea class="free-write" id="fw-c4" rows="6" placeholder="Write your own version here …"></textarea>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 32 · Speaking frames</div>Open it if he needs support for Ex 5–6: he fills the brackets, then performs it with you before trying without the frame.</div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<!-- ══════════ Homework (TB p. 32: write a short conversation using the Useful language phrases + site practice) ══════════ -->
+<div class="lesson-part" id="part-homework">
+<nav class="chips">
+  <div class="wrap">
+    <a href="#hw1">1 · The best reply</a>
+    <a href="#hw2">2 · Mia and Leo</a>
+    <a href="#hw3">3 · Your conversation</a>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section class="step" id="hw1">
+    <div class="step-head">
+      <div class="step-num">1</div>
+      <div>
+        <div class="step-meta">Homework · Useful language + Everyday English</div>
+        <h2>Choose the best reply</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-hw1">
+      <div class="exercise-label hw">Exercise 1</div>
+      <h3>Choose the best reply.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Выбери лучший ответ.</p>
+      <div class="sent-list">
+        <p class="gap-line"><span class="num">1.</span> Hey, Tom! — <span class="word-choice" id="hw1-1" data-answer="Hi, Anna."><button class="word-choice-btn" onclick="selectWord(this)">Bye!</button><button class="word-choice-btn" onclick="selectWord(this)">Hi, Anna.</button></span></p>
+        <p class="gap-line"><span class="num">2.</span> How are things? — <span class="word-choice" id="hw1-2" data-answer="Fine, thanks. You?"><button class="word-choice-btn" onclick="selectWord(this)">Fine, thanks. You?</button><button class="word-choice-btn" onclick="selectWord(this)">See you later.</button></span></p>
+        <p class="gap-line"><span class="num">3.</span> I’ve got a new bike! — <span class="word-choice" id="hw1-3" data-answer="Cool!"><button class="word-choice-btn" onclick="selectWord(this)">Are you alright?</button><button class="word-choice-btn" onclick="selectWord(this)">Cool!</button></span></p>
+        <p class="gap-line"><span class="num">4.</span> Ouch! My hand! — <span class="word-choice" id="hw1-4" data-answer="Are you alright?"><button class="word-choice-btn" onclick="selectWord(this)">Are you alright?</button><button class="word-choice-btn" onclick="selectWord(this)">That’s funny!</button></span></p>
+        <p class="gap-line"><span class="num">5.</span> I’ve got your phone. It’s in the fridge! 😂 — <span class="word-choice" id="hw1-5" data-answer="That’s so not funny!"><button class="word-choice-btn" onclick="selectWord(this)">Cool!</button><button class="word-choice-btn" onclick="selectWord(this)">That’s so not funny!</button></span></p>
+        <p class="gap-line"><span class="num">6.</span> Got to go! Bye! — <span class="word-choice" id="hw1-6" data-answer="OK. See you later."><button class="word-choice-btn" onclick="selectWord(this)">How are things?</button><button class="word-choice-btn" onclick="selectWord(this)">OK. See you later.</button></span></p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkWords('ex-hw1')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetWords('ex-hw1')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 Key</div>1 Hi, Anna. · 2 Fine, thanks. You? · 3 Cool! · 4 Are you alright? · 5 That’s so not funny! · 6 OK. See you later.</div>
+    </div>
+  </section>
+
+  <section class="step" id="hw2">
+    <div class="step-head">
+      <div class="step-num">2</div>
+      <div>
+        <div class="step-meta">Homework · Phone conversation + have got</div>
+        <h2>Mia and Leo on the phone</h2>
+      </div>
+    </div>
+    <div class="card" id="ex-hw2">
+      <div class="exercise-label hw">Exercise 2</div>
+      <h3>Complete the conversation. Write one word in each gap.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Дополни разговор. Впиши одно слово в каждый пропуск.</p>
+      <div class="dialogue phone-chat">
+        <span class="dl-name">Mia</span>
+        <p class="dl-text">Hey, Leo.</p>
+        <span class="dl-name two">Leo</span>
+        <p class="dl-text">Hi, Mia. How are <span class="num">1</span> <input class="blank" id="hw2-1" data-answer="things" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:100px"> ?</p>
+        <span class="dl-name">Mia</span>
+        <p class="dl-text">Fine, thanks. <span class="num">2</span> <input class="blank" id="hw2-2" data-answer="You" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:90px"> ?</p>
+        <span class="dl-name two">Leo</span>
+        <p class="dl-text">OK. <span class="num">3</span> <input class="blank" id="hw2-3" data-answer="Have" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:90px"> you got any new friends?</p>
+        <span class="dl-name">Mia</span>
+        <p class="dl-text">Yes, I <span class="num">4</span> <input class="blank" id="hw2-4" data-answer="have" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:90px">. Her name’s Kate.</p>
+        <span class="dl-name two">Leo</span>
+        <p class="dl-text"><span class="num">5</span> <input class="blank" id="hw2-5" data-answer="Has" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:90px"> she got long hair?</p>
+        <span class="dl-name">Mia</span>
+        <p class="dl-text">No, she <span class="num">6</span> <input class="blank" id="hw2-6" data-answer="hasn’t" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:90px">. She’s got short curly hair.</p>
+        <span class="dl-name two">Leo</span>
+        <p class="dl-text">Cool! Oh, got to go! <span class="num">7</span> <input class="blank" id="hw2-7" data-answer="Bye" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:90px"> !</p>
+        <span class="dl-name">Mia</span>
+        <p class="dl-text">OK. See you <span class="num">8</span> <input class="blank" id="hw2-8" data-answer="later" placeholder="?" autocomplete="off" autocapitalize="off" spellcheck="false" style="width:90px"> .</p>
+      </div>
+      <div class="btn-row">
+        <button class="btn-primary" onclick="checkBlanks('ex-hw2')">Check ✓</button>
+        <button class="btn-ghost" onclick="resetBlanks('ex-hw2')">Try again</button>
+      </div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 Key</div>1 things · 2 You · 3 Have · 4 have · 5 Has · 6 hasn’t · 7 Bye · 8 later</div>
+    </div>
+  </section>
+
+  <section class="step" id="hw3">
+    <div class="step-head">
+      <div class="step-num">3</div>
+      <div>
+        <div class="step-meta">Teacher’s Book p. 32 · Homework</div>
+        <h2>Write your own phone conversation</h2>
+      </div>
+    </div>
+    <div class="card">
+      <div class="exercise-label hw">Exercise 3</div>
+      <h3>Write a short phone conversation between you and a friend. Use the <i>Useful language</i> phrases. You will act it out with your teacher next lesson!</h3>
+      <p class="ru-hint" lang="ru" data-auto>Напиши короткий телефонный разговор между тобой и другом. Используй фразы из Useful language. На следующем уроке разыграешь его с учителем!</p>
+      <div class="lang-box">
+        <span class="lb-title">Useful language</span>
+        <div class="say-row">
+          <button class="say" data-say="Hey!" data-file="hey">Hey!</button>
+          <button class="say" data-say="Hi!" data-file="hi">Hi!</button>
+          <button class="say" data-say="How are things?">How are things?</button>
+          <button class="say" data-say="Fine, thanks. You?">Fine, thanks. You?</button>
+          <button class="say" data-say="Bye!" data-file="bye">Bye!</button>
+          <button class="say" data-say="See you later.">See you later.</button>
+        </div>
+      </div>
+      <textarea class="free-write" id="fw-hw3" rows="10" placeholder="Me: Hey, …&#10;Friend: Hi, … How are things?&#10;Me: …&#10;Friend: …&#10;…&#10;Me: Got to go! Bye!&#10;Friend: OK. See you later."></textarea>
+      <h3>Read your conversation aloud. Record it and listen.</h3>
+      <p class="ru-hint" lang="ru" data-auto>Прочитай свой разговор вслух. Запиши и послушай.</p>
+      <div class="rec"></div>
+      <div class="teacher-only"><div class="to-label">👩‍🏫 TB p. 32 · Homework</div>Students write a short conversation using the Useful language phrases. Lesson 1.7 starts with acting it out (TB p. 33 Warmer).</div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<script>
+  /* typed answers: accept both ’ and ', and with or without a final ? or . (runs before the checks read data-answer) */
+  document.querySelectorAll('.blank[data-answer]').forEach(b => {
+    const a = b.dataset.answer.split('|');
+    const all = new Set(a.flatMap(x => {
+      const v = [x, x.replace(/’/g, "'")];
+      return v.flatMap(y => [y, y.replace(/[?.!]\s*$/, '').trim()]);
+    }));
+    b.dataset.answer = [...all].join('|');
+  });
+</script>
+<script src="../assets/sync.js"></script>
+<script src="../assets/lessons.js"></script>
+<script src="../assets/matching.js"></script>
+<script src="../assets/name.js"></script>
+<script src="../assets/dictionary.js"></script>
+</body>
+</html>
