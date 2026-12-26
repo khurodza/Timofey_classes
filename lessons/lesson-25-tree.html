@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Year special – Wake up the Old Tree!</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/newyear.css">
+</head>
+<body>
+<!-- New Year special lesson. The page is built by assets/newyear.js from the story below.
+     Add ?teacher to the address to see the notes and open every scene. -->
+<script src="../assets/sync.js"></script>
+<script src="../assets/lessons.js"></script>
+<script src="../assets/newyear-art.js"></script>
+<script src="../assets/newyear.js"></script>
+<script>
+const P = NYArt.pic;
+NY.start({
+  plot: 'tree', side: 'tree', litBy: 't81',
+  title: 'Wake up the Old Tree!',
+  sub: 'A storm has got all the decorations. Win them back, decorate the tree your way and wake it up before midnight.',
+  ru: 'Метель унесла все украшения. Верни их, укрась ёлку по-своему и разбуди её до полуночи.',
+  cast: { tree: { name: 'Old Tree', art: NYArt.tree({ face: true }) }, deer: { name: 'Rudy', art: P('reindeer') } },
+  teacher: `Story: a storm takes the decorations, and the Old Tree falls asleep. Every game gives 3 decorations, and he puts them on the tree in any colours he likes. The clock moves to midnight, the tree opens its eyes after scene 3, and the lights go on after the countdown.
+    <ul><li><b>Language:</b> decorations, New Year food and winter words · colours · on the left / right, at the top / bottom · have got · wishes.</li>
+    <li><b>Timing:</b> 1 The storm 8 · 2 The big mess 6 · 3 Frozen words 7 · 4 The race 8 · 5 The plan 8 · 6 Wishes 9 · 7 My tree 7 · 8 Midnight 7.</li>
+    <li><b>While he decorates:</b> “What’s that? What colour is it? Where is it?” That is the main speaking practice of the lesson.</li></ul>`,
+  scenes: [
+    { id: 't1', icon: '🌨️', short: 'The storm', min: 8, deco: 3, meta: 'Scene 1 · One hour to midnight', title: 'The night of the storm',
+      blocks: [
+        { b: 'story', h: 'Listen to the story. What’s the problem?', ru: 'Послушай историю. Что случилось?', lines: [
+          { t: 'It’s the 31st of December. It’s eleven o’clock at night. The town has got a beautiful Christmas tree. The Old Tree is two hundred years old!', ru: '31 декабря, одиннадцать часов вечера. В городе есть красивая ёлка. Старой Ёлке двести лет!' },
+          { t: 'Oh no! A big storm! Where are the baubles? Where are the lights? The tree hasn’t got decorations now.', ru: 'О нет! Сильная метель! Где шары? Где огоньки? На ёлке больше нет украшений.' },
+          { who: 'tree', t: 'I’m cold. I’m sad. I haven’t got my decorations. Good night.', ru: 'Мне холодно. Мне грустно. У меня нет украшений. Спокойной ночи.' },
+          { who: 'deer', t: 'Wake up, Old Tree! It’s New Year’s Eve! Can you help us, please? We’ve got one hour!', ru: 'Проснись, Старая Ёлка! Сегодня канун Нового года! Ты можешь нам помочь? У нас один час!' }] },
+        { b: 'words', h: 'Look for these things in the snow. Tap, listen and repeat.', ru: 'Найди эти вещи в снегу. Нажимай, слушай и повторяй.', items: ['star', 'bauble', 'lights', 'bell', 'candle', 'stocking', 'gingerbread', 'present', 'snowflake', 'tangerine', 'fireworks', 'midnight'] },
+        { b: 'lines', h: 'What do you remember? Choose.', ru: 'Что ты помнишь? Выбери ответ.', items: ['It’s {eleven*|twelve} o’clock.', 'The tree is {20|200*} years old.', 'The tree {has|hasn’t*} got decorations.', 'The Old Tree is {happy|sad*}.'] }],
+      teacher: 'Start with “Have you got a tree at home? Is it big?” Then show him how the tree on the right works: choose a decoration, choose a colour, tap the tree.' },
+    { id: 't2', icon: '🧺', short: 'The big mess', min: 6, deco: 3, meta: 'Scene 2 · Everything is in the snow', title: 'Tidy up the snow',
+      blocks: [
+        { b: 'sorter', h: 'What is it? Say the word and put it in the right place.', ru: 'Что это? Назови слово и положи предмет на своё место.', cats: [{ k: 'd', icon: '🎄', en: 'On the tree', ru: 'на ёлку' }, { k: 'f', icon: '🍽️', en: 'Food and drink', ru: 'еда и напитки' }, { k: 'o', icon: '❄️', en: 'Outside', ru: 'на улицу' }],
+          items: [['bauble', 'd'], ['star', 'd'], ['lights', 'd'], ['bell', 'd'], ['tangerine', 'f'], ['gingerbread', 'f'], ['chocolate', 'f'], ['cake', 'f'], ['snowman', 'o'], ['skates', 'o'], ['sleigh', 'o'], ['snowflake', 'o']] },
+        { b: 'lines', h: 'Choose the odd one out.', ru: 'Выбери лишнее слово.', items: ['{star|bauble|cake*|bell}', '{tangerine|snowman*|gingerbread man|hot chocolate}', '{sleigh|ice skates|snowman|candle*}'] }],
+      teacher: 'Ask him to explain the odd one out: “Cake is food.” Follow-up: “What New Year food have you got at home?”' },
+    { id: 't3', icon: '🧊', short: 'Frozen words', min: 7, deco: 3, meta: 'Scene 3 · Ice, ice, ice', title: 'Melt the frozen words',
+      blocks: [{ b: 'frozen', h: 'The words are ice! Tap the letters in the right order.', ru: 'Слова замёрзли! Нажимай на буквы в правильном порядке.', words: ['star', 'candle', 'bauble', 'stocking', 'snowflake', 'tangerine'] },
+        { b: 'snowballs', h: 'Now a snowball fight with the storm! Listen and hit the right snowball.', ru: 'А теперь бой снежками с метелью! Слушай и попадай в нужный снежок.', need: 8, words: ['star', 'candle', 'bauble', 'stocking', 'snowflake', 'tangerine', 'bell', 'lights', 'gingerbread', 'fireworks'] }],
+      teacher: 'Ask him to spell one word aloud after the game. The tree opens its eyes after this scene, so look at it together: “Look! The tree is awake!”' },
+    { id: 't4', icon: '🦌', short: 'The race', min: 8, deco: 3, meta: 'Scene 4 · Rudy against the storm', title: 'New Year around the world',
+      blocks: [{ b: 'race', h: 'True or false? Right answers help Rudy. Mistakes help the storm!', ru: 'Верно или неверно? Правильные ответы помогают Руди, ошибки — метели! <br>good luck — удача, grapes — виноград, clothes — одежда, plates — тарелки', items: [
+          { t: 'In Spain, twelve grapes at midnight are for good luck.', a: true, after: 'One grape for every bell at midnight!' }, { t: 'New Year in Australia is in winter.', a: false, after: 'It’s summer there. Hello, beach!' },
+          { t: 'In Brazil, white clothes are for good luck on New Year’s Eve.', a: true, after: 'White is for peace (мир).' }, { t: 'Father Frost’s home is in Veliky Ustyug.', a: true, after: 'It’s a town in the north of Russia.' },
+          { t: 'The first Christmas trees are from Brazil.', a: false, after: 'The tradition is from Germany.' }, { t: 'New Year is first in the UK and then in Japan.', a: false, after: 'Japan is first, nine hours before the UK!' },
+          { t: 'In Denmark, broken plates at your door are for good luck.', a: true, after: 'Many plates = many friends!' }, { t: 'A snowflake has got six sides.', a: true, after: 'Always six!' }] }],
+      teacher: 'He reads each sentence aloud and says “I think it’s true / false” (Lesson 1.5 phrase) before he taps. React together: Really? Wow! No way!' },
+    { id: 't5', icon: '📜', short: 'The plan', min: 8, deco: 3, meta: 'Scene 5 · A very old picture', title: 'Read the tree’s old plan',
+      blocks: [{ b: 'plan', h: 'Listen. Choose the decoration, then tap its place on the tree.', ru: 'Слушай. Выбери украшение, потом нажми на его место на ёлке.',
+        slots: { top: [50, 12], middle: [50, 51], left: [33, 50], right: [67, 50], bleft: [24, 74], bright: [76, 74], under: [50, 94] },
+        tray: [['star', 'gold'], ['star', 'blue'], ['bauble', 'red'], ['bauble', 'purple'], ['bauble', 'green'], ['bell', 'blue'], ['bell', 'gold'], ['stocking', 'green'], ['stocking', 'red'], ['ginger', 'red']],
+        steps: [{ t: 'Put the gold star at the top of the tree.', type: 'star', c: 'gold', slot: 'top' }, { t: 'Put the red bauble in the middle.', type: 'bauble', c: 'red', slot: 'middle' }, { t: 'The blue bell is on the left of the red bauble.', type: 'bell', c: 'blue', slot: 'left' }, { t: 'The green stocking is on the right of the red bauble.', type: 'stocking', c: 'green', slot: 'right' },
+          { t: 'Put the purple bauble at the bottom, on the left.', type: 'bauble', c: 'purple', slot: 'bleft' }, { t: 'Put the red stocking at the bottom, on the right.', type: 'stocking', c: 'red', slot: 'bright' }, { t: 'The gingerbread man is under the tree.', type: 'ginger', c: 'red', slot: 'under' }] }],
+      teacher: 'Afterwards swap roles: he gives you three instructions for the tree on the right (“Put a blue star at the top!”) and you, or he, follow them.' },
+    { id: 't6', icon: '💬', short: 'Wishes', min: 9, deco: 3, meta: 'Scene 6 · Warm words', title: 'Give the tree warm words',
+      blocks: [
+        { b: 'order', h: 'Kind words are warm! Put them in order.', ru: 'Добрые слова согревают! Поставь слова по порядку.', items: [{ s: 'Happy New Year to your family !' }, { s: 'I wish you a happy New Year .' }, { s: 'This present is for you .', who: 'deer', reply: 'Thank you very much!' }, { s: 'Have a great holiday !', who: 'tree', reply: 'You too!' }] },
+        { b: 'talk', h: 'Open the cards and talk with your teacher.', ru: 'Открывай карточки и разговаривай с учителем.', need: 6, cards: [
+          { q: 'Have you got a Christmas tree at home?', ru: 'У тебя дома есть ёлка?', s: 'Yes, I have. It’s … / No, I haven’t.' }, { q: 'What colour are your baubles?', ru: 'Какого цвета у вас шары?', s: 'They’re …' }, { q: 'What’s at the top of your tree?', ru: 'Что на верхушке вашей ёлки?', s: 'It’s a …' }, { q: 'What’s your favourite New Year food?', ru: 'Какая твоя любимая новогодняя еда?', s: 'My favourite food is …' },
+          { q: 'Where are you at midnight?', ru: 'Где ты в полночь?', s: 'I’m at … with my …' }, { q: 'Have you got presents for your family?', ru: 'У тебя есть подарки для семьи?', s: 'I’ve got a … for my …' }, { q: 'What’s your favourite New Year film?', ru: 'Какой твой любимый новогодний фильм?', s: 'My favourite film is …' }, { q: 'What’s your wish for 2027?', ru: 'Какое у тебя желание на 2027 год?', s: 'A new … / Good …' }] }],
+      teacher: 'Answer the cards yourself too, then let him ask you two of them.' },
+    { id: 't7', icon: '✏️', short: 'My tree', min: 7, deco: 3, meta: 'Scene 7 · Ten minutes to midnight', title: 'Describe your tree',
+      blocks: [
+        { b: 'lines', h: 'Type the words.', ru: 'Впиши слова.', items: [{ pic: 'star', t: 'The tree has got a gold [[star]] at the top.' }, { pic: 'bauble', t: 'It’s got a red [[bauble]] in the middle.' }, { pic: 'bell', t: 'The [[bell]] is on the left.' }, { pic: 'lights', t: 'It’s got a hundred [[lights]].' }, { pic: 'present', t: 'My [[present]] is under the tree.' }] },
+        { b: 'write', h: 'Look at your own tree. Write about it: 4 sentences or more.', ru: 'Посмотри на свою ёлку. Напиши о ней 4 предложения или больше.', starters: ['My tree has got …', 'It’s got a … star.', 'At the top, …', 'On the left, …', 'On the right, …', 'It hasn’t got …'], ph: 'My tree has got …', min: 14, rows: 6 }],
+      teacher: 'Before writing he describes the tree aloud. Check: has got, a / an, colour before the noun (a red bauble).' },
+    { id: 't8', icon: '🕛', short: 'Midnight', min: 7, meta: 'Scene 8 · Midnight', title: 'Turn on the lights!',
+      blocks: [
+        { b: 'countdown', h: 'Count down from ten. Tap the words and say them aloud!', ru: 'Считай от десяти до одного. Нажимай на слова и говори их вслух!' },
+        { b: 'story', h: 'Listen to the Old Tree.', ru: 'Послушай Старую Ёлку.', lines: [{ who: 'tree', t: 'Good morning! Wow! I’ve got lights! I’ve got new decorations! Thank you, my friend.', ru: 'Доброе утро! Ух ты! У меня есть огоньки! У меня новые украшения! Спасибо, мой друг.' }, { who: 'tree', t: 'This year I’m the most beautiful tree in the world. Happy New Year!', ru: 'В этом году я самая красивая ёлка в мире. С Новым годом!' }] },
+        { b: 'write', h: 'Write a New Year card to your family.', ru: 'Напиши новогоднюю открытку своей семье.', starters: ['Dear Mum and Dad,', 'Happy New Year!', 'I wish you …', 'You’re the best …', 'Love, …'], ph: 'Dear …', min: 8, rows: 5 },
+        { b: 'diploma', art: P('tree'), title: 'Master of the New Year Tree', text: 'The storm is gone, the lights are on, and the Old Tree is happy.' }],
+      teacher: 'Look at the tree while he counts: the lights go on at “one”. The card can be finished as homework or copied onto a real card.' }
+  ]
+});
+</script>
+<script src="../assets/name.js"></script>
+<script src="../assets/dictionary.js"></script>
+</body>
+</html>

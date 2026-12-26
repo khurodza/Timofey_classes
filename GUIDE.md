@@ -634,6 +634,23 @@ reports which page and tab is open.
   show as a sticky note on the student's dashboard and on their lessons in
   the schedule. Code: `assets/notes.js`.
 
+## New Year special lessons (December 2026)
+
+Three 60-minute story lessons on one engine; the teacher picks one:
+`lessons/lesson-25-mystery.html` (Who’s got the star?), `lesson-25-tree.html` (Wake up the Old Tree!),
+`lesson-25-gifts.html` (Father Frost’s lost presents). The teacher chose the **mystery** one for 26 December 2026 (home-page card 🎄); the other two are **not linked** anywhere on the site.
+The comparison page `new-year-choose.html` is next to the `website` folder (not published).
+
+- Each page is only its story: `NY.start({ … scenes: [ { blocks: [ … ] } ] })`. Texts, words and answers are edited there.
+- In sentences: `{has*|have}` = buttons (`*` = right), `[[star]]` = typed answer. Every instruction has `h` (English) and `ru`.
+- Engine `assets/newyear.js` (block types `B.story`, `B.words`, `B.lines`, `B.snowballs` …, side panels, snow, fireworks),
+  look `assets/newyear.css`, drawings and the word list `assets/newyear-art.js`, pictures `images/newyear/` (Fluent Emoji, MIT).
+- `bonus: [ … ]` = extra tasks at the end of the path. Each is a normal site extra (`x-ny-<plot>-N`): only the teacher sees it until
+  “Open for the student” is pressed in the live view.
+- `?teacher` at the end of the address shows the notes and opens every scene. Scenes are `.lesson-part`s, so Live view and Follow work.
+- Mayor Owl’s lines are in the Kokoro voice af_heart (more natural), everything else in af_bella.
+- Sound: texts of up to 34 letters use the normal clip name; longer ones `ny-…` (`NY.fileOf('text')` in the console tells the name).
+
 ## Flashcards and the unit word lists
 
 - **`decks.js`** (site root) holds every deck: Own it! 1 Starter + Units 1–9 (target vocabulary of both

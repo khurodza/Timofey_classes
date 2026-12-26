@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Year special – Who’s got the star?</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/newyear.css">
+</head>
+<body>
+<!-- New Year special lesson. The page is built by assets/newyear.js from the story below.
+     Add ?teacher to the address to see the notes and open every scene. -->
+<script src="../assets/sync.js"></script>
+<script src="../assets/lessons.js"></script>
+<script src="../assets/newyear-art.js"></script>
+<script src="../assets/newyear.js"></script>
+<script>
+const F = NYArt.face, P = NYArt.pic;
+NY.start({
+  plot: 'mystery', side: 'board',
+  title: 'Who’s got the star?',
+  sub: 'A New Year mystery. Eight suspects, six clues, one missing star. Find it before the party!',
+  ru: 'Новогодний детектив: восемь подозреваемых, шесть улик и одна пропавшая звезда. Найди её до праздника!',
+  suspects: ['eddie', 'bruno', 'rudy', 'gus', 'holly', 'freya', 'sam', 'pip'],
+  cast: {
+    owl: { name: 'Mayor Owl', art: P('owl') },
+    eddie: { name: 'Eddie', art: F({ kind: 'elf', hat: 'green', type: 'cone' }) },
+    bruno: { name: 'Bruno', art: F({ kind: 'bear' }) },
+    rudy: { name: 'Rudy', art: F({ kind: 'reindeer', scarf: 'green', glasses: 1 }) },
+    gus: { name: 'Gus', art: F({ kind: 'gnome', hat: 'red', type: 'cone', scarf: 'blue', beard: 1 }) },
+    holly: { name: 'Holly', art: F({ kind: 'hare', scarf: 'blue' }) },
+    freya: { name: 'Freya', art: F({ kind: 'fox', hat: 'blue', scarf: 'blue' }) },
+    sam: { name: 'Sam', art: F({ kind: 'snowman', hat: 'black', scarf: 'red' }) },
+    pip: { name: 'Pip', art: F({ kind: 'penguin', hat: 'blue', scarf: 'red' }) }
+  },
+  teacher: `Story: the star from the town tree is gone. Every scene gives one clue; after each clue he crosses out suspects on the board (one or two each time), so only Pip is left after clue 6.
+    <ul><li><b>Language:</b> New Year words · have got / has got (all forms) · describing people · ’s · in / on / under / next to.</li>
+    <li><b>Timing:</b> 1 The case 8 · 2 The square 6 · 3 The suspects 8 · 4 Snowballs 5 · 5 Secret note 6 · 6 Questions 8 · 7 Ice house 8 · 8 The truth 11.</li>
+    <li><b>Finished early?</b> Open the <b>Bonus</b> part at the end of the path: six extra tasks, 3 to 6 minutes each. He sees a task only after you press “Open for the student” on it.</li>
+    <li><b>Short of time?</b> Skip scene 4 or the writing in scene 8 (give it as homework).</li></ul>`,
+  scenes: [
+    { id: 'm1', icon: '🕵️', short: 'The case', min: 8, meta: 'Scene 1 · 26 December, 6 o’clock', title: 'The star is gone!',
+      blocks: [
+        { b: 'story', h: 'Listen to Mayor Owl. What’s the problem?', ru: 'Послушай мэра Сову. Что случилось?', lines: [
+          { who: 'owl', t: 'Hello, Detective! Today is the 26th of December. Our New Year party is tonight, and we’ve got a big problem.', ru: 'Здравствуй, детектив! Сегодня 26 декабря. Сегодня вечером у нас новогодний праздник, и у нас большая проблема.' },
+          { who: 'owl', t: 'Look at our Christmas tree. It’s got lights, baubles and bells. But it hasn’t got a star!', ru: 'Посмотри на нашу ёлку. На ней есть огоньки, шары и колокольчики. Но нет звезды!' },
+          { who: 'owl', t: 'The star is very old. No star, no party!', ru: 'Звезда очень старая. Нет звезды — нет праздника!' },
+          { who: 'owl', t: 'We’ve got eight suspects. One of them is the thief. Please find our star before the party!', ru: 'У нас восемь подозреваемых. Один из них — вор. Пожалуйста, найди нашу звезду до праздника!' }] },
+        { b: 'words', h: 'Pack your detective bag. Tap every word, listen and repeat.', ru: 'Собери сумку детектива. Нажми на каждое слово, послушай и повтори.', items: ['tree', 'star', 'bauble', 'lights', 'bell', 'candle', 'present', 'snowman', 'sleigh', 'scarf', 'gloves', 'midnight'] },
+        { b: 'lines', h: 'What do you know about the case? Choose.', ru: 'Что ты знаешь об этом деле? Выбери ответ.', items: ['Today is the {26th*|31st} of December.', 'The town has {got*|have} a big problem.', 'The tree {has|hasn’t*} got a star.', 'We’ve got {six|eight*} suspects.'] }],
+      teacher: 'Before you start: “What day is it today? What’s the date? Have you got a tree at home?” After the words, cover the Russian and ask him to name the pictures. Pre-teach <b>thief</b> (вор) and <b>suspect</b> (подозреваемый).' },
+    { id: 'm2', icon: '🎄', short: 'The square', min: 6, meta: 'Scene 2 · The town square', title: 'Look around the square',
+      blocks: [
+        { b: 'search', h: 'Listen and find the things in the picture.', ru: 'Слушай и находи предметы на картинке.', bg: NYArt.square, spots: [
+          { w: 'snowman', x: 15, y: 77, s: 13, t: 'Find the snowman. He’s on the left.' }, { w: 'present', x: 50, y: 85, s: 9, t: 'Find the present. It’s under the tree.' },
+          { w: 'candle', x: 8.1, y: 53, s: 4.6, t: 'Find the candle. It’s in the window.' }, { w: 'bell', x: 89.7, y: 63, s: 4.6, t: 'Find the bell. It’s on the door.' },
+          { w: 'sleigh', x: 84, y: 84, s: 14, t: 'Find the sleigh. It’s on the right.' }, { w: 'scarf', x: 31, y: 89, s: 7, t: 'Find the scarf. It’s in the snow.' },
+          { w: 'gloves', x: 60, y: 88, s: 6.5, t: 'Find the gloves. They’re next to the present.' }, { w: 'owl', x: 31, y: 35, s: 6, t: 'Find the owl. It’s on the house.' }] },
+        { b: 'lines', h: 'Write your report. Choose the right words.', ru: 'Составь отчёт. Выбери правильные слова.', items: ['The star {is|isn’t*} on the tree.', 'The present is {under*|on} the tree.', 'The candle is {in*|under} the window.', 'The snowman is on the {left*|right}.', 'The gloves are {next to*|in} the present.'] }],
+      clue: { t: 'The thief has got a scarf.', fits: ['rudy', 'gus', 'holly', 'freya', 'sam', 'pip'] },
+      teacher: 'After the search ask him to describe the square from memory: “Where’s the bell?” <b>Clue 1:</b> cross out Eddie and Bruno (no scarf). Show him the board button <b>Check my board</b>.' },
+    { id: 'm3', icon: '👀', short: 'The suspects', min: 8, meta: 'Scene 3 · The police station', title: 'Meet the suspects',
+      blocks: [
+        { b: 'whois', h: 'Read the description aloud. Who is it? Tap the face.', ru: 'Прочитай описание вслух. Кто это? Нажми на лицо.', items: [
+          { t: 'He’s got a long white beard and a red hat.', a: 'gus' }, { t: 'She’s got long ears. She hasn’t got a hat.', a: 'holly' }, { t: 'He’s got a red nose and glasses.', a: 'rudy' }, { t: 'He’s got a carrot nose and a black hat.', a: 'sam' },
+          { t: 'He’s got a green hat. He hasn’t got a scarf.', a: 'eddie' }, { t: 'She’s got an orange face and a blue hat.', a: 'freya' }, { t: 'He’s got a blue hat and a red scarf.', a: 'pip' }, { t: 'He hasn’t got a hat, and he hasn’t got a scarf.', a: 'bruno' }] },
+        { b: 'talk', h: 'Guess who! Choose a suspect in secret. Your teacher asks, you answer. Then swap.', ru: 'Угадай, кто! Загадай подозреваемого. Учитель спрашивает, ты отвечаешь. Потом поменяйтесь.', need: 4, cards: [
+          { q: 'Has he or she got a hat?', ru: 'У него или у неё есть шляпа?', s: 'Yes, he has. / No, she hasn’t.' }, { q: 'Has he or she got a scarf?', ru: 'У него или у неё есть шарф?', s: 'Yes, she has. / No, he hasn’t.' },
+          { q: 'What colour is the hat?', ru: 'Какого цвета шляпа?', s: 'It’s …' }, { q: 'Has he or she got a beard?', ru: 'У него или у неё есть борода?', s: 'Yes, he has. / No, she hasn’t.' }] }],
+      clue: { t: 'The thief hasn’t got glasses.', fits: ['eddie', 'bruno', 'gus', 'holly', 'freya', 'sam', 'pip'] },
+      teacher: 'Play Guess who at least twice: first you ask, then he asks you. Insist on short answers without <i>got</i>: Yes, he has. <b>Clue 2:</b> cross out Rudy.' },
+    { id: 'm4', icon: '☃️', short: 'Snowballs', min: 5, meta: 'Scene 4 · Snowball Street', title: 'Win the snowball fight',
+      blocks: [
+        { b: 'lines', h: 'The children in this street have got a clue. But first they want a game!', ru: 'У детей на этой улице есть улика. Но сначала они хотят поиграть!', items: ['It’s cold! Put on your {gloves*|candle}.', 'Make a big white {snowball*|bauble}.'] },
+        { b: 'snowballs', h: 'Listen to the word and hit the right snowball. Win 10 points.', ru: 'Слушай слово и попадай в нужный снежок. Набери 10 очков.', need: 10, words: ['star', 'bauble', 'lights', 'bell', 'candle', 'present', 'snowman', 'sleigh', 'scarf', 'gloves', 'reindeer', 'stocking'] }],
+      clue: { t: 'The thief hasn’t got a beard.', fits: ['eddie', 'bruno', 'rudy', 'holly', 'freya', 'sam', 'pip'] },
+      teacher: 'If it’s easy, turn on <b>Hard mode</b> (no written word). <b>Clue 3:</b> cross out Gus.' },
+    { id: 'm5', icon: '✉️', short: 'Secret note', min: 6, meta: 'Scene 5 · A note in the snow', title: 'Read the secret note',
+      blocks: [
+        { b: 'cipher', h: 'This note is in code. One picture is one letter. Type the letters.', ru: 'Записка зашифрована. Одна картинка — одна буква. Впиши буквы.', show: 'EGO', msg: 'THE THIEF HAS GOT A HAT', say: 'The thief has got a hat.' },
+        { b: 'lines', h: 'What do we know now? Choose.', ru: 'Что мы теперь знаем? Выбери ответ.', items: ['The thief {has*|hasn’t} got a scarf.', 'The thief {has|hasn’t*} got glasses.', 'The thief {has|hasn’t*} got a beard.', 'The thief {has*|have} got a hat.'] }],
+      clue: { t: 'The thief has got a hat.', fits: ['eddie', 'gus', 'freya', 'sam', 'pip'] },
+      teacher: 'Hint if he is stuck: the first word is very short and very common (THE). One right letter fills every matching picture. <b>Clue 4:</b> cross out Holly. Freya, Sam and Pip are left.' },
+    { id: 'm6', icon: '❓', short: 'Questions', min: 8, meta: 'Scene 6 · The police station again', title: 'Ask your questions',
+      blocks: [
+        { b: 'order', h: 'Put the words in order and ask the question. Then listen to the answer.', ru: 'Составь вопрос из слов. Потом послушай ответ.', items: [
+          { s: 'Have you got the star ?', who: 'sam', reply: 'No, I haven’t. I’ve got a cold nose!' }, { s: 'Where is your hat ?', who: 'holly', reply: 'I haven’t got a hat. I’ve got long ears!' },
+          { s: 'Is this your scarf ?', who: 'freya', reply: 'No, it isn’t. My scarf is blue.' }, { s: 'Have you got a big family ?', who: 'pip', reply: 'Yes, I have. But we’ve got a very small house.' },
+          { s: 'What colour is your hat ?', who: 'gus', reply: 'It’s red. My beard is white.' }, { s: 'Are you the thief ?', who: 'eddie', reply: 'No, I’m not! I’m an elf!' }] },
+        { b: 'talk', h: 'Now you are the suspect! Answer your teacher’s questions.', ru: 'Теперь ты подозреваемый! Ответь на вопросы учителя.', need: 4, cards: [
+          { q: 'What’s your name? How old are you?', ru: 'Как тебя зовут? Сколько тебе лет?', s: 'I’m … I’m …' }, { q: 'Have you got a hat? What colour is it?', ru: 'У тебя есть шапка? Какого она цвета?', s: 'I’ve got a … hat.' },
+          { q: 'Where are you on New Year’s Eve?', ru: 'Где ты в канун Нового года?', s: 'I’m at … with …' }, { q: 'Have you got the star?', ru: 'Звезда у тебя?', s: 'No, I haven’t!' }] }],
+      clue: { t: 'The thief’s scarf is red.', fits: ['sam', 'pip'] },
+      teacher: 'Let him play the detective too: he asks you the same six questions and you answer as any suspect. <b>Clue 5:</b> cross out Freya. Sam and Pip are left. Pip’s answer (“a very small house”) is a hint about the reason.' },
+    { id: 'm7', icon: '🧊', short: 'Ice house', min: 8, meta: 'Scene 7 · Footprints in the snow', title: 'Open the ice house',
+      blocks: [
+        { b: 'lines', h: 'Look at the suspect board. Whose things are these?', ru: 'Посмотри на доску подозреваемых. Чьи это вещи?', items: [{ pic: 'hat', t: 'It’s black. It’s {Sam’s*|Eddie’s|Gus’s} hat.' }, { pic: 'glasses', t: 'They’re {Holly’s|Rudy’s*|Bruno’s} glasses.' }, { pic: 'scarf', t: 'It’s green. It’s {Rudy’s*|Freya’s|Sam’s} scarf.' }] },
+        { b: 'melt', h: 'The door has got a word lock. Guess the letters. Don’t melt the snowman!', ru: 'На двери замок из слов. Угадай буквы. Не растопи снеговика!', words: [
+          { w: 'candle', clue: 'It’s hot. It’s got a small fire.' }, { w: 'lights', clue: 'They’re on the Christmas tree. They’re red, blue and green.' }, { w: 'present', clue: 'It’s in a box. It’s for your friend or your mum.' }, { w: 'midnight', clue: 'It’s twelve o’clock at night.' }] }],
+      clue: { t: 'The thief’s hat is blue.', fits: ['freya', 'pip'] },
+      teacher: 'Read the clue sentence aloud with him before he guesses. <b>Clue 6:</b> cross out Sam. Only Pip is left!' },
+    { id: 'm8', icon: '⭐', short: 'The truth', min: 11, meta: 'Scene 8 · Five minutes to the party', title: 'Who’s got the star?',
+      blocks: [
+        { b: 'accuse', h: 'Look at your board. Who is the thief?', ru: 'Посмотри на доску. Кто вор?', a: 'pip', win: 'Yes! Pip has got the star!' },
+        { b: 'story', h: 'Listen to Pip.', ru: 'Послушай Пипа.', lines: [
+          { who: 'pip', t: 'I’m sorry, Detective. Yes, I’ve got the star. I’m not a bad penguin.', ru: 'Прости, детектив. Да, звезда у меня. Я не плохой пингвин.' },
+          { who: 'pip', t: 'I’ve got five little brothers. Our house is very small and dark. We haven’t got lights or a tree.', ru: 'У меня пять младших братьев. Наш дом очень маленький и тёмный. У нас нет ни огоньков, ни ёлки.' },
+          { who: 'pip', t: 'The star is beautiful. Now my brothers are happy. Here is your star.', ru: 'Звезда красивая. Теперь мои братья счастливы. Вот ваша звезда.' }] },
+        { b: 'lines', h: 'True or false?', ru: 'Верно или неверно?', items: ['Pip has got five brothers. {True*|False}', 'His house is big. {True|False*}', 'His family has got a tree. {True|False*}', 'Pip is sorry. {True*|False}'] },
+        { b: 'vote', h: 'You decide! What can the town give Pip’s family?', ru: 'Решай! Что город может подарить семье Пипа?', opts: [{ pic: 'tree', t: 'a Christmas tree', ru: 'ёлку' }, { pic: 'lights', t: 'a hundred lights', ru: 'сто огоньков' }, { pic: 'cake', t: 'a big party', ru: 'большой праздник' }] },
+        { b: 'write', h: 'Write a New Year card to Pip.', ru: 'Напиши Пипу новогоднюю открытку.', starters: ['Dear Pip,', 'Happy New Year!', 'I’ve got a present for you. It’s …', 'You’ve got …', 'Your friend, …'], ph: 'Dear Pip, …', min: 10 },
+        { b: 'countdown', h: 'The star is on the tree again! Count down from ten and start the party. Tap the words and say them.', ru: 'Звезда снова на ёлке! Считай от десяти до одного и начинай праздник. Нажимай на слова и говори их.' },
+        { b: 'diploma', date: '26 December 2026', art: P('star'), title: 'Detective of the Year', text: 'You’ve got sharp eyes, a big heart, and the star is on the tree again.' }],
+      teacher: 'Ask “Is Pip good or bad? Why?” (Russian is fine for the reason, then one English sentence). Count down together, loudly. Writing can become homework.' }
+  ],
+  /* extra tasks for a quick finish: hidden from him until you press “Open for the student” in the live view */
+  bonus: [
+    { icon: '🧠', title: 'What’s missing?', min: 4, blocks: [{ b: 'missing', rounds: 5, words: ['star', 'bauble', 'bell', 'candle', 'present', 'sleigh', 'scarf', 'gloves'], h: 'Look at the pictures for ten seconds. Then press the button. What’s missing?', ru: 'Смотри на картинки десять секунд. Потом нажми на кнопку. Чего не хватает?' }],
+      teacher: 'Before each round he names all eight pictures. Then he answers with a sentence: “It hasn’t got a candle!” Harder: he answers before he looks at the four words.' },
+    { icon: '✉️', title: 'Pip’s secret note', min: 4, blocks: [{ b: 'cipher', show: 'ORT', msg: 'LOOK UNDER THE TREE', say: 'Look under the tree!', h: 'Pip has got a note for you. It’s a new code! Type the letters.', ru: 'У Пипа есть для тебя записка. Это новый шифр! Впиши буквы.' }, { b: 'write', h: 'What’s under the tree? Write two sentences.', ru: 'Что под ёлкой? Напиши два предложения.', starters: ['It’s a …', 'It’s got …', 'It’s for …'], ph: 'It’s a …', min: 6, rows: 3 }],
+      teacher: 'Message: LOOK UNDER THE TREE. Then let him invent what Pip has left there, and ask: “Is it big? What colour is it? Who is it for?”' },
+    { icon: '🎁', title: 'Whose present is it?', min: 3, blocks: [{ b: 'lines', h: 'Read the clues and think. Whose present is red, blue or green?', ru: 'Прочитай подсказки и подумай. Чей подарок красный, синий, зелёный?', read: 'We’ve got three presents. They’re for Holly, Freya and Gus.<br>The presents are red, blue and green.<br><b>Clue 1.</b> Holly’s present isn’t blue, and it isn’t green.<br><b>Clue 2.</b> Freya’s present isn’t green.', items: ['Holly’s present is {red*|blue|green}.', 'Freya’s present is {red|blue*|green}.', 'Gus’s present is {red|blue|green*}.'] }],
+      teacher: 'Key: Holly red · Freya blue · Gus green. Ask him to explain: “Holly’s present isn’t blue and it isn’t green, so it’s red.”' },
+    { icon: '🎨', title: 'Make your own suspect', min: 6, blocks: [{ b: 'maker', h: 'Make a new suspect. Choose the face, the hat and the scarf.', ru: 'Создай нового подозреваемого. Выбери лицо, шляпу и шарф.' }, { b: 'write', h: 'Give your suspect a name and describe him or her.', ru: 'Придумай подозреваемому имя и опиши его или её.', starters: ['His name is …', 'Her name is …', 'He’s got …', 'She’s got …', 'He hasn’t got …', 'She hasn’t got …'], ph: 'His name is … He’s got …', min: 10, rows: 5 }],
+      teacher: 'He describes the suspect aloud first. Then he covers the picture, and you ask: “Has he got glasses? What colour is his scarf?”' },
+    { icon: '☃️', title: 'Snowball fight 2: new words', min: 5, blocks: [{ b: 'words', h: 'Eight new words. Tap, listen and repeat.', ru: 'Восемь новых слов. Нажимай, слушай и повторяй.', items: ['snowflake', 'stocking', 'gingerbread', 'tangerine', 'chocolate', 'skates', 'reindeer', 'fireworks'] }, { b: 'snowballs', need: 10, words: ['snowflake', 'stocking', 'gingerbread', 'tangerine', 'chocolate', 'skates', 'reindeer', 'fireworks'], h: 'Listen and hit the right snowball. Win 10 points.', ru: 'Слушай и попадай в нужный снежок. Набери 10 очков.' }],
+      teacher: 'Turn on Hard mode for a second game. Follow-up: “Which of these things have you got at home?”' },
+    { icon: '🎤', title: 'The detective on TV', min: 5, blocks: [{ b: 'talk', need: 4, h: 'You are famous now! Open the cards and answer the TV reporter.', ru: 'Теперь ты знаменит! Открывай карточки и отвечай на вопросы телеведущего.', cards: [
+      { q: 'Who has got the star? Is it a bad penguin?', ru: 'У кого звезда? Это плохой пингвин?', s: 'Pip has got … He’s …' }, { q: 'Who is your favourite suspect? Describe him or her.', ru: 'Кто твой любимый подозреваемый? Опиши его или её.', s: 'My favourite is … He’s got …' }, { q: 'What have you got in your detective bag?', ru: 'Что у тебя в сумке детектива?', s: 'I’ve got a … and a …' },
+      { q: 'Who is your best friend? Has he or she got long hair?', ru: 'Кто твой лучший друг? У него или у неё длинные волосы?', s: 'My best friend is … She’s got …' }, { q: 'Where is your family on New Year’s Eve?', ru: 'Где твоя семья в канун Нового года?', s: 'We’re at …' }, { q: 'What’s your wish for 2027?', ru: 'Какое у тебя желание на 2027 год?', s: 'A new … / Good …' }] }],
+      teacher: 'You’re the TV reporter: “Good evening! This is the famous detective, Timofey!” Afterwards swap roles, and he interviews you.' }
+  ]
+});
+</script>
+<script src="../assets/name.js"></script>
+<script src="../assets/dictionary.js"></script>
+</body>
+</html>

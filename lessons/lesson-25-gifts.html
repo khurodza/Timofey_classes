@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Year special – Father Frost’s lost presents</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/newyear.css">
+</head>
+<body>
+<!-- New Year special lesson. The page is built by assets/newyear.js from the story below.
+     Add ?teacher to the address to see the notes and open every scene. -->
+<script src="../assets/sync.js"></script>
+<script src="../assets/lessons.js"></script>
+<script src="../assets/newyear-art.js"></script>
+<script src="../assets/newyear.js"></script>
+<script>
+const F = NYArt.face, P = NYArt.pic;
+NY.start({
+  plot: 'gifts', side: 'map', free: true,
+  title: 'Father Frost’s lost presents',
+  sub: 'Six presents are lost in the snow. Choose your way on the map, win every present back and find out who it’s for.',
+  ru: 'Шесть подарков потерялись в снегу. Выбирай путь на карте, верни подарки и узнай, кому они.',
+  cast: {
+    santa: { name: 'Father Frost', art: P('santa') },
+    max: { name: 'Max', art: F({ kind: 'kid', hair: '#6A3E20', shirt: '#1FA36B' }) }, mia: { name: 'Mia', art: F({ kind: 'kid', hair: '#2B1B14', long: 1, shirt: '#D8324A', skin: '#C98F65' }) },
+    leo: { name: 'Leo', art: F({ kind: 'kid', hair: '#1D1A1A', shirt: '#F4B62C', skin: '#8E5B3C', glasses: 1 }) }, anna: { name: 'Anna', art: F({ kind: 'kid', hair: '#E2B04A', long: 1, hat: 'blue', shirt: '#2F7BE5' }) },
+    tom: { name: 'Tom', art: F({ kind: 'kid', hair: '#C4562A', shirt: '#8A5BE0' }) }, zoe: { name: 'Zoe', art: F({ kind: 'kid', hair: '#7A3B1E', long: 1, shirt: '#1FA36B', glasses: 1 }) }
+  },
+  teacher: `Story: Father Frost’s sleigh has an accident and six presents are lost. <b>He chooses the way:</b> after scene 1 he can visit the six places in any order. At the end he reads the children’s letters and works out whose present is whose. There’s one more present, for him.
+    <ul><li><b>Language:</b> presents and winter words · have got / has got, be · in / on / under / behind / next to · ’s (Max’s skateboard) · questions.</li>
+    <li><b>Timing:</b> The accident 8 · six places, about 6 each (36) · Whose present? 16.</li>
+    <li><b>Each time he chooses a place, ask:</b> “Where do you want to go?” → “Let’s go to the lake!”</li><li><b>Short of time?</b> Press “Skip this scene” in one place.</li></ul>`,
+  scenes: [
+    { id: 'g1', icon: '🛷', short: 'The accident', min: 8, meta: 'Start · 31 December', title: 'Help Father Frost!',
+      blocks: [
+        { b: 'story', h: 'Listen to Father Frost. What’s the problem?', ru: 'Послушай Деда Мороза. Что случилось?', lines: [
+          { who: 'santa', t: 'Oh dear, oh dear! My sleigh is in the snow and my bag is open!', ru: 'Ой-ой-ой! Мои сани в снегу, а мешок открыт!' },
+          { who: 'santa', t: 'I’ve got presents for six children. Now they’re lost in Snowville. I haven’t got time!', ru: 'У меня подарки для шести детей. Теперь они потерялись в Сноувилле. У меня нет времени!' },
+          { who: 'santa', t: 'Here’s a map. Find six presents, please. And be quick! It’s New Year’s Eve.', ru: 'Вот карта. Найди, пожалуйста, шесть подарков. И поторопись! Сегодня канун Нового года.' }] },
+        { b: 'words', h: 'Look at Father Frost’s list. Tap, listen and repeat.', ru: 'Посмотри на список Деда Мороза. Нажимай, слушай и повторяй.', items: ['santa', 'sleigh', 'present', 'reindeer', 'snowman', 'stocking', 'teddy', 'skates', 'headphones', 'guitar', 'skateboard', 'camera'] },
+        { b: 'lines', h: 'Choose the right answer.', ru: 'Выбери правильный ответ.', items: ['Father Frost has got a big {problem*|party}.', 'His sleigh is in the {snow*|house}.', 'The presents are for {six*|ten} children.', 'He {has|hasn’t*} got time.'] }],
+      teacher: 'Lead-in: “What’s on your New Year list?” After the words: “Have you got a skateboard? Have you got a camera?”' },
+    { id: 'g2', icon: '🌲', short: 'Forest', art: P('pine'), at: [33, 20], gift: 'teddy', min: 6, meta: 'On the map · The forest', title: 'Riddles in the forest',
+      blocks: [{ b: 'lines', big: 1, cols: 1, h: 'The trees have got riddles. Read them aloud. Who or what is it?', ru: 'У деревьев есть загадки. Прочитай их вслух. Кто это или что это?', items: [
+        'I’ve got a carrot nose and a hat. I’m very cold. I’m a {candle|snowman*|reindeer}.', 'I’ve got four legs and a red nose. I’m Father Frost’s friend. I’m a {reindeer*|snowman|sleigh}.', 'I’ve got a long white beard and a big bag. I’m {an elf|a snowman|Father Frost*}.',
+        'I’m small and orange. I’m a fruit. I’m a {bauble|tangerine*|bell}.', 'I’m hot and I’m not very big. I’ve got a little fire. I’m a {candle*|star|present}.', 'I’m long and red. I’ve got little presents in me. I’m a {scarf|sleigh|stocking*}.'] },
+        { b: 'write', h: 'Now write your riddle for your teacher.', ru: 'Теперь придумай загадку для учителя.', starters: ['I’ve got …', 'I haven’t got …', 'I’m …', 'What am I?'], ph: 'I’ve got … What am I?', min: 6, rows: 3 }],
+      teacher: 'Guess his riddle wrong once, so he has to say more about it.' },
+    { id: 'g3', icon: '⛰️', short: 'Mountain', art: P('mountain'), at: [77, 23], gift: 'skateboard', min: 6, meta: 'On the map · The mountain', title: 'Save the snowman',
+      blocks: [{ b: 'melt', h: 'Read the clue and guess the letters. A mistake is hot, and the snowman melts!', ru: 'Прочитай подсказку и угадай буквы. От ошибок жарко, и снеговик тает!', words: [
+        { w: 'sleigh', clue: 'It’s Father Frost’s “car”, but it hasn’t got wheels.' }, { w: 'present', clue: 'It’s in a box. It’s for you!' }, { w: 'fireworks', clue: 'They’re loud and beautiful. They’re in the sky at midnight.' }, { w: 'snowflake', clue: 'It’s very small, cold and white. It’s got six sides.' }] }],
+      teacher: 'He says every letter aloud before he taps it. Good practice of E, I, A and G, J.' },
+    { id: 'g4', icon: '🕳️', short: 'Ice cave', art: P('snowflake'), at: [22, 45], gift: 'headphones', min: 6, meta: 'On the map · The ice cave', title: 'It’s dark in the cave',
+      blocks: [{ b: 'memory', h: 'Find the pairs: a picture and its word. Say the word every time!', ru: 'Найди пары: картинка и слово. Каждый раз называй слово!', words: ['snowflake', 'candle', 'bell', 'gloves', 'scarf', 'tangerine', 'gingerbread', 'fireworks'] },
+        { b: 'lines', h: 'It’s cold and dark in the cave. What have you got in your bag? Type the words.', ru: 'В пещере холодно и темно. Что у тебя в сумке? Впиши слова.', items: [{ pic: 'candle', t: 'It’s dark, but I’ve got a [[candle]].' }, { pic: 'gloves', t: 'It’s cold, but I’ve got [[gloves]].' }, { pic: 'scarf', t: 'And I’ve got a warm [[scarf]].' }] }],
+      teacher: 'Play the memory game in turns if he likes competition: one move each, and you “forget” a lot.' },
+    { id: 'g5', icon: '⛸️', short: 'Frozen lake', art: P('skates'), at: [74, 62], gift: 'skates', min: 6, meta: 'On the map · The frozen lake', title: 'Cross the ice',
+      blocks: [{ b: 'ice', h: 'Choose the right word in every line. The wrong ice breaks!', ru: 'Выбери правильное слово в каждой строке. Неправильный лёд ломается!', rows: [
+        { q: 'It ___ very cold today.', o: ['is', 'are'], a: 'is' }, { q: 'I ___ got warm gloves.', o: ['have', 'has'], a: 'have' }, { q: 'Max ___ got a sister.', o: ['has', 'have'], a: 'has' }, { q: 'The presents ___ in the snow.', o: ['are', 'is'], a: 'are' },
+        { q: '___ you got a sleigh?', o: ['Have', 'Has', 'Are'], a: 'Have' }, { q: 'Mia ___ got a dog. She’s got a cat.', o: ['hasn’t', 'haven’t', 'isn’t'], a: 'hasn’t' }, { q: 'This is ___ hat.', o: ['Leo’s', 'Leo', 'Leos'], a: 'Leo’s' }, { q: 'We ___ got a map!', o: ['’ve', '’s', '’re'], a: '’ve' }] }],
+      teacher: 'He reads the whole sentence aloud before each step. If the ice breaks, ask why.' },
+    { id: 'g6', icon: '🏠', short: 'Old house', art: P('house'), at: [21, 71], gift: 'guitar', min: 7, meta: 'On the map · The old house', title: 'Hide and seek',
+      blocks: [{ b: 'hide', h: 'Three little boxes are in this room. Where are they? Ask questions.', ru: 'В этой комнате спрятаны три коробочки. Где они? Задавай вопросы.<br>in — в, on — на, under — под, behind — за, next to — рядом с', preps: ['in', 'on', 'under', 'behind', 'next to'],
+        places: [{ w: 'bed', img: 'bed', x: 13, y: 70, s: 20 }, { w: 'chair', img: 'chair', x: 33, y: 72, s: 14 }, { w: 'box', img: 'box', x: 50, y: 82, s: 11 }, { w: 'tree', img: 'tree', x: 68, y: 60, s: 19 }, { w: 'door', img: 'door', x: 89, y: 58, s: 18 }], hidden: [['under', 'bed'], ['behind', 'tree'], ['in', 'box']] },
+        { b: 'talk', h: 'Your turn to hide! Choose a place in your room. Your teacher asks questions.', ru: 'Теперь прячешь ты! Выбери место в своей комнате. Учитель задаёт вопросы.', need: 2, cards: [{ q: 'Is it under your bed?', ru: 'Он под кроватью?', s: 'Yes, it is. / No, it isn’t.' }, { q: 'Is it next to your computer?', ru: 'Он рядом с компьютером?', s: 'Yes, it is. / No, it isn’t.' }, { q: 'Is it in a box or a bag?', ru: 'Он в коробке или в сумке?', s: 'Yes, it is. / No, it isn’t.' }] }],
+      teacher: 'He asks each question aloud first, then builds it. Hot = the place is right, Warm = the preposition is right. Answers: under the bed, behind the tree, in the box.' },
+    { id: 'g7', icon: '📮', short: 'Post office', art: P('postbox'), at: [55, 88], gift: 'camera', min: 6, meta: 'On the map · The post office', title: 'The wind and the letters',
+      blocks: [{ b: 'order', h: 'The wind has got the letters! Put the words in order.', ru: 'Ветер перепутал письма! Поставь слова по порядку.', items: [{ s: 'Have you got a present for me ?' }, { s: 'My brother has got a red sleigh .' }, { s: 'Where is Father Frost’s bag ?' }, { s: 'Are the presents under the tree ?' }, { s: 'Happy New Year to your family !' }] }],
+      teacher: 'Dictate one more sentence for him to say in the right order: family / got / a / we / big / have.' },
+    { id: 'g8', icon: '🎁', short: 'Whose present?', min: 16, meta: 'The end · Ten minutes to midnight', title: 'Whose present is it?',
+      blocks: [
+        { b: 'give', h: 'Read the children’s letters. Choose a present and give it to the right child.', ru: 'Прочитай письма детей. Выбери подарок и отдай его нужному ребёнку.', kids: [
+          { k: 'max', gift: 'skateboard', letter: 'I’m Max. I’ve got strong legs. My favourite sport is in the park, and my present has got four wheels!' }, { k: 'mia', gift: 'teddy', letter: 'I’m Mia. This present is for my sister. She’s two. She’s got a little bed but she hasn’t got a night-time friend.' },
+          { k: 'leo', gift: 'guitar', letter: 'I’m Leo. I’m in a band! We’ve got a piano, but we need one more instrument.' }, { k: 'anna', gift: 'skates', letter: 'I’m Anna. I’ve got a warm hat. The lake is next to my house, and now it’s ice!' },
+          { k: 'tom', gift: 'headphones', letter: 'I’m Tom. My music is very loud, and my mum isn’t happy about it!' }, { k: 'zoe', gift: 'camera', letter: 'I’m Zoe. I’ve got a hundred photos of my cat. My phone is very old.' }] },
+        { b: 'lines', h: 'Write the labels. Choose.', ru: 'Подпиши подарки. Выбери ответ.', items: ['This is {Max’s*|Max} skateboard.', 'These are {Anna|Anna’s*} ice skates.', 'Whose guitar is it? It’s {Leo’s*|Leos}.', 'The teddy bear is for {Mia’s*|Mia} sister.', 'Tom has {got*|have} new headphones.', '{Whose*|Who} camera is this? It’s Zoe’s.'] },
+        { b: 'vote', h: 'Look! One more present in the bag. It’s for you! What’s in the box?', ru: 'Смотри! В мешке ещё один подарок. Он для тебя! Что в коробке?', opts: [{ pic: 'fireworks', t: 'a year of fun', ru: 'весёлый год' }, { pic: 'trophy', t: 'a year of wins', ru: 'год побед' }, { pic: 'bag', t: 'a year of travel', ru: 'год путешествий' }] },
+        { b: 'talk', h: 'Open the cards and talk about presents.', ru: 'Открывай карточки и говори о подарках.', need: 4, cards: [{ q: 'What’s your favourite present?', ru: 'Какой твой любимый подарок?', s: 'My favourite present is my …' }, { q: 'Have you got a present for your best friend?', ru: 'У тебя есть подарок для лучшего друга?', s: 'Yes, I’ve got a … / No, I haven’t.' }, { q: 'What’s a good present for your teacher?', ru: 'Какой подарок хорош для учителя?', s: 'A … is a good present.' }, { q: 'What’s on your New Year list?', ru: 'Что в твоём новогоднем списке?', s: 'A new … and a …' }] },
+        { b: 'write', h: 'Write a letter to Father Frost.', ru: 'Напиши письмо Деду Морозу.', starters: ['Dear Father Frost,', 'I’m … years old.', 'I’ve got …', 'I haven’t got …', 'Happy New Year!'], ph: 'Dear Father Frost, …', min: 12 },
+        { b: 'countdown', h: 'It’s midnight! Count down from ten. Tap the words and say them.', ru: 'Полночь! Считай от десяти до одного. Нажимай на слова и говори их.' },
+        { b: 'diploma', art: P('santa'), title: 'Father Frost’s Best Helper', text: 'Six lost presents, six happy children. Thank you!' }],
+      teacher: 'Key: Max skateboard · Mia’s sister teddy bear · Leo guitar · Anna ice skates · Tom headphones · Zoe camera. Ask how he knows: “Which word helps you?” The letter can become homework.' }
+  ]
+});
+</script>
+<script src="../assets/name.js"></script>
+<script src="../assets/dictionary.js"></script>
+</body>
+</html>
