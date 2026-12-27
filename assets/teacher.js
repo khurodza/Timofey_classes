@@ -471,6 +471,33 @@ function storeAnswers(sid, page) {
   sessionStorage.setItem(`watch-${sid}-${key}`, r ? r.json : '{}');
   sessionStorage.setItem(`watch-${sid}-sent`, JSON.stringify(sent[sid] || {}));
 }
+// where you are on the open page: its tab and how far down. A reload of the same page must not move you.
+const PLACES = 'h2, h3, .step, .card, .exercise, .section';
+function viewOf(w, path) {
+  try {
+    if (!w || w.location.pathname !== path) return null;
+    const d = w.document, open = d.querySelector('.lesson-part.active'), tabs = [...d.querySelectorAll('.tab-btn')];
+    // the last heading or card above the top of the screen: the same task stays in place even if something above it grows
+    const all = [...d.querySelectorAll(PLACES)], top = all.filter(e => e.offsetParent && e.getBoundingClientRect().top <= 140).pop();
+    return { part: open && open.id, tab: tabs.findIndex(b => b.classList.contains('active')), y: w.scrollY,
+      n: w.scrollY > 0 ? all.indexOf(top) : -1, count: all.length, at: top && top.getBoundingClientRect().top };
+  } catch (e) { return null; }
+}
+function restoreView(w, v) {
+  try {
+    const d = w.document, tab = v.tab >= 0 && d.querySelectorAll('.tab-btn')[v.tab];
+    if (v.part && d.getElementById(v.part) && w.showPart) { if (!d.getElementById(v.part).classList.contains('active')) w.showPart(v.part); }
+    else if (tab && !tab.classList.contains('active')) tab.click();
+    let want = v.y;
+    const toY = () => {
+      const all = d.querySelectorAll(PLACES), e = v.n >= 0 && all.length === v.count && all[v.n];
+      want = e && e.offsetParent ? w.scrollY + e.getBoundingClientRect().top - v.at : v.y;
+      w.scrollTo({ top: want, behavior: 'instant' });
+    };
+    toY();
+    if (Math.abs(w.scrollY - want) > 2 && d.readyState !== 'complete') w.addEventListener('load', toY, { once: true });   // pictures still loading: the page is too short for now
+  } catch (e) {}
+}
 function showPage(sid, page, path, part, highlight) {
   const s = stu(sid);
   // prefer the path from the student's own site list; a saved path can come from a local copy of the site (→ 404)
@@ -483,10 +510,11 @@ function showPage(sid, page, path, part, highlight) {
   markSeen(sid, page);
   $('v-empty').hidden = true;
   const token = ++loadToken;
-  // "&v=" makes every load a real reload: with only a "#tab" change the browser would just jump inside the old copy
-  const url = path + '?watch=' + sid + '&name=' + encodeURIComponent(s.name) + ($('check').checked ? '&check=1' : '') + '&v=' + token + (part ? '#' + part : '');
   const vis = frames[front], back = frames[1 - front];
-  let y = 0; try { if (samePage && !vis.hidden) y = vis.contentWindow.scrollY; } catch (e) {}
+  const keep = samePage && !vis.hidden && viewOf(vis.contentWindow, path);   // the same page again: stay where you are (a #tab would start its own scrolling)
+  // "&v=" makes every load a real reload: with only a "#tab" change the browser would just jump inside the old copy
+  const url = path + '?watch=' + sid + '&name=' + encodeURIComponent(s.name) + ($('check').checked ? '&check=1' : '') + '&v=' + token + (part && !keep ? '#' + part : '');
+  const json0 = viewing.json;
   back.hidden = false; back.classList.add('back');
   back.src = url;
   const t0 = Date.now();
@@ -498,13 +526,14 @@ function showPage(sid, page, path, part, highlight) {
     if (!ready && Date.now() - t0 < 6000) return;
     clearInterval(wait);
     try {
-      if (y) w.scrollTo(0, y);
       w.__watch.setNotes(notes[sid][page]);
       if (w.__watch.setExtras) w.__watch.setExtras(extras[sid][page]);
       if (w.__watch.setMoved) w.__watch.setMoved(moved[sid][page]);
       if (w.__watch.setHwCards) w.__watch.setHwCards((hwcards[sid] || {})[page]);
       if (highlight && highlight.length && w.__watch.highlight(highlight) && !samePage) w.__watch.scrollToLatest();
     } catch (e) {}
+    try { const now = pages[sid][page]; if (now && now.json !== json0) w.__watch.apply(now.json); } catch (e) {}   // an answer that came while this copy was loading
+    if (keep) restoreView(w, viewOf(vis.contentWindow, path) || keep);   // read again now: you may have moved meanwhile
     back.classList.remove('back'); vis.classList.add('back');
     front = 1 - front;
     setTimeout(() => { if (token === loadToken) { vis.hidden = true; vis.classList.remove('back'); } }, 220);
@@ -517,7 +546,7 @@ function viewerDataChanged(sid) {
   if (!r || r.json === viewing.json) return renderViewerBar();
   // first try to change the answers on the open page in place; reload in the background only if that isn't possible
   let w; try { w = frames[front].contentWindow; } catch (e) {}
-  let done = false; try { done = !!(w && w.__watch && w.__watch.ready && w.__watch.apply(r.json)); } catch (e) {}
+  let done = false; try { done = !!(w && w.location.pathname === viewing.path && w.__watch && w.__watch.ready && w.__watch.apply(r.json)); } catch (e) {}
   if (!done) return showPage(sid, viewing.page, viewing.path, viewing.part, r.dev === 'teacher' ? null : r.changed);
   viewing.json = r.json;
   storeAnswers(sid, viewing.page);
@@ -532,8 +561,17 @@ function viewerNotesChanged(sid) {
 function followStudent(sid) {
   if (route.view !== 'live' || !viewing || viewing.s !== sid || !$('follow').checked) return renderViewerBar();
   const p = presence[sid];
-  if (isLive(p) && p.page && (p.page !== viewing.page || (p.part || null) !== viewing.part)) showPage(sid, p.page, p.path, p.part);
-  else renderViewerBar();
+  if (!isLive(p) || !p.page) return renderViewerBar();
+  if (p.page !== viewing.page) return showPage(sid, p.page, p.path, p.part);
+  if (p.part && p.part !== viewing.part) {          // same page, another tab: open that tab here, no reload
+    viewing.part = p.part;
+    try {
+      const w = frames[front].contentWindow;
+      if (w.location.pathname === viewing.path && w.document.getElementById(p.part)) { w.showPart(p.part); w.scrollTo({ top: 0, behavior: 'instant' }); }
+      else showPage(sid, p.page, p.path, p.part);
+    } catch (e) { showPage(sid, p.page, p.path, p.part); }
+  }
+  renderViewerBar();
 }
 function markSeen(sid, page) {
   const r = pages[sid][page];

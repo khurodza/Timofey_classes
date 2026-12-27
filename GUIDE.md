@@ -668,3 +668,11 @@ The comparison page `new-year-choose.html` is next to the `website` folder (not 
   (book, CEFR from → to, number of units, `unitStarts` = first lesson of each unit). Estimate = position
   in the book, half a level up at ≥ 90 % right, down half a level at 60–75 %, a whole level under 60 %
   (only after 30 answers). Add a `unitStarts` line when a new unit begins.
+
+## Live view: staying in place
+
+- A new answer is drawn on the open page without a reload (`applyKey` / `applyTask` in `sync.js`, the same code on all four sites):
+  gaps, writing, choices, matching, underlining, word order, sorting, crossing out, word search, faces.
+- A task type it doesn't know still reloads the page in the background, but `viewOf` / `restoreView` in `teacher.js`
+  bring back your tab and the task you were looking at. New task type → add it to `applyTask`.
+- With **Follow** on, the view changes tab only when the student opens another tab.
