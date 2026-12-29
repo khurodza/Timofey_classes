@@ -100,5 +100,5 @@ const NYArt = (() => {
     teddy: ['teddy bear', 'плюшевый мишка'], skateboard: ['skateboard', 'скейтборд'], headphones: ['headphones', 'наушники'], guitar: ['guitar', 'гитара'], camera: ['camera', 'фотоаппарат']
   };
   const pic = k => DRAWN[k] ? `<span class="pic-svg">${DRAWN[k]()}</span>` : `<img src="images/newyear/${k}.png" alt="">`;
-  return { COL, svg, deco, decoIcon, face, tree, square, room, map, village, pic, W };
+  return { DRAWN, COL, svg, deco, decoIcon, face, tree, square, room, map, village, pic, W };
 })();

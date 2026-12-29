@@ -196,11 +196,11 @@ const NY = (() => {
   const B = {};
   const head = (b, key) => (b.h ? `<h3>${b.h}</h3>` : '') + ru(b.ru);
 
-  /* story: lines { who, t, ru } */
+  /* story: lines { who, t, ru }; once: 1 = no second picture when the same person goes on speaking */
   B.story = b => ({
     free: true,
-    html: head(b) + `<div class="ny-story">${b.lines.map(l => `<div class="ny-line ${l.who ? '' : 'tell'}">${l.who ? `<div class="ny-who">${S.cast[l.who].art}<span>${S.cast[l.who].name}</span></div>` : ''}<div class="ny-bubble">${sayBtn(l.t, 'mini', '')}<p>${l.t}</p><p class="ny-tr" lang="ru" hidden>${l.ru}</p></div></div>`).join('')}</div><button type="button" class="btn-ghost ny-rub">🇷🇺 Перевод</button>`,
-    init(el) { $('.ny-rub', el).onclick = () => { const t = $$('.ny-tr', el), h = !t[0].hidden; t.forEach(x => { x.hidden = h; }); }; }
+    html: head(b) + `<div class="ny-story">${b.lines.map((l, i) => `<div class="ny-line ${l.who ? '' : 'tell'}">${b.once && i && b.lines[i - 1].who === l.who ? '<div></div>' : l.who ? `<div class="ny-who">${S.cast[l.who].art}<span>${S.cast[l.who].name}</span></div>` : ''}<div class="ny-bubble">${sayBtn(l.t, 'mini', '')}<p>${l.t}</p>${l.ru ? `<p class="ny-tr" lang="ru" hidden>${l.ru}</p>` : ''}</div></div>`).join('')}</div>` + (b.lines.some(l => l.ru) ? '<button type="button" class="btn-ghost ny-rub">🇷🇺 Перевод</button>' : ''),
+    init(el) { const rub = $('.ny-rub', el); if (rub) rub.onclick = () => { const t = $$('.ny-tr', el), h = !t[0].hidden; t.forEach(x => { x.hidden = h; }); }; }
   });
 
   /* words: tap every card */
@@ -580,7 +580,7 @@ const NY = (() => {
 
   /* countdown: tap ten, nine … one */
   B.countdown = b => ({
-    html: head(b) + `<div class="ny-count"><div class="big">🕛</div><div class="nums"></div></div>`,
+    html: head(b) + `<div class="ny-count"><div class="big">${b.big || '🕛'}</div><div class="nums"></div></div>`,
     init(el, done, key) {
       const N = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'], big = $('.big', el), box = $('.nums', el);
       let n = 10; [...N, 'Happy New Year!'].forEach(reg);
@@ -588,6 +588,85 @@ const NY = (() => {
       if (isDone(key)) { end(false); return; }
       box.innerHTML = shuffle(N).map(x => `<button type="button">${x}</button>`).join('');
       $$('button', box).forEach(x => x.onclick = () => { if (x.textContent === N[n - 1]) { speak(x.textContent); tone([[440, 0, .15]]); big.textContent = n; x.classList.add('used'); x.disabled = true; n--; if (!n) setTimeout(() => end(true), 900); } else { bad(); shake(x); } });
+    }
+  });
+
+  /* phone call: one speaker, one picture; lines = texts. The button plays the whole call and marks the line he hears */
+  B.call = b => ({
+    free: true,
+    html: head(b) + `<div class="ny-call"><div class="cl-phone"><small>Incoming call</small><div class="cl-face">${S.cast[b.who].art}</div><b>${S.cast[b.who].name}</b><button type="button" class="cl-play"></button></div><div class="cl-lines">${b.lines.map(t => `<div class="cl-line">${sayBtn(t, 'mini', '')}<p>${t}</p></div>`).join('')}</div></div>`,
+    init(el) {
+      const btn = $('.cl-play', el), rows = $$('.cl-line', el); let on = false;
+      const paint = i => { on = i >= 0; btn.textContent = on ? '■ Stop' : '▶ Listen to the call'; btn.classList.toggle('on', on); rows.forEach((r, n) => r.classList.toggle('now', n === i)); };
+      const play = i => {
+        if (i >= b.lines.length || !el.offsetParent) { paint(-1); return; }
+        speak(b.lines[i]); paint(i); const v = voice;
+        v.onended = () => setTimeout(() => { if (on && voice === v) play(i + 1); }, 350);
+        v.onpause = () => { if (!v.ended && voice === v) paint(-1); };
+      };
+      btn.onclick = () => { if (on) { voice.pause(); paint(-1); } else play(0); };
+      rows.forEach(r => $('.say', r).addEventListener('click', () => { if (on) { voice.pause(); paint(-1); } }));
+      paint(-1);
+    }
+  });
+
+  /* word list for the start of a lesson: groups { t, items }. Tap a row = listen; the button hides the Russian */
+  B.vocab = b => ({
+    free: true,
+    html: head(b) + b.groups.map(g => `<h4 class="ny-vh">${g.t}</h4><div class="ny-vocab" style="--rows:${Math.ceil(g.items.length / 2)}">${g.items.map(k => `<button type="button" class="ny-vrow" data-w="${k}"><span class="pic">${A.pic(k)}</span><b>${W[k][0]}</b><i lang="ru">${W[k][1]}</i><span class="vs" aria-hidden="true">🔊</span></button>`).join('')}</div>`).join('') + '<button type="button" class="btn-ghost ny-vhide">🙈 Hide the Russian</button>',
+    init(el) {
+      const btn = $('.ny-vhide', el);
+      b.groups.forEach(g => g.items.forEach(k => reg(W[k][0])));
+      $$('.ny-vrow', el).forEach(r => r.onclick = () => { speak(W[r.dataset.w][0]); r.classList.add('seen'); });
+      btn.onclick = () => { const h = el.classList.toggle('noru'); $$('.ny-vrow', el).forEach(r => r.classList.remove('seen')); btn.textContent = h ? '👀 Show the Russian' : '🙈 Hide the Russian'; };
+    }
+  });
+
+  /* evidence: one picture (svg text or function) with a caption */
+  B.picture = b => ({ free: true, init() {}, html: head(b) + `<div class="ny-pic">${typeof b.art === 'function' ? b.art() : b.art}</div>` + (b.cap ? `<p class="ny-cap">${b.cap}</p>` : '') });
+
+  /* police files: one card per suspect, text from cast[k].file */
+  B.files = b => ({ free: true, init() {}, html: head(b) + `<div class="ny-files">${S.suspects.map(k => { const c = S.cast[k]; return `<div class="ny-file"><span>${c.art}</span><div><b>${c.full || c.name}</b> ${sayBtn(c.file, 'mini', '')}<p>${c.file}</p></div></div>`; }).join('')}</div>` });
+
+  /* basketball: hear a word, shoot at the hoop with the right picture.
+     A quick shot (under 4 seconds) = 3 points, a slower one = 2; the shot clock gives `clock` seconds. */
+  B.hoops = b => ({
+    html: head(b) + `<div class="ny-court"><div class="ny-hud"><button type="button" class="ny-hear" aria-label="Listen again">🔊</button><b class="tw"></b><b class="hp-score">0</b></div><div class="hp-clock"><i></i></div><div class="hp-row">${'<button type="button" class="hp-hoop" disabled><span class="hp-board"></span><svg viewBox="0 0 100 60" aria-hidden="true"><path d="M20 10l12 44h36l12-44M38 10l8 44M62 10l-8 44M26 26h48M31 42h38" stroke="#fff" stroke-width="3" fill="none"/><path d="M14 8h72" stroke="#FF7A2E" stroke-width="9" stroke-linecap="round"/></svg></button>'.repeat(4)}</div><p class="hp-msg" aria-live="polite"></p><span class="hp-ball"><img src="images/newyear/basketball.png" alt=""></span><button type="button" class="btn-accent ny-go">Start the game!</button></div><label class="ny-hard"><input type="checkbox"> Hard mode: only listen</label>`,
+    init(el, done, key) {
+      const court = $('.ny-court', el), go = $('.ny-go', el), tw = $('.tw', el), hard = $('.ny-hard input', el), score = $('.hp-score', el), msg = $('.hp-msg', el), ball = $('.hp-ball', el), bar = $('.hp-clock i', el), hoops = $$('.hp-hoop', el);
+      let pts = 0, target = null, bag = [], busy = true, t0 = 0, clock = null;
+      b.words.forEach(k => reg(W[k][0]));
+      const show = () => { score.textContent = `${pts} / ${b.need}`; };
+      const stop = () => { if (clock) { clock.onfinish = null; clock.cancel(); clock = null; } };
+      const rest = text => { stop(); busy = true; target = null; tw.textContent = ''; go.hidden = false; go.textContent = text; hoops.forEach(h => { h.disabled = true; }); };
+      if (isDone(key)) { pts = b.need; go.textContent = 'You won! ✓ Play again'; }
+      show();
+      function round() {
+        stop(); if (!court.offsetParent) { rest('Play on!'); return; }
+        if (pts >= b.need) { rest('You won! ✓ Play again'); msg.textContent = '🏆 What a game!'; done(); return; }
+        if (!bag.length) bag = shuffle(b.words.filter(k => k !== target));
+        target = bag.pop();
+        const set = shuffle([target, ...shuffle(b.words.filter(k => k !== target)).slice(0, 3)]);
+        hoops.forEach((h, i) => { h.disabled = false; h.dataset.k = set[i]; h.classList.remove('hit'); h.setAttribute('aria-label', 'Hoop ' + (i + 1)); $('.hp-board', h).innerHTML = A.pic(set[i]); });
+        tw.textContent = hard.checked ? '👂 Listen!' : W[target][0]; speak(W[target][0]);
+        busy = false; t0 = performance.now();
+        clock = bar.animate([{ width: '100%' }, { width: '0%' }], { duration: (b.clock || 12) * 1000 });
+        clock.onfinish = () => { busy = true; bad(); msg.textContent = `⏱ Time! It’s “${W[target][0]}”.`; setTimeout(round, 1500); };
+      }
+      function shoot(h) {
+        if (busy || !target) return; busy = true; stop();
+        const quick = performance.now() - t0 < 4000, ok = h.dataset.k === target;
+        const c = ball.getBoundingClientRect(), r = $('svg', h).getBoundingClientRect(), x = r.left + r.width / 2 - c.left - c.width / 2, y = r.top - c.top - c.height / 2, side = x < 0 ? -1 : 1;
+        const T = (dx, dy, z, a) => ({ transform: `translate(${dx}px,${dy}px) scale(${z}) rotate(${a}deg)` });
+        const fly = ball.animate(ok ? [T(0, 0, 1, 0), { ...T(x * .7, y - 70, .85, 260), easing: 'ease-in' }, T(x, y, .6, 360), T(x, y + r.height + 20, .6, 400)] : [T(0, 0, 1, 0), { ...T(x * .7, y - 60, .85, 260), easing: 'ease-in' }, T(x + side * r.width * .42, y - 4, .65, 340), T(x + side * r.width * .9, 40, .7, 520)], { duration: CALM ? 60 : 850, easing: 'ease-out' });
+        fly.onfinish = () => {
+          if (ok) { pts = Math.min(b.need, pts + (quick ? 3 : 2)); show(); good(); h.classList.add('hit'); msg.textContent = quick ? '🔥 Three points!' : '👌 Two points!'; setTimeout(round, 750); }
+          else { bad(); msg.textContent = 'No basket! Listen again.'; shake(h); speak(W[target][0]); h.disabled = true; busy = false; t0 = -1e9; }
+        };
+      }
+      hoops.forEach(h => h.onclick = () => shoot(h));
+      go.onclick = () => { pts = 0; show(); msg.textContent = ''; go.hidden = true; round(); };
+      $('.ny-hear', el).onclick = () => target && speak(W[target][0]);
     }
   });
 
@@ -619,6 +698,34 @@ const NY = (() => {
         const o = data['ny-out'] || [];
         $$('.bd-faces button', el).forEach(x => { const c = o.includes(x.dataset.k); x.classList.toggle('out', c); x.setAttribute('aria-pressed', c); });
         $('.bd-clues', el).innerHTML = scenes.filter(s => s.clue).map((s, i) => sceneDone(s) ? `<li class="on"><b>${i + 1}</b>${sayBtn(s.clue.t, 'mini', '')}<span>${s.clue.t}</span></li>` : `<li><b>${i + 1}</b><span>?</span></li>`).join('');
+      }
+    },
+    /* basketball mystery: scoreboard clock + six suspects with their facts (cast[k].facts) + clues */
+    court: {
+      html: () => `<button type="button" class="ct-clock"><small></small><b></b><span></span></button><h2>Suspects</h2><p class="hint">Tap a face to cross it out.</p><div class="bd-faces two">${S.suspects.map(k => `<button type="button" data-k="${k}" aria-pressed="false"><span>${S.cast[k].art}</span><span><b>${S.cast[k].full || S.cast[k].name}</b><small>${S.cast[k].facts}</small></span></button>`).join('')}</div><button type="button" class="btn-accent bd-check">Check my suspects</button><ol class="bd-clues"></ol>`,
+      /* real 60-minute clock: starts with his first tap in the story, a tap on it = pause / go on, stops when the story is finished.
+         Saved as ny-clock { on: running since, used: ms before that }, so it goes on after a reload. */
+      used() { const c = data['ny-clock'] || { on: 0, used: 0 }; return c.used + (c.on ? Date.now() - c.on : 0); },
+      run(go) { save({ 'ny-clock': { on: go ? Date.now() : 0, used: this.used() } }); this.tick(); },
+      tick() {
+        const c = data['ny-clock'], left = Math.max(0, 3600 - Math.floor(this.used() / 1000)), end = scenes.every(sceneDone), two = n => String(n).padStart(2, '0');
+        const put = (s, t) => { const e = $('.ct-clock ' + s); if (e && e.textContent !== t) e.textContent = t; };
+        put('b', `${two(left / 60 | 0)}:${two(left % 60)}`);
+        put('small', end ? 'Case closed! Time left:' : left ? 'The final starts in' : 'The final starts now!');
+        put('span', end || !left || !c ? '' : c.on ? '' : '⏸ paused');
+        $('.ct-clock').classList.toggle('last', left <= 300 && !end);
+      },
+      init(el) {
+        H.board.init(el);
+        const watch = Q.has('watch');
+        $('.ct-clock', el).onclick = () => { if (!watch && !scenes.every(sceneDone)) this.run(!(data['ny-clock'] || {}).on); };
+        if (!watch) $('.ny-col').addEventListener('click', () => { if (!data['ny-clock'] && !scenes.every(sceneDone)) this.run(true); });
+        setInterval(() => this.tick(), 250);
+      },
+      paint(el) {
+        H.board.paint(el);
+        const c = data['ny-clock'];
+        if (c && c.on && !Q.has('watch') && scenes.every(sceneDone)) this.run(false); else this.tick();
       }
     },
     /* tree: he decorates it himself */
@@ -701,19 +808,19 @@ ${t.blocks.map((b, j) => { const key = `nyb${i + 1}-${j + 1}`; b.key = key; b.o 
     const page = document.createElement('div');
     page.innerHTML = `<div class="ny-bg">${A.village()}</div>
 <header class="ny-hero"><div class="wrap"><div class="ny-top"><a class="back-home" href="../index.html">← All lessons</a><span><button type="button" class="ny-tool" id="ny-snowbtn"></button><button type="button" class="ny-tool" id="ny-again">↺ Start again</button></span></div>
-<h1>${cfg.title}</h1><p>${cfg.sub}</p><p lang="ru" class="ny-heroru">${cfg.ru}</p></div></header>
+<h1>${cfg.title}</h1><p>${cfg.sub}</p>${cfg.ru ? `<p lang="ru" class="ny-heroru">${cfg.ru}</p>` : ''}</div></header>
 <nav class="ny-path" aria-label="Story path"><div class="wrap">${scenes.map((s, i) => `<button type="button" class="part-tab" data-part="${s.id}"><span>${s.icon}</span><b>${s.short}</b></button>`).join('')}${cfg.bonus ? '<button type="button" class="part-tab" data-part="bonus" hidden><span>🎁</span><b>Bonus</b></button>' : ''}</div></nav>
 <main class="wrap" id="ny-main"><div class="ny-col">${cfg.teacher ? `<details class="teacher-only"><summary class="to-label">👩‍🏫 Lesson plan · 60 minutes (tap to open)</summary>${cfg.teacher}</details>` : ''}${scenes.map((s, i) => `<div class="lesson-part" id="${s.id}"><section class="step" id="${s.id}-step"><div class="step-head"><div class="step-num">${s.icon}</div><div><div class="step-meta">${s.meta}</div><h2>${s.title}</h2></div></div>
 ${s.blocks.map((b, j) => { const key = s.id + (j + 1), o = B[b.b](b, key); b.o = o; b.key = key; if (!o.free) s.keys.push(key); return `<div class="card" id="ex-${key}">${o.html}</div>`; }).join('')}
 ${s.teacher ? `<div class="teacher-only"><div class="to-label">👩‍🏫 ${s.min} min</div>${s.teacher}</div>` : ''}
-${s.clue ? `<div class="ny-reward clue"><small>New clue!</small>${sayBtn(s.clue.t, 'sentence')}<p lang="ru">Новая улика! Вычеркни на доске тех, кто не подходит.</p></div>` : s.gift ? `<div class="ny-reward gift">${A.pic(s.gift)}<div><small>You’ve got a present!</small><b>${W[s.gift][0]}</b><p lang="ru">Подарок уже в санях.</p></div></div>` : s.deco ? `<div class="ny-reward deco">${A.decoIcon('bauble', 'red')}${A.decoIcon('star', 'gold')}${A.decoIcon('bell', 'blue')}<div><small>You’ve got</small><b>${s.deco} decorations</b><p lang="ru">Повесь их на ёлку!</p></div></div>` : ''}
+${s.clue ? `<div class="ny-reward clue"><small>New clue!</small>${sayBtn(s.clue.t, 'sentence')}${cfg.ru ? '<p lang="ru">Новая улика! Вычеркни на доске тех, кто не подходит.</p>' : `<p>${s.clue.tip || 'Look at your suspects. Who can you cross out?'}</p>`}</div>` : s.gift ? `<div class="ny-reward gift">${A.pic(s.gift)}<div><small>You’ve got a present!</small><b>${W[s.gift][0]}</b><p lang="ru">Подарок уже в санях.</p></div></div>` : s.deco ? `<div class="ny-reward deco">${A.decoIcon('bauble', 'red')}${A.decoIcon('star', 'gold')}${A.decoIcon('bell', 'blue')}<div><small>You’ve got</small><b>${s.deco} decorations</b><p lang="ru">Повесь их на ёлку!</p></div></div>` : ''}
 ${i < last ? `<div class="ny-next"><button type="button" class="btn-accent go">${S.free ? (i ? 'Back to the map →' : 'Open the map →') : 'Go on →'}</button><button type="button" class="ny-skip">Skip this scene</button></div>` : ''}</section></div>`).join('')}${bonusHtml()}</div><aside id="ny-side"></aside></main>`;
     document.body.prepend(...page.childNodes);
     scenes.forEach(s => { s.reward = !!(s.clue || s.gift || s.deco); });
     const side = $('#ny-side'); side.innerHTML = S.panel.html();
 
     const orig = window.showPart;                       // lessons.js opens parts with showPart(); add the path + panel
-    window.showPart = id => { sayStop(); orig(id); cur = id; refresh(); };
+    window.showPart = id => { sayStop(); if (voice) voice.pause(); orig(id); cur = id; refresh(); };
     S.panel.init(side);
     scenes.forEach((s, i) => {
       s.blocks.forEach(b => b.o.init($('#ex-' + b.key), () => finish(b.key), b.key));

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Winter special – The Winter Cup</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/newyear.css">
+</head>
+<body>
+<!-- Last lesson before the winter break (29 December 2026). The page is built by assets/newyear.js from the story below.
+     Add ?teacher to the address to see the notes and open every scene. -->
+<script src="../assets/sync.js"></script>
+<script src="../assets/lessons.js"></script>
+<script src="../assets/newyear-art.js"></script>
+<script src="../assets/newyear-cup-art.js"></script>
+<script src="../assets/newyear.js"></script>
+<script>
+const P = NYArt.pic, M = NYArt.person, FC = NYArt.FACES;
+const BELL = M(FC.bell);
+const HOLIDAY = ['wreath', 'tinsel', 'candycane', 'snowglobe', 'jumper', 'secretsanta', 'nye', 'countdown', 'popper', 'confetti', 'sparklers', 'resolution'];
+NY.start({
+  plot: 'cup', side: 'court',
+  title: 'The Winter Cup',
+  sub: 'A basketball mystery. The final is in one hour, the cup is gone, and there’s a wolf on camera 3. Who’s in the wolf suit?',
+  suspects: ['nick', 'ella', 'maya', 'leo', 'grant', 'bell'],
+  cast: {
+    coach: { name: 'Coach Miller', art: M(FC.coach) },
+    nick: { name: 'Nick', full: 'Nick Wood', facts: '160 cm · trainers', art: M({ skin: '#F6D3B3', hair: '#C4562A', style: 'curly', top: '#8792AB', hood: '#6C7893', freckles: 1 }),
+      file: 'He’s 14. He’s the mascot of the Wolves. The wolf suit is his. He’s 160 cm tall. He’s got white trainers.' },
+    ella: { name: 'Ella', full: 'Ella Park', facts: '165 cm · trainers', art: M({ skin: '#F2CFA8', hair: '#1D1A22', style: 'long', top: '#1FA36B', glasses: 1, camera: 1 }),
+      file: 'She’s 15. She’s a photographer. She’s got a big camera and glasses. She’s 165 cm tall. She’s got red trainers.' },
+    maya: { name: 'Maya', full: 'Maya Reed', facts: '183 cm · trainers', art: M({ skin: '#B97F55', shade: 'rgba(70,35,15,.4)', hair: '#2B1B14', style: 'tail', top: '#2F5FC4', num: '7' }),
+      file: 'She’s 16. She’s the captain of the Wolves. She’s number 7. She’s 183 cm tall. She’s got blue trainers.' },
+    leo: { name: 'Leo', full: 'Leo Stone', facts: '186 cm · trainers', art: M({ skin: '#EFC39C', hair: '#5A3A22', style: 'short', top: '#C62F3B', num: '23', smirk: 1 }),
+      file: 'He’s 16. He’s the captain of the Bears, the other team. He’s number 23. He’s 186 cm tall. He’s got black trainers.' },
+    grant: { name: 'Mr Grant', full: 'Mr Grant', facts: '185 cm · shoes', art: M({ skin: '#EDBE97', hair: '#3A3F4E', style: 'short', top: '#4A546E', suit: '#8C2F3E', glasses: 1 }),
+      file: 'He’s 48. He’s the boss of the arena. He’s got a grey suit and expensive black shoes. He’s 185 cm tall.' },
+    bell: { name: 'Mr Bell', full: 'Mr Bell', facts: '184 cm · trainers', art: BELL,
+      file: 'He’s 70. He’s the caretaker of the arena. He’s got grey hair and a lot of keys. He’s 184 cm tall. He’s got old white trainers.' }
+  },
+  teacher: `Story: the Winter Cup disappears one hour before the final, and camera 3 shows a thief in the wolf mascot’s suit. Timofey checks the evidence and crosses out suspects until one person is left. <b>The answer: Leo.</b> Old Mr Bell is his grandad and the captain of the 1986 champions, but his name isn’t on the cup. Leo puts the name on it as a Secret Santa present, and Maya helps him. So it’s a surprise, not a crime.
+    <ul><li><b>The clock</b> is real: 60 minutes from his first tap in the story. Tap it to pause or go on. At 00:00 nothing closes, he can still finish.</li>
+    <li><b>New holiday words (12):</b> wreath, tinsel, candy cane, snow globe, Christmas jumper, Secret Santa, New Year’s Eve, countdown, party popper, confetti, sparklers, New Year’s resolution.</li>
+    <li><b>Revision:</b> be · have got · ’s · family words · in / on / under / next to · questions. No present simple and no past simple.</li>
+    <li><b>Timing:</b> 1 The call 9 · 2 The files 6 · 3 Camera 3 6 · 4 The hall 7 · 5 Shoot-out 10 · 6 Questions 6 · 7 Locker 29 7 · 8 The wolf 9.</li>
+    <li><b>Who goes out:</b> clue 1 Nick and Ella (too short) · clue 2 Mr Grant (shoes) · clue 3 Mr Bell (he’s in the photo) · clue 4 nobody · clue 5 Maya (grandson = a boy).</li>
+    <li><b>Finished early?</b> Open the <b>Bonus</b> part at the end of the path: five hidden tasks, 4 to 6 minutes each. He sees one only after you press “Open for the student”.</li>
+    <li><b>Short of time?</b> Skip the interview cards in scene 5 and give the resolutions in scene 8 as a winter break task.</li></ul>`,
+  scenes: [
+    { id: 'c1', icon: '📞', short: 'The call', min: 9, meta: 'Scene 1 · 29 December, 6 o’clock', title: 'The cup is gone!',
+      blocks: [
+        { b: 'vocab', h: 'Today’s new words. Tap, listen and repeat.', groups: [
+          { t: '🎄 Christmas and New Year', items: HOLIDAY },
+          { t: '🏀 Basketball', items: ['captain', 'coach', 'mascot', 'caretaker', 'trainers', 'locker'] },
+          { t: '🕵️ Detective', items: ['thief', 'suspect', 'clue', 'footprints', 'wolfsuit', 'glasscase'] }] },
+        { b: 'call', who: 'coach', h: 'Coach Miller is on the phone. Listen. What’s the problem?', lines: [
+          'Hi! It’s Coach Miller. Are you at the arena? We’ve got a big problem!',
+          'Tonight is the final of the Winter Cup: the Wolves and the Bears. It’s at seven o’clock. But the cup isn’t in its glass case. It’s gone!',
+          'The thief is on camera 3, in our mascot’s wolf suit. But who is in the suit?',
+          'You’re our number 10, and you’re a great detective. You’ve got one hour. Find the wolf!'] },
+        { b: 'lines', h: 'What do you know? Choose.', items: ['The final is at {six|seven*} o’clock.', 'The {cup*|ball} isn’t in the glass case.', 'The thief has got a {bear|wolf*} suit.', 'The two teams are the Wolves and the {Bears*|Bulls}.'] }],
+      teacher: 'Warm-up: “Have you got a game this week? What’s your number? Who’s the captain of your team?” Then the word list (24 words, about 5 minutes): he listens and repeats, then presses <b>Hide the Russian</b> and tells you what each word means. A tap on a word shows its translation again. Watch the sounds: <b>wreath</b> /riːθ/, <b>tinsel</b> /ˈtɪnsl/, <b>jumper</b> /ˈdʒʌmpə/.' },
+
+    { id: 'c2', icon: '🗂️', short: 'The files', min: 6, meta: 'Scene 2 · Coach Miller’s office', title: 'Six people have got a pass',
+      blocks: [
+        { b: 'files', h: 'Only six people have got a pass to the hall. Read their files.' },
+        { b: 'whois', h: 'Now close the files! Read the sentence aloud. Who is it? Tap the face.', items: [
+          { t: 'She’s the captain of the Wolves.', a: 'maya' }, { t: 'He’s got a lot of keys.', a: 'bell' }, { t: 'The wolf suit is his.', a: 'nick' },
+          { t: 'He’s a captain, but he isn’t a Wolf.', a: 'leo' }, { t: 'She’s got a camera and glasses.', a: 'ella' }, { t: 'He’s got expensive shoes.', a: 'grant' }] }],
+      teacher: 'He reads the files aloud, two or three each, then you read the rest. Ask after each one: “Is he tall? Has she got trainers?” The most important facts also stay on the panel on the right. End with a guess: “Who’s the wolf, do you think? I think it’s …” Come back to his guess at the end.' },
+
+    { id: 'c3', icon: '📹', short: 'Camera 3', min: 6, meta: 'Scene 3 · The security room', title: 'A wolf on the camera',
+      blocks: [
+        { b: 'frozen', h: 'The video is frozen! Put the letters in order and start it again.', words: ['wreath', 'tinsel', 'confetti', 'sparklers'] },
+        { b: 'picture', h: 'It works! Look at the picture. What time is it? How tall is the wolf?', art: NYArt.camera3, cap: 'With the wolf head: + 10 cm' },
+        { b: 'lines', h: 'Think like a detective. Choose.', items: ['On the camera it’s {5:15*|6:15}.', 'The wolf has got the {cup*|ball}.', 'With the wolf head, the thief is about {170|195*} cm tall.', 'Nick is 160 cm. In his wolf suit he’s {170*|195} cm.', 'It’s Nick’s suit, but it {is|isn’t*} Nick!'] }],
+      clue: { t: 'The thief is tall: 180 cm or more.', fits: ['maya', 'leo', 'grant', 'bell'] },
+      teacher: 'The maths: 195 on the camera minus 10 for the head = about 185. Let him work it out and explain: “Nick is 160, so …” <b>Clue 1:</b> cross out Nick and Ella. Show him <b>Check my suspects</b>.' },
+
+    { id: 'c4', icon: '🔦', short: 'The hall', min: 7, meta: 'Scene 4 · The basketball hall', title: 'Look for evidence',
+      blocks: [
+        { b: 'search', h: 'Listen and find the things in the hall.', bg: NYArt.arena, spots: [
+          { w: 'wreath', x: 8.7, y: 47, s: 7.5, t: 'Find the wreath. It’s on the door.' }, { w: 'tinsel', x: 27.4, y: 21, s: 9, t: 'Find the tinsel. It’s on the hoop.' },
+          { w: 'snowglobe', x: 67, y: 67.5, s: 6.5, t: 'Find the snow globe. It’s on the table.' }, { w: 'popper', x: 67, y: 82, s: 6, t: 'Find the party popper. It’s under the table.' },
+          { w: 'jumper', x: 30, y: 78, s: 7.5, t: 'Find the Christmas jumper. It’s on the bench.' }, { w: 'candycane', x: 33.5, y: 91, s: 5, t: 'Find the candy cane. It’s under the bench.' },
+          { w: 'footprints', x: 47, y: 91, s: 6.5, t: 'Find the footprints. They’re next to the glass case.' }, { w: 'basketball', x: 81, y: 90, s: 7, t: 'Find the basketball. It’s under the tree.' }] },
+        { b: 'lines', h: 'Write your report. Choose the right words.', items: ['The snow globe is {on*|under} the table.', 'The candy cane is {next to|under*} the bench.', 'The wreath is on the {hoop|door*}.', 'The glass case is open, but the glass isn’t broken. The thief has got a {key*|ball}.'] },
+        { b: 'picture', h: 'Look! A footprint next to the glass case. What’s it from?', art: () => NYArt.footprint() + NYArt.soles() },
+        { b: 'lines', h: 'Compare the pictures.', items: ['The footprint is from {boots|trainers*|shoes}.'] }],
+      clue: { t: 'The thief has got trainers.', fits: ['nick', 'ella', 'maya', 'leo', 'bell'] },
+      teacher: 'After the search he closes his eyes and you ask: “Where’s the tinsel? Where’s the jumper?” <b>Clue 2:</b> cross out Mr Grant (black shoes). Maya, Leo and Mr Bell are left. Mr Bell has got a lot of keys, so he looks guilty now.' },
+
+    { id: 'c5', icon: '🏀', short: 'Shoot-out', min: 10, meta: 'Scene 5 · Ella has got a photo', title: 'Beat Ella at basketball',
+      blocks: [
+        { b: 'lines', h: 'Ella has got a photo from 5:15. But first, her quiz! What is it?', items: [
+          '“Ten, nine, eight, seven …” It’s a {countdown*|wreath}!', 'It’s red and white, and it’s sweet. It’s a {snow globe|candy cane*}.', 'It’s the 31st of December. It’s {New Year’s Eve*|Christmas Day}.', 'It’s warm, and it’s got a tree or a reindeer on it. It’s a Christmas {jumper*|cracker}.',
+          'You’ve got a present, but who is it from? It’s a secret! It’s from your {party popper|Secret Santa*}.', '“More sport, no phone at night!” It’s a New Year’s {resolution*|confetti}.'] },
+        { b: 'hoops', h: 'Listen and shoot at the right hoop. Win 21 points. A quick shot is three points!', need: 21, clock: 12, words: HOLIDAY },
+        { b: 'talk', h: 'Half-time! Ella has got four questions for you. Open the cards and answer.', need: 4, cards: [
+          { q: 'What’s your team’s name? What’s your number?', ru: 'Как называется твоя команда? Какой у тебя номер?', s: 'My team is … I’m number …' }, { q: 'Who’s your favourite player? Describe him or her.', ru: 'Кто твой любимый игрок? Опиши его или её.', s: 'My favourite player is … He’s got …' },
+          { q: 'Is your coach funny or serious?', ru: 'Твой тренер весёлый или серьёзный?', s: 'He’s … / She’s …' }, { q: 'Have you got a cup or a medal at home?', ru: 'У тебя дома есть кубок или медаль?', s: 'Yes, I’ve got … / No, I haven’t.' }] },
+        { b: 'picture', h: 'You’ve got Ella’s photo! Who is it? What’s the time?', art: () => NYArt.photo515(BELL), cap: 'Ella’s photo: 29 December, 5:15' }],
+      clue: { t: 'At 5:15 Mr Bell is at the front door.', fits: ['nick', 'ella', 'maya', 'leo', 'grant'] },
+      teacher: 'If the game is easy, turn on <b>Hard mode</b> (no written word). Real interest first in the interview: ask follow-up questions and answer them yourself too. <b>Clue 3:</b> 5:15 is the time on camera 3, so Mr Bell can’t be the wolf. Ask: “Why isn’t it Mr Bell?” Maya and Leo are left.' },
+
+    { id: 'c6', icon: '❓', short: 'Questions', min: 6, meta: 'Scene 6 · The players’ room', title: 'Ask your questions',
+      blocks: [
+        { b: 'order', h: 'Put the words in order and ask the question. Then listen to the answer.', items: [
+          { s: 'Is your name on the cup ?', who: 'bell', reply: 'No, it isn’t. We’re the 1986 champions, and I’m the captain, but my name isn’t there.' }, { s: 'What have you got in your bag ?', who: 'maya', reply: 'Water, a towel and … a key. It’s nothing!' },
+          { s: 'Have you got the cup ?', who: 'leo', reply: 'No, I haven’t! Look, I’ve got a ball and a bottle of water.' }, { s: 'Are you and Maya friends ?', who: 'leo', reply: 'Friends? Er … no. She’s a Wolf and I’m a Bear!' },
+          { s: 'Who is your Secret Santa present for ?', who: 'grant', reply: 'It’s for Coach Miller. It’s a new whistle!' }] },
+        { b: 'lines', h: 'Read your notes. Choose.', items: ['{Maya*|Mr Grant} has got a key in her bag.', '{Mr Bell’s*|Leo’s} name isn’t on the cup.', 'The people in the arena have got {Secret Santa*|snow globe} presents.'] }],
+      clue: { t: 'Maya and Leo have got a secret. Look in locker 29!', tip: 'Don’t cross out anyone yet. First open locker 29.', fits: ['nick', 'ella', 'maya', 'leo', 'grant', 'bell'] },
+      teacher: 'Play it as a scene: he asks each question again, you answer as Maya or Leo and look very nervous. Ask: “Who isn’t telling the truth?” (Russian is fine.) <b>Clue 4:</b> nobody goes out yet.' },
+
+    { id: 'c7', icon: '🔐', short: 'Locker 29', min: 7, meta: 'Scene 7 · The locker room', title: 'Open locker 29',
+      blocks: [
+        { b: 'lines', h: 'The locker has got a code. Type four numbers.', items: ['One team has got [[5|five]] players on the court.', 'New Year’s Eve is December [[31|31st|thirty-one]].', 'A shot from behind the long line is [[3|three]] points.', 'Midnight is [[12|twelve]] o’clock.'] },
+        { b: 'lines', h: 'It’s open! The wolf suit is here, and there’s a phone in it. Read the chat.', read: '<div class="ny-chat"><p>Is the wolf suit OK? 🐺</p><p class="b">Yes, but it’s very hot! 😅</p><p>Have you got the cup?</p><p class="b">Yes, I have. Thank you for the key! 🔑</p><p>And the new name?</p><p class="b">It’s on the cup now. It’s beautiful!</p><p>What a Secret Santa present! 🎁</p><p class="b">It’s for my grandad. Shhh! 🤫</p></div>', items: ['The thief has got a {helper*|dog}.', 'Now there’s a new {name*|number} on the cup.', 'It’s a Secret Santa present for the thief’s {coach|grandad*}.'] },
+        { b: 'lines', h: 'There’s a newspaper in the locker too. Read and choose.', read: '<b>ARENA NEWS · Meet our caretaker!</b><br>Mr Bell is 70, and the arena is his second home. He’s got a wife, Rosa, and a daughter, Anna Stone. Anna has got one son. He’s a basketball player too, and he’s very tall!', items: ['Anna Stone is Mr Bell’s {daughter*|sister}.', 'Anna’s son is Mr Bell’s {nephew|grandson*}.', 'His surname is {Bell|Reed|Stone*}.'] }],
+      clue: { t: 'The thief is Mr Bell’s grandson.', fits: ['leo', 'nick', 'grant'] },
+      teacher: 'Code: 5 · 31 · 3 · 12. Read the chat as a dialogue: you’re the grey side, he’s the green side, then swap. Draw Mr Bell’s family tree together if he needs it. Don’t say the name: let him find “Stone” on the panel. <b>Clue 5:</b> a grandson is a boy, so Maya goes out. Only Leo is left!' },
+
+    { id: 'c8', icon: '🏆', short: 'The wolf', min: 9, meta: 'Scene 8 · Seven o’clock', title: 'Who’s the wolf?',
+      blocks: [
+        { b: 'accuse', h: 'The teams are on the court. Look at your suspects. Who is the wolf?', a: 'leo', win: 'Yes! Leo is the wolf!' },
+        { b: 'story', once: 1, h: 'Listen to Leo, Maya and Mr Bell. Why is the cup so important?', lines: [
+          { who: 'leo', t: 'OK, Detective. You’re right. I’m the wolf.' },
+          { who: 'leo', t: 'Mr Bell is my grandad. He’s the captain of the 1986 champions, but his name isn’t on the cup. It’s an old mistake.' },
+          { who: 'maya', t: 'The key is from me. Leo and I are good friends. Sorry, Detective!' },
+          { who: 'leo', t: 'Now look at the cup, Grandad. Victor Bell, 1986. I’m your Secret Santa!' },
+          { who: 'bell', t: 'My name is on the cup! After forty years! This is the best present in the world.' }] },
+        { b: 'lines', h: 'True or false?', items: ['Leo is Mr Bell’s grandson. {True*|False}', 'Maya and Leo aren’t friends. {True|False*}', 'There’s a new name on the cup. {True*|False}', 'Mr Bell is sad now. {True|False*}'] },
+        { b: 'vote', h: 'You decide! What can you say to Coach Miller?', opts: [{ pic: 'secretsanta', t: '“It’s a surprise, not a crime!”', ru: '«Это сюрприз, а не преступление!»' }, { pic: 'phone', t: '“Leo has got something to tell you.”', ru: '«Лео должен вам кое-что сказать».' }, { pic: 'cup', t: '“The cup is back. Play!”', ru: '«Кубок на месте. Играем!»' }] },
+        { b: 'countdown', big: '🏀', h: 'The final! It’s 70–70, there are ten seconds, and you’ve got the ball. Count down and shoot! Tap the words and say them.' },
+        { b: 'write', h: 'What are your New Year’s resolutions for 2027? Write three or more.', starters: ['My New Year’s resolutions for 2027:', 'More …', 'No …', 'A new …', 'In basketball: …', 'Happy New Year!'], ph: 'More basketball. No phone at night. …', min: 10 },
+        { b: 'diploma', date: '29 December 2026', art: P('cup'), title: 'Detective of the Winter Cup', text: 'You’ve got a sharp mind and a great shot, and the cup is back in the arena. Enjoy your winter break!' }],
+      teacher: 'Ask: “Is Leo a thief? Is it a good present? Why?” (Russian is fine for the reason, then one English sentence.) Count down together, loudly. Say your own resolutions first: “More sleep! No coffee after six!” The resolutions can be his only winter break task.' }
+  ],
+  /* extra tasks for a quick finish: hidden from him until you press “Open for the student” in the live view */
+  bonus: [
+    { icon: '🏀', title: 'Shoot-out 2: thirty points', min: 5, blocks: [{ b: 'hoops', h: 'A new game, and the clock is fast. Win 30 points!', need: 30, clock: 7, words: ['captain', 'coach', 'mascot', 'caretaker', 'trainers', 'locker', 'cup', 'hoop', 'footprints', 'wreath', 'tinsel', 'sparklers', 'secretsanta', 'popper'] }],
+      teacher: 'Seven seconds for each shot, with basketball and holiday words. Try Hard mode. Then he gives you the words in Russian and you “shoot” in English, with a mistake or two for him to catch.' },
+    { icon: '✉️', title: 'Maya’s secret message', min: 5, blocks: [{ b: 'cipher', show: 'AEI', msg: 'THE PARTY IS AT MIDNIGHT', say: 'The party is at midnight!', h: 'Maya has got a message for you, but it’s in code. Type the letters.' }, { b: 'write', h: 'What have you got for the party? Write two sentences.', starters: ['I’ve got …', 'I haven’t got …', 'My friend has got …'], ph: 'I’ve got sparklers and …', min: 6, rows: 3 }],
+      teacher: 'Message: THE PARTY IS AT MIDNIGHT. Hint: the first word is THE. Then he tells you what’s in his party bag: party poppers, confetti, tangerines …' },
+    { icon: '🧠', title: 'What’s missing?', min: 4, blocks: [{ b: 'missing', rounds: 5, words: ['wreath', 'tinsel', 'candycane', 'snowglobe', 'jumper', 'popper', 'confetti', 'sparklers'], h: 'Look at the pictures for ten seconds. Then press the button. What’s missing?' }],
+      teacher: 'Before each round he names all eight pictures. Harder: he answers before he looks at the four words.' },
+    { icon: '🌍', title: 'Race: basketball and New Year facts', min: 5, blocks: [{ b: 'race', h: 'True or false? Every right answer moves your reindeer. Beat the storm!', items: [
+      { t: 'There are NBA games on Christmas Day.', a: 1, after: 'It’s an old NBA tradition.' }, { t: 'A basketball hoop is five metres high.', a: 0, after: 'It’s 3 metres 5 centimetres high.' }, { t: 'In Spain, twelve grapes at midnight are for good luck.', a: 1, after: 'One grape for every month of the year.' },
+      { t: 'New Year is first in the UK and then in Japan.', a: 0, after: 'It’s first in Japan.' }, { t: 'In Denmark, broken plates at your door are for good luck.', a: 1, after: 'They’re from your friends!' }, { t: 'A basketball game in the NBA has got two parts.', a: 0, after: 'It’s got four quarters.' }] }],
+      teacher: 'He says why before he taps: “I think it’s false. It’s …” Then he makes one true or false sentence about basketball for you.' },
+    { icon: '🎤', title: 'After the game: TV interview', min: 5, blocks: [{ b: 'talk', need: 4, h: 'You’re the star of the final! Open the cards and answer the TV reporter.', cards: [
+      { q: 'Who is the wolf? Is he a bad person?', ru: 'Кто волк? Он плохой человек?', s: 'It’s … He’s … / He isn’t …' }, { q: 'Who is Mr Bell? Describe him.', ru: 'Кто такой мистер Белл? Опиши его.', s: 'He’s … He’s got …' }, { q: 'What’s a good Secret Santa present for your friend?', ru: 'Какой подарок от Тайного Санты хорош для твоего друга?', s: 'A … , because he’s … / she’s …' },
+      { q: 'Where are you on New Year’s Eve? Who’s with you?', ru: 'Где ты в канун Нового года? Кто с тобой?', s: 'I’m at … with …' }, { q: 'What have you got on your New Year table?', ru: 'Что у вас на новогоднем столе?', s: 'We’ve got …' }, { q: 'What’s your number one resolution for 2027?', ru: 'Какое твоё главное обещание на 2027 год?', s: 'More … / No … / A new …' }] }],
+      teacher: 'You’re the TV reporter: “Good evening! Here is number 10, the detective of the Winter Cup!” Then swap roles.' }
+  ]
+});
+</script>
+<script src="../assets/name.js"></script>
+<script src="../assets/dictionary.js"></script>
+</body>
+</html>

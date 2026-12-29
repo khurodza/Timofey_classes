@@ -641,6 +641,11 @@ Three 60-minute story lessons on one engine; the teacher picks one:
 `lesson-25-gifts.html` (Father Frost’s lost presents). The teacher chose the **mystery** one for 26 December 2026 (home-page card 🎄); the other two are **not linked** anywhere on the site.
 The comparison page `new-year-choose.html` is next to the `website` folder (not published).
 
+**The Winter Cup** (`lessons/lesson-25-cup.html`, home-page card 🏀): the last lesson before the winter break, 29 December 2026. A basketball detective story on the same engine.
+Its people, arena, camera picture and new word pictures are in `assets/newyear-cup-art.js` (load it after `newyear-art.js`). New blocks: `B.files` (suspect files from `cast[k].file`),
+`B.call` (phone call: one picture, one button for all the lines), `B.vocab` (word list with pictures and sound at the start of scene 1), `B.picture` (evidence), `B.hoops` (listen and shoot; `need` points, `clock` seconds per shot). Side panel `court` = a real 60-minute clock (starts with the first tap in the story, tap it = pause) + suspects with `cast[k].facts`. Instructions are in English only (the teacher asked for no Russian doubles): leave out `ru` next to `h` and in `NY.start`; `clue.tip` = the line under a clue.
+Every character has his or her own Kokoro voice (coach am_michael, Leo am_puck, Maya af_heart, Mr Bell bm_george, Mr Grant bm_lewis).
+
 - Each page is only its story: `NY.start({ … scenes: [ { blocks: [ … ] } ] })`. Texts, words and answers are edited there.
 - In sentences: `{has*|have}` = buttons (`*` = right), `[[star]]` = typed answer. Every instruction has `h` (English) and `ru`.
 - Engine `assets/newyear.js` (block types `B.story`, `B.words`, `B.lines`, `B.snowballs` …, side panels, snow, fireworks),
